@@ -6,4 +6,9 @@
     <color name="events_empty">#C4C4C4</color>
     <color name="events_more">#A0A0A0</color>
     <color name="events_divider">#E5E5E5</color>
+    <!-- Request status labels (Figma "Request" cards: blue "Pending", green "Approved"). -->
+    <color name="request_pending">#2F6FD6</color>
+    <color name="request_done">#1E7B34</color>
+    <color name="request_declined">#B3261E</color>
+    <color name="request_cancelled">#808080</color>
 </resources>

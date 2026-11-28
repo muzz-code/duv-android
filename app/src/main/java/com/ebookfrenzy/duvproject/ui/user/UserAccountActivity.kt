@@ -62,6 +62,7 @@ class UserAccountActivity : AppCompatActivity() {
         val ownHeader = setOf(
             R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment,
             R.id.hireEntertainersFragment, R.id.hireResultsFragment, R.id.hireProfileFragment,
+            R.id.requestsFragment, R.id.requestDetailFragment,
         )
         val barPadding = binding.container.paddingTop
         navController.addOnDestinationChangedListener { _, destination, _ ->

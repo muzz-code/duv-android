@@ -52,6 +52,10 @@ class HireTest {
                     HireRequestDto.HireEntertainerSummary(entertainerId, entertainer.stageName, entertainer.entertainerType)),
             )
         }
+        override suspend fun myRequests() = ApiResult.Success(emptyList<HireRequestDto>())
+        override suspend fun hireRequest(id: Long): ApiResult<HireRequestDto> = ApiResult.Failure("not used")
+        override suspend fun cancel(id: Long): ApiResult<HireRequestDto> = ApiResult.Failure("not used")
+        override suspend fun complete(id: Long): ApiResult<HireRequestDto> = ApiResult.Failure("not used")
     }
 
     private class FakeEvents(private val event: EventDto) : EventRepository {

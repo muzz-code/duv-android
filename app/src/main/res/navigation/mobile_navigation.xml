@@ -30,8 +30,17 @@
     <fragment
         android:id="@+id/requestsFragment"
         android:name="com.ebookfrenzy.duvproject.ui.user.requests.RequestsFragment"
-        android:label="Request"
+        android:label="@string/requests_title"
         tools:layout="@layout/fragment_requests"/>
+    <fragment
+        android:id="@+id/requestDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.requests.RequestDetailFragment"
+        android:label="@string/requests_title"
+        tools:layout="@layout/fragment_request_detail">
+        <argument
+            android:name="requestId"
+            app:argType="long" />
+    </fragment>
     <!-- My Events (Figma "User"): upcoming list, past list (past = true), event detail and the add/edit form.
          These screens draw their own header, so the activity hides its app bar and bottom tabs on them. -->
     <fragment

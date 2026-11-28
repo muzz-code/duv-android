@@ -21,9 +21,10 @@ import com.ebookfrenzy.duvproject.ui.common.loadingOverlay
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupOptions
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.labelFor
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
+import com.ebookfrenzy.duvproject.ui.user.requests.RequestDetailFragment
+import com.ebookfrenzy.duvproject.ui.user.requests.RequestText
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
-import java.util.Locale
 
 /** Figma "User > Your Events": one event, the entertainer requests made for it, and Edit / Delete / Share. */
 @AndroidEntryPoint
@@ -89,8 +90,10 @@ class EventDetailFragment : Fragment() {
             val type = SetupOptions.entertainmentTypes.labelFor(request.entertainer.type) ?: request.entertainer.type
             row.requestType.text = listOfNotNull(type, request.entertainer.stageName?.let { "($it)" }).joinToString(" ")
             row.requestHireType.setText(R.string.events_hire_type_direct)
-            row.requestStatus.text = request.status.lowercase(Locale.ENGLISH).replace('_', ' ')
-                .replaceFirstChar { it.titlecase(Locale.ENGLISH) }
+            row.requestStatus.setText(RequestText.statusLabel(request.status))
+            row.requestViewDetails.setOnClickListener {
+                findNavController().navigate(R.id.requestDetailFragment, bundleOf(RequestDetailFragment.ARG_REQUEST_ID to request.id))
+            }
         }
         eventDetailNoRequests.isVisible = requests.isEmpty()
     }

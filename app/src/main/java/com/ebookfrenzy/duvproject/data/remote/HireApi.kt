@@ -4,6 +4,7 @@ import com.ebookfrenzy.duvproject.data.remote.dto.CreateHireRequest
 import com.ebookfrenzy.duvproject.data.remote.dto.EntertainerDto
 import com.ebookfrenzy.duvproject.data.remote.dto.HireRequestDto
 import com.ebookfrenzy.duvproject.data.remote.dto.PageDto
+import com.ebookfrenzy.duvproject.data.remote.dto.ReasonBody
 import okhttp3.ResponseBody
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -34,4 +35,19 @@ interface HireApi {
 
     @POST("api/v1/hire-requests")
     suspend fun request(@Body body: CreateHireRequest): HireRequestDto
+
+    /** Requests this user sent, newest first. */
+    @GET("api/v1/hire-requests")
+    suspend fun myRequests(@Query("as") side: String = "CLIENT", @Query("size") size: Int = 100): PageDto<HireRequestDto>
+
+    @GET("api/v1/hire-requests/{id}")
+    suspend fun hireRequest(@Path("id") id: Long): HireRequestDto
+
+    /** Allowed before the event starts, while the request is pending or accepted. */
+    @POST("api/v1/hire-requests/{id}/cancel")
+    suspend fun cancel(@Path("id") id: Long, @Body body: ReasonBody): HireRequestDto
+
+    /** "The performance happened": allowed for accepted requests after the event ends. */
+    @POST("api/v1/hire-requests/{id}/complete")
+    suspend fun complete(@Path("id") id: Long): HireRequestDto
 }

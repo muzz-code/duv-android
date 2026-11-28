@@ -21,4 +21,19 @@
         <TextView style="@style/Events.RequestLabel" android:text="@string/events_request_status" />
         <TextView android:id="@+id/request_status" style="@style/Events.RequestValue" tools:text="Approved" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/request_view_details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/events_more_touch"
+        android:paddingStart="@dimen/events_pill_padding"
+        android:paddingEnd="@dimen/events_pill_padding"
+        android:text="@string/events_view_details"
+        android:textColor="@color/setup_button"
+        android:textSize="@dimen/hire_text_meta" />
 </LinearLayout>

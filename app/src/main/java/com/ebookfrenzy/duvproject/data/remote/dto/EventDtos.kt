@@ -42,13 +42,38 @@ data class EventRequest(
 /** One page of a list endpoint. */
 data class PageDto<T>(val items: List<T>, val page: Int, val size: Int, val totalItems: Long, val totalPages: Int)
 
-/** The parts of a hire request the event screens show (Figma "Your Events > Entertainer Requests"). */
+/**
+ * A hire request (backend HireRequestResponse). Status is PENDING, ACCEPTED, DECLINED, CANCELLED or COMPLETED;
+ * [statusReason] explains a decline or cancellation. Times are ISO-8601 instants.
+ */
 data class HireRequestDto(
     val id: Long,
     val status: String,
     val event: HireEventSummary,
     val entertainer: HireEntertainerSummary,
+    val statusReason: String? = null,
+    val offeredPrice: Double? = null,
+    val note: String? = null,
+    val createdAt: String? = null,
 ) {
-    data class HireEventSummary(val id: Long)
-    data class HireEntertainerSummary(val id: Long, val stageName: String?, val type: String?)
+    data class HireEventSummary(
+        val id: Long,
+        val title: String? = null,
+        val startsAt: String? = null,
+        val endsAt: String? = null,
+        val venue: String? = null,
+        val state: String? = null,
+        val cityLga: String? = null,
+    )
+
+    /** [photoUrl] is the entertainer's photo endpoint path, or null. */
+    data class HireEntertainerSummary(
+        val id: Long,
+        val stageName: String?,
+        val type: String?,
+        val photoUrl: String? = null,
+    )
 }
+
+/** Optional reason sent when cancelling a request. */
+data class ReasonBody(val reason: String?)

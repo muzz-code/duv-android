@@ -43,4 +43,17 @@
     <dimen name="events_text_detail_label">15sp</dimen>
     <dimen name="events_text_detail_section">16sp</dimen>
     <dimen name="events_text_detail_request">14sp</dimen>
+
+    <!-- Requests (Figma "User > Request") -->
+    <dimen name="requests_photo">56dp</dimen>
+    <dimen name="requests_card_min_height">150dp</dimen>
+    <dimen name="requests_text_status">10sp</dimen>
+    <dimen name="requests_text_name">13sp</dimen>
+    <dimen name="request_detail_photo">110dp</dimen>
+    <dimen name="request_detail_button_gap">14dp</dimen>
+    <dimen name="request_field_gap">10dp</dimen>
+    <dimen name="request_field_padding">10dp</dimen>
+    <dimen name="request_text_title">16sp</dimen>
+    <dimen name="request_text_label">11sp</dimen>
+    <dimen name="request_text_value">15sp</dimen>
 </resources>

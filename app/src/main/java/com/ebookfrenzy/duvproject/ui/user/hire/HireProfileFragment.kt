@@ -49,6 +49,7 @@ class HireProfileFragment : Fragment() {
             state.entertainer?.let { show(it) }
             state.photo?.let(binding.hireProfilePhoto::setImageBitmap)
             binding.hireProfileHire.isEnabled = state.entertainer != null && state.event != null && !state.loading
+            binding.hireProfileHire.isVisible = !args.getBoolean(ARG_VIEW_ONLY)
         }
         collectWhenStarted(viewModel.messages) { message ->
             when (message) {
@@ -124,5 +125,7 @@ class HireProfileFragment : Fragment() {
     companion object {
         const val ARG_ENTERTAINER_ID = "entertainerId"
         const val ARG_EVENT_ID = "eventId"
+        /** Opened from a request: show the profile without "Hire". */
+        const val ARG_VIEW_ONLY = "viewOnly"
     }
 }
