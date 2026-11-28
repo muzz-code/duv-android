@@ -14,4 +14,9 @@
     <string name="drawer_leave_review">Leave a review</string>
     <string name="drawer_public_events">Public Events</string>
     <string name="drawer_switch_to_entertainer">Switch to Entertainer Account</string>
+    <!-- First switch for an account that signed up to hire. -->
+    <string name="switch_become_title">Become an entertainer?</string>
+    <string name="switch_become_message">You\'ll set up an entertainer profile (stage name, bank account, ID and so on), and DUV will review it before people can hire you.\n\nYour events, requests and payments stay as they are. Switch back any time from the menu.</string>
+    <string name="switch_become_yes">Continue</string>
+    <string name="switch_become_no">Not now</string>
 </resources>

@@ -22,7 +22,7 @@ class TokenAuthenticator @Inject constructor(
 
     override fun authenticate(route: Route?, response: Response): Request? {
         val request = response.request
-        if (request.url.encodedPath.startsWith(AuthInterceptor.AUTH_PATH)) return null
+        if (AuthInterceptor.isPublic(request.url.encodedPath)) return null
         if (response.priorResponse != null) return null // already retried once
 
         synchronized(this) {

@@ -24,6 +24,10 @@ import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
 import com.ebookfrenzy.duvproject.data.local.TokenStore
 import com.ebookfrenzy.duvproject.ui.user.notifications.UnreadCountViewModel
+import androidx.appcompat.app.AlertDialog
+import com.ebookfrenzy.duvproject.ui.common.SwitchAccountViewModel
+import com.ebookfrenzy.duvproject.ui.common.openHome
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -34,6 +38,7 @@ class UserAccountActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var listener: NavController.OnDestinationChangedListener
     private val logoutViewModel: LogoutViewModel by viewModels()
+    private val switchViewModel: SwitchAccountViewModel by viewModels()
     private val unreadCount: UnreadCountViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
 
@@ -53,8 +58,7 @@ class UserAccountActivity : AppCompatActivity() {
         binding = ActivityUserAccountBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.userAccountToolbar)
-        binding.userGreeting.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
-            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
+        showGreeting()
 
 
         val drawerLayout: DrawerLayout = binding.drawerLayout
@@ -93,18 +97,55 @@ class UserAccountActivity : AppCompatActivity() {
         }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showBars = destination.id !in ownHeader
-            if (showBars) unreadCount.refresh()
+            if (showBars) {
+                unreadCount.refresh()
+                showGreeting() // the name may have changed in Edit Profile
+            }
             binding.appBarUser.isVisible = showBars
             bottomNavView.isVisible = showBars
             binding.container.updatePadding(top = if (showBars) barPadding else 0)
         }
         setUpDrawer(drawerLayout, navController)
+        showDrawerName(drawerLayout)
 
         collectWhenStarted(logoutViewModel.isLoading) { loader.setLoading(it) }
         collectWhenStarted(logoutViewModel.loggedOut) { openLogin() }
+        collectWhenStarted(switchViewModel.switching) { loader.setLoading(it) }
+        collectWhenStarted(switchViewModel.switched) { entertainer -> openHome(entertainer) }
+        collectWhenStarted(switchViewModel.errors) { showSnackbar(it) }
+    }
+
+    /**
+     * "Switch to Entertainer Account". Someone who signed up to hire gets the entertainer side added after saying
+     * yes; their user side stays, and the entertainer drawer switches back.
+     */
+    private fun switchToEntertainer() {
+        if (!switchViewModel.needsEntertainerRole) return switchViewModel.switchToEntertainer()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.switch_become_title)
+            .setMessage(R.string.switch_become_message)
+            .setPositiveButton(R.string.switch_become_yes) { _, _ -> switchViewModel.switchToEntertainer() }
+            .setNegativeButton(R.string.switch_become_no, null)
+            .show()
     }
 
     /** Drawer built from the Figma "User > Menu" frame (layout/drawer_user.xml). */
+    private fun showGreeting() {
+        binding.userGreeting.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
+    }
+
+    /** The drawer header shows the signed-in name; refreshed as the drawer opens, so Edit Profile changes show. */
+    private fun showDrawerName(drawerLayout: DrawerLayout) {
+        fun show() { binding.drawer.drawerName.text = tokenStore.fullName.orEmpty() }
+        show()
+        drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerStateChanged(newState: Int) {
+                if (newState != DrawerLayout.STATE_IDLE && !drawerLayout.isDrawerOpen(GravityCompat.START)) show()
+            }
+        })
+    }
+
     private fun setUpDrawer(drawerLayout: DrawerLayout, navController: NavController) = with(binding.drawer) {
         fun closeAnd(action: () -> Unit) = View.OnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -123,8 +164,7 @@ class UserAccountActivity : AppCompatActivity() {
         drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
         drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
         drawerPublicEvents.setOnClickListener(closeAnd { navController.navigate(R.id.publicEventsFragment) })
-        // Not built yet: Switch account. It just closes the drawer.
-        drawerSwitch.setOnClickListener(closeAnd {})
+        drawerSwitch.setOnClickListener(closeAnd(::switchToEntertainer))
     }
 
     /** Back in the app: something may have happened since. */
