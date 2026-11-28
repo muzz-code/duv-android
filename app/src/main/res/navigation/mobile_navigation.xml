@@ -123,4 +123,14 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.reviews.ReviewEntertainerFragment"
         android:label="@string/review_title"
         tools:layout="@layout/fragment_review_entertainer" />
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.EditProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_edit_profile" />
+    <fragment
+        android:id="@+id/inviteFriendsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment"
+        android:label="@string/invite_title"
+        tools:layout="@layout/fragment_invite_friends" />
 </navigation>

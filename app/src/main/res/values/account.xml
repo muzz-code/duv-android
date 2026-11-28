@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User Edit Profile and Invite Friends (Figma "User > Edit Profile", "Invite Friends"). -->
+<resources>
+    <string name="profile_title">Edit Profile</string>
+    <string name="profile_information">Profile information</string>
+    <string name="profile_hint_first">First Name</string>
+    <string name="profile_hint_last">Last Name</string>
+    <string name="profile_hint_phone">Phone</string>
+    <string name="profile_hint_alt_phone">Alternate Phone number (optional)</string>
+    <string name="profile_change_password">Change Password</string>
+    <string name="profile_password_note">Leave these empty to keep your password.</string>
+    <string name="profile_hint_old_password">Old Password</string>
+    <string name="profile_hint_new_password">New Password</string>
+    <string name="profile_hint_confirm_password">Confirm Password</string>
+    <string name="profile_update">Update Profile</string>
+    <string name="profile_saved">Profile updated</string>
+    <string name="profile_saved_with_password">Profile and password updated</string>
+    <string name="profile_photo_saved">Photo updated</string>
+    <string name="profile_error_password_short">New password must be at least 6 characters</string>
+    <string name="profile_error_password_match">The new passwords don\'t match</string>
+    <string name="profile_error_password_old">Enter your old password to change it</string>
+    <string name="profile_photo_description">Your profile photo. Tap to change it.</string>
+
+    <string name="invite_title">Invite Friends</string>
+    <string name="invite_heading">Spread the word!!!</string>
+    <string name="invite_intro">It is time to spread the excitement and help share the good news with your friends and family</string>
+    <string name="invite_message">Join me on DUV Live to find and hire great entertainers for your events. Sign up with my code %1$s.</string>
+    <string name="invite_subject">Join me on DUV Live</string>
+    <string name="invite_share_on">Share on %1$s</string>
+    <string name="invite_recommend">Recommend a Friend</string>
+    <string name="invite_hint_email">Email Address</string>
+    <string name="invite_hint_as">Select Relationship</string>
+    <string name="invite_as_user">Event organiser</string>
+    <string name="invite_as_entertainer">Entertainer</string>
+    <string name="invite_send">Recommend Friend</string>
+    <string name="invite_sent">Invitation sent to %1$s</string>
+    <string name="invite_code">Your code: %1$s · %2$d invited · %3$d joined</string>
+    <string name="invite_error_as">Choose what they\'d join DUV Live as</string>
+
+    <dimen name="invite_tile">42dp</dimen>
+    <dimen name="invite_tile_gap">4dp</dimen>
+    <dimen name="invite_tile_radius">8dp</dimen>
+    <dimen name="invite_tiles_top">24dp</dimen>
+    <dimen name="invite_text_tile">18sp</dimen>
+    <dimen name="invite_text_heading">16sp</dimen>
+
+    <style name="Invite.Tile" parent="">
+        <item name="android:layout_width">@dimen/invite_tile</item>
+        <item name="android:layout_height">@dimen/invite_tile</item>
+        <item name="android:layout_marginStart">@dimen/invite_tile_gap</item>
+        <item name="android:layout_marginEnd">@dimen/invite_tile_gap</item>
+        <item name="android:background">@drawable/bg_invite_tile</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">@dimen/invite_text_tile</item>
+    </style>
+</resources>

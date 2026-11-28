@@ -17,6 +17,7 @@ import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.databinding.FragmentHomeBinding
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
+import com.ebookfrenzy.duvproject.ui.user.account.InviteViewModel
 import com.ebookfrenzy.duvproject.ui.user.hire.EntertainerPhotos
 import com.ebookfrenzy.duvproject.ui.user.hire.HireEntertainersFragment
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventCardAdapter
@@ -36,6 +37,7 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModels()
+    private val invite: InviteViewModel by viewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
@@ -71,6 +73,27 @@ class HomeFragment : Fragment() {
             ArrayAdapter.createFromResource(requireContext(), R.array.recommendation_array, android.R.layout.simple_spinner_item)
                 .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
                 .let { recomendationSpinner.adapter = it }
+            homeRecommendSend.setOnClickListener {
+                // Spinner items: 0 is the "Select Relationship" prompt, then event organiser, then entertainer.
+                val choice = when (recomendationSpinner.selectedItemPosition) {
+                    1 -> "USER"
+                    2 -> "ENTERTAINER"
+                    else -> null
+                }
+                invite.invite(textInputLayout.text.toString(), choice)
+            }
+        }
+        collectWhenStarted(invite.sending) { binding.homeRecommendSend.isEnabled = !it }
+        collectWhenStarted(invite.sent) { email ->
+            requireActivity().showSnackbar(getString(R.string.invite_sent, email))
+            binding.textInputLayout.text = null
+            binding.recomendationSpinner.setSelection(0)
+        }
+        collectWhenStarted(invite.messages) { message ->
+            when (message) {
+                is EventMessage.Res -> requireActivity().showSnackbar(message.text)
+                is EventMessage.Text -> requireActivity().showSnackbar(message.text)
+            }
         }
         collectWhenStarted(viewModel.state) { state ->
             binding.homeRefresh.isRefreshing = state.loading && state.upcoming != null

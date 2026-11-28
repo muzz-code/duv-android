@@ -40,6 +40,10 @@ class TokenStore @Inject constructor(@ApplicationContext context: Context) {
         putString(KEY_FIRST_NAME, auth.user.firstName)
     }
 
+    /** After Edit Profile, so greetings use the new name. */
+    @Synchronized
+    fun saveFirstName(firstName: String) = prefs.edit { putString(KEY_FIRST_NAME, firstName) }
+
     @Synchronized
     fun clear() = prefs.edit { clear() }
 

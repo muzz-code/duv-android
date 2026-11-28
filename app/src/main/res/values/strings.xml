@@ -67,8 +67,9 @@
     <string name="no_request_found_nyou_can_create_a_new_nrequest_after_adding_a_nnew_event">No Request Found.\nYou can create a new \nRequest after adding a \nnew Event</string>
 
     <string-array name="recommendation_array">
-        <item>Select Relationship</item>
-        <item>Entertainer</item>
+        <item>@string/invite_hint_as</item>
+        <item>@string/invite_as_user</item>
+        <item>@string/invite_as_entertainer</item>
     </string-array>
     <string name="good_to_go">Good to go</string>
 

@@ -1,19 +1,126 @@
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Invite Friends": share tiles (Facebook, LinkedIn, X, Telegram, WhatsApp, Email) with the user's
+     referral code, then Recommend a Friend. Tiles are brand-coloured placeholders until Figma's logos are exported. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    tools:context="com.ebookfrenzy.duvproject.ui.entertainer.InviteFriendsFragment">
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment">
 
-  <LinearLayout
-      android:layout_width="match_parent"
-      android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-<!--    <ImageView-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:src="@drawable/face"/>-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/setup_header_height"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space">
 
-  </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/setup_section_top"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/invite_heading"
+                android:textColor="@color/setup_heading"
+                android:textSize="@dimen/invite_text_heading" />
 
-</androidx.core.widget.NestedScrollView>
+            <TextView
+                style="@style/Hire.SectionText"
+                android:gravity="center"
+                android:text="@string/invite_intro" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/invite_tiles_top"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/invite_facebook"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#1877F2"
+                    android:text="f" />
+
+                <TextView
+                    android:id="@+id/invite_linkedin"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#0A66C2"
+                    android:text="in" />
+
+                <TextView
+                    android:id="@+id/invite_x"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#000000"
+                    android:text="X" />
+
+                <TextView
+                    android:id="@+id/invite_telegram"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#229ED9"
+                    android:text="✈" />
+
+                <TextView
+                    android:id="@+id/invite_whatsapp"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#25D366"
+                    android:text="✆" />
+
+                <TextView
+                    android:id="@+id/invite_mail"
+                    style="@style/Invite.Tile"
+                    android:backgroundTint="#8E8E8E"
+                    android:text="✉" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/invite_code"
+                style="@style/Hire.SectionText"
+                android:layout_marginTop="@dimen/setup_field_gap"
+                android:gravity="center"
+                android:textColor="@color/setup_field_hint"
+                tools:text="Your code: KEMI42 · 2 invited · 1 joined" />
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/setup_section_gap"
+                android:text="@string/invite_recommend" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/review_row_gap"
+                android:background="@color/events_divider" />
+
+            <EditText
+                android:id="@+id/invite_email"
+                style="@style/Setup.Field"
+                android:drawableStart="@drawable/ic_email"
+                android:drawablePadding="@dimen/hire_row_text_gap"
+                android:hint="@string/invite_hint_email"
+                android:inputType="textEmailAddress" />
+
+            <EditText
+                android:id="@+id/invite_as"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/invite_hint_as" />
+
+            <Button
+                android:id="@+id/invite_send"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/invite_send" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>
