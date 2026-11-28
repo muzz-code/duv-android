@@ -45,4 +45,29 @@
         android:name="com.ebookfrenzy.duvproject.ui.entertainer.bidding.BidFragment"
         android:label="@string/bid_title"
         tools:layout="@layout/fragment_bid" />
+    <fragment
+        android:id="@+id/bookingsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.work.BookingsFragment"
+        android:label="@string/bookings_title"
+        tools:layout="@layout/fragment_bookings" />
+    <fragment
+        android:id="@+id/paymentHistoryFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment"
+        android:label="@string/earnings_title"
+        tools:layout="@layout/fragment_payment_history" />
+    <fragment
+        android:id="@+id/paymentReceiptFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment"
+        android:label="@string/earnings_title"
+        tools:layout="@layout/fragment_payment_receipt" />
+    <fragment
+        android:id="@+id/myReviewsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.work.MyReviewsFragment"
+        android:label="@string/my_reviews_title"
+        tools:layout="@layout/fragment_my_reviews" />
+    <fragment
+        android:id="@+id/navigation_notifications"
+        android:name="com.ebookfrenzy.duvproject.ui.user.notifications.NotificationsFragment"
+        android:label="@string/notifications_title"
+        tools:layout="@layout/fragment_notifications" />
 </navigation>

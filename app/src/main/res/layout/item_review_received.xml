@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One review an organiser left: stars, who and when, the four categories, and the comment. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/events_card_row_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:orientation="vertical"
+    android:padding="@dimen/public_detail_row_gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/review_stars"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/setup_button"
+            android:textSize="@dimen/my_reviews_stars_text"
+            tools:text="★★★★☆" />
+
+        <TextView
+            android:id="@+id/review_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:textColor="@color/auction_label"
+            android:textSize="@dimen/auction_text_small"
+            tools:text="Dec 2, 2026" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/review_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_medium"
+        android:textColor="@color/setup_title"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="Kemi Ade" />
+
+    <TextView
+        android:id="@+id/review_categories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/auction_label"
+        android:textSize="@dimen/auction_text_small"
+        tools:text="Professionalism 5 · Accommodating 4 · Talent 5 · Recommend 5" />
+
+    <TextView
+        android:id="@+id/review_comment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/auction_row_gap"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="Kept the dance floor full all night." />
+</LinearLayout>

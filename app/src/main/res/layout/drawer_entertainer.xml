@@ -70,6 +70,30 @@
             android:drawableStart="@drawable/ic_drawer_auctions"
             android:text="@string/bidding_title" />
 
+        <TextView
+            android:id="@+id/drawer_bookings"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_my_events"
+            android:text="@string/bookings_title" />
+
+        <TextView
+            android:id="@+id/drawer_earnings"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_payments"
+            android:text="@string/earnings_title" />
+
+        <TextView
+            android:id="@+id/drawer_reviews"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_review"
+            android:text="@string/my_reviews_title" />
+
+        <TextView
+            android:id="@+id/drawer_notifications"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_notifications"
+            android:text="@string/notifications_title" />
+
         <View
             style="@style/Drawer.Divider"
             android:layout_marginTop="@dimen/drawer_section_gap" />

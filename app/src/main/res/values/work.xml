@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entertainer side: bookings, earnings and reviews. No Figma frame; follows the user side's styles. -->
+<resources>
+    <string name="bookings_title">Bookings</string>
+    <string name="bookings_tab_upcoming">Upcoming</string>
+    <string name="bookings_tab_past">Past</string>
+    <string name="bookings_empty_upcoming">No upcoming bookings.\nAccepted requests and auctions you win show here.</string>
+    <string name="bookings_empty_past">No past bookings yet.</string>
+
+    <string name="earnings_title">Earnings</string>
+    <string name="earnings_empty">No earnings yet.\nPayments for your bookings show here.</string>
+
+    <string name="my_reviews_title">Reviews</string>
+    <string name="my_reviews_empty">No reviews yet.\nOrganisers can review you after a booking is done.</string>
+    <string name="my_reviews_average">%1$.1f</string>
+    <plurals name="my_reviews_count">
+        <item quantity="one">from %d review</item>
+        <item quantity="other">from %d reviews</item>
+    </plurals>
+    <string name="my_reviews_stars_description">%1$d out of 5 stars</string>
+    <string name="my_reviews_categories">Professionalism %1$d · Accommodating %2$d · Talent %3$d · Recommend %4$d</string>
+    <string name="my_reviews_anonymous">An organiser</string>
+
+    <dimen name="my_reviews_average_text">40sp</dimen>
+    <dimen name="my_reviews_stars_text">18sp</dimen>
+</resources>

@@ -31,6 +31,9 @@ import com.ebookfrenzy.duvproject.databinding.ActivityUserBinding
 import com.ebookfrenzy.duvproject.ui.common.SwitchAccountViewModel
 import com.ebookfrenzy.duvproject.ui.common.openHome
 import com.ebookfrenzy.duvproject.data.local.TokenStore
+import androidx.core.os.bundleOf
+import com.ebookfrenzy.duvproject.ui.user.notifications.UnreadCountViewModel
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -41,6 +44,7 @@ class EntertainerActivity : AppCompatActivity() {
     private lateinit var binding: ActivityUserBinding
     private val logoutViewModel: LogoutViewModel by viewModels()
     private val switchViewModel: SwitchAccountViewModel by viewModels()
+    private val unreadCount: UnreadCountViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
     @Inject lateinit var tokenStore: TokenStore
 
@@ -83,9 +87,24 @@ class EntertainerActivity : AppCompatActivity() {
             R.id.entertainerProfileFragment, R.id.emergencyContactFragment,
             R.id.gigRequestsFragment, R.id.gigDetailFragment,
             R.id.biddingFragment, R.id.bidFragment,
+            R.id.bookingsFragment, R.id.paymentHistoryFragment, R.id.paymentReceiptFragment, R.id.myReviewsFragment,
+            R.id.navigation_notifications,
         )
+        // Bell: opens Notifications; the red dot shows only when something is unread.
+        binding.appBarUser.entertainerProfileAppBarNotificationBellImage.setOnClickListener { navController.navigate(R.id.navigation_notifications) }
+        collectWhenStarted(unreadCount.unread) { unread ->
+            binding.appBarUser.entertainerProfileAppBarNotificationBellImage.setImageResource(
+                if (unread > 0) R.drawable.notification_bell_icon else R.drawable.notification_bell_plain,
+            )
+            binding.appBarUser.entertainerProfileAppBarNotificationBellImage.contentDescription = if (unread > 0) {
+                getString(R.string.notifications_bell_unread, unread.toInt())
+            } else {
+                getString(R.string.notifications_bell)
+            }
+        }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showAppBar = destination.id !in ownHeader
+            if (showAppBar) unreadCount.refresh()
             binding.appBarUser.appBarLayout.isVisible = showAppBar
             // The scrolling-view behaviour keeps the old app-bar offset unless the content is reset too.
             binding.appBarUser.contentUser.root.translationY = 0f
@@ -122,6 +141,12 @@ class EntertainerActivity : AppCompatActivity() {
         drawerDashboard.setOnClickListener(closeAnd { navController.navigate(R.id.dashboardFragment) })
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.gigRequestsFragment) })
         drawerAuctions.setOnClickListener(closeAnd { navController.navigate(R.id.biddingFragment) })
+        drawerBookings.setOnClickListener(closeAnd { navController.navigate(R.id.bookingsFragment) })
+        drawerEarnings.setOnClickListener(closeAnd {
+            navController.navigate(R.id.paymentHistoryFragment, bundleOf(PaymentHistoryFragment.ARG_EARNINGS to true))
+        })
+        drawerReviews.setOnClickListener(closeAnd { navController.navigate(R.id.myReviewsFragment) })
+        drawerNotifications.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_notifications) })
         drawerEntertainerProfile.setOnClickListener(closeAnd { navController.navigate(R.id.entertainerProfileFragment) })
         drawerBank.setOnClickListener(closeAnd { SetupDialogFragment.show(supportFragmentManager, Step.BANK) })
         drawerEmergency.setOnClickListener(closeAnd { navController.navigate(R.id.emergencyContactFragment) })
