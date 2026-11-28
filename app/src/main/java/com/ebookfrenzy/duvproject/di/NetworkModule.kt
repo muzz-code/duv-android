@@ -10,6 +10,7 @@ import com.ebookfrenzy.duvproject.data.remote.ReviewApi
 import com.ebookfrenzy.duvproject.data.remote.NotificationApi
 import com.ebookfrenzy.duvproject.data.remote.AccountApi
 import com.ebookfrenzy.duvproject.data.remote.AuctionApi
+import com.ebookfrenzy.duvproject.data.remote.BiddingApi
 import com.ebookfrenzy.duvproject.data.remote.GigApi
 import com.ebookfrenzy.duvproject.data.remote.AuthInterceptor
 import com.ebookfrenzy.duvproject.data.remote.TokenAuthenticator
@@ -112,6 +113,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideGigApi(retrofit: Retrofit): GigApi = retrofit.create(GigApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideBiddingApi(retrofit: Retrofit): BiddingApi = retrofit.create(BiddingApi::class.java)
 
     @Provides
     @Singleton

@@ -82,6 +82,7 @@ class EntertainerActivity : AppCompatActivity() {
         val ownHeader = setOf(
             R.id.entertainerProfileFragment, R.id.emergencyContactFragment,
             R.id.gigRequestsFragment, R.id.gigDetailFragment,
+            R.id.biddingFragment, R.id.bidFragment,
         )
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showAppBar = destination.id !in ownHeader
@@ -120,6 +121,7 @@ class EntertainerActivity : AppCompatActivity() {
         drawerClose.setOnClickListener { drawerLayout.closeDrawer(GravityCompat.START) }
         drawerDashboard.setOnClickListener(closeAnd { navController.navigate(R.id.dashboardFragment) })
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.gigRequestsFragment) })
+        drawerAuctions.setOnClickListener(closeAnd { navController.navigate(R.id.biddingFragment) })
         drawerEntertainerProfile.setOnClickListener(closeAnd { navController.navigate(R.id.entertainerProfileFragment) })
         drawerBank.setOnClickListener(closeAnd { SetupDialogFragment.show(supportFragmentManager, Step.BANK) })
         drawerEmergency.setOnClickListener(closeAnd { navController.navigate(R.id.emergencyContactFragment) })

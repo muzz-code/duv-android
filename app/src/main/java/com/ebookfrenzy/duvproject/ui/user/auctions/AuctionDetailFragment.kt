@@ -84,24 +84,12 @@ class AuctionDetailFragment : Fragment() {
         auctionEventWhen.text = AuctionFormat.eventWhen(auction)
 
         auctionRows.removeAllViews()
-        fun row(label: Int, value: String?) {
-            if (value.isNullOrBlank()) return
+        AuctionFormat.details(auction, ::getString, format = { res, a, b -> getString(res, a, b) }).forEach { (label, value) ->
             ItemAuctionRowBinding.inflate(layoutInflater, auctionRows, true).apply {
                 auctionRowLabel.setText(label)
                 auctionRowValue.text = value
             }
         }
-        row(R.string.auction_label_status, getString(stage.label))
-        row(R.string.auction_label_window, getString(R.string.auction_window,
-            auction.opensAt?.let(AuctionFormat::moment) ?: getString(R.string.auction_now),
-            AuctionFormat.moment(auction.closesAt)))
-        row(R.string.auction_label_budget, AuctionFormat.budget(auction) { res, a, b -> getString(res, a, b) })
-        row(R.string.auction_label_type, AuctionFormat.typeLabel(auction.entertainerType) ?: getString(R.string.auction_any_type))
-        row(R.string.auction_label_place, auction.placeOfEvent)
-        row(R.string.auction_label_audience, auction.audienceSize)
-        row(R.string.auction_label_age, auction.ageGroup)
-        row(R.string.auction_label_genre, auction.preferredGenre)
-        row(R.string.auction_label_language, auction.preferredLanguage)
 
         auctionBidsHeading.text = getString(R.string.auction_bids_heading, bidList.size)
         bids.submitList(bidList)

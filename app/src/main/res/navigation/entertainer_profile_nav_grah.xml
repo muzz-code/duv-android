@@ -35,4 +35,14 @@
         android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment"
         android:label="@string/gig_title"
         tools:layout="@layout/fragment_gig_detail" />
+    <fragment
+        android:id="@+id/biddingFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.bidding.BiddingFragment"
+        android:label="@string/bidding_title"
+        tools:layout="@layout/fragment_bidding" />
+    <fragment
+        android:id="@+id/bidFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.bidding.BidFragment"
+        android:label="@string/bid_title"
+        tools:layout="@layout/fragment_bid" />
 </navigation>

@@ -13,12 +13,14 @@ sealed interface ApiResult<out T> {
 
     /**
      * [message] is ready to show to the user. [fieldErrors] maps a request field name (e.g. "email")
-     * to the backend's message for it, when the backend rejected specific fields.
+     * to the backend's message for it, when the backend rejected specific fields. [code] is the backend's
+     * machine-readable error code (e.g. "FORBIDDEN"), when it sent one.
      */
     data class Failure(
         val message: String,
         val fieldErrors: Map<String, String> = emptyMap(),
         val isNetworkError: Boolean = false,
+        val code: String? = null,
     ) : ApiResult<Nothing>
 }
 
@@ -34,6 +36,7 @@ suspend fun <T> apiCall(gson: Gson, block: suspend () -> T): ApiResult<T> = try 
     ApiResult.Failure(
         message = error?.message?.takeIf { it.isNotBlank() } ?: "Something went wrong (${e.code()}). Please try again.",
         fieldErrors = error?.fieldErrors.orEmpty().associate { it.field to it.message },
+        code = error?.code,
     )
 } catch (e: IOException) {
     ApiResult.Failure(

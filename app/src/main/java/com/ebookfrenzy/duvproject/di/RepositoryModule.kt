@@ -23,6 +23,8 @@ import com.ebookfrenzy.duvproject.data.repository.NetworkAccountSwitchRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAccountRepository
 import com.ebookfrenzy.duvproject.data.repository.PublicEventRepository
 import com.ebookfrenzy.duvproject.data.repository.AuctionRepository
+import com.ebookfrenzy.duvproject.data.repository.BiddingRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkBiddingRepository
 import com.ebookfrenzy.duvproject.data.repository.GigRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkGigRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAuctionRepository
@@ -94,4 +96,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindGigRepository(impl: NetworkGigRepository): GigRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBiddingRepository(impl: NetworkBiddingRepository): BiddingRepository
 }

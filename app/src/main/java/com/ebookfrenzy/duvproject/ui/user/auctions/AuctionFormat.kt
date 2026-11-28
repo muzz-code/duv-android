@@ -47,6 +47,26 @@ object AuctionFormat {
 
     fun typeLabel(type: String?): String? = SetupOptions.entertainmentTypes.labelFor(type)
 
+    /** The "Auction Details" lines (label, value), skipping what the organiser left empty. */
+    fun details(
+        auction: AuctionDto,
+        string: (Int) -> String,
+        format: (Int, String, String?) -> String,
+        now: Instant = Instant.now(),
+    ): List<Pair<Int, String>> = listOf(
+        R.string.auction_label_status to string(AuctionStage.of(auction, now).label),
+        R.string.auction_label_window to format(
+            R.string.auction_window, auction.opensAt?.let(::moment) ?: string(R.string.auction_now), moment(auction.closesAt),
+        ),
+        R.string.auction_label_budget to budget(auction, format),
+        R.string.auction_label_type to (typeLabel(auction.entertainerType) ?: string(R.string.auction_any_type)),
+        R.string.auction_label_place to auction.placeOfEvent,
+        R.string.auction_label_audience to auction.audienceSize,
+        R.string.auction_label_age to auction.ageGroup,
+        R.string.auction_label_genre to auction.preferredGenre,
+        R.string.auction_label_language to auction.preferredLanguage,
+    ).mapNotNull { (label, value) -> value?.takeIf { it.isNotBlank() }?.let { label to it } }
+
     @ColorRes
     fun colour(stage: AuctionStage): Int = when (stage) {
         AuctionStage.SCHEDULED -> R.color.auction_scheduled

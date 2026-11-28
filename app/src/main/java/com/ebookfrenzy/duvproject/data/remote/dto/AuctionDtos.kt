@@ -62,3 +62,9 @@ data class CreateAuctionBody(
 )
 
 data class AwardBody(val bidId: Long)
+
+/** Entertainer side: an auction they bid on, their bid, and whether the organiser chose it. */
+data class MyBidDto(val auction: AuctionDto, val bid: BidDto, val won: Boolean)
+
+/** Place or change a bid (whole naira). */
+data class BidBody(val amount: Long, val message: String?)

@@ -64,6 +64,12 @@
             android:drawableStart="@drawable/ic_drawer_requests"
             android:text="@string/gigs_title" />
 
+        <TextView
+            android:id="@+id/drawer_auctions"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_auctions"
+            android:text="@string/bidding_title" />
+
         <View
             style="@style/Drawer.Divider"
             android:layout_marginTop="@dimen/drawer_section_gap" />
