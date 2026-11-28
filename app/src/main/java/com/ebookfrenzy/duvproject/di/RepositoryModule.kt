@@ -15,7 +15,9 @@ import com.ebookfrenzy.duvproject.data.repository.NetworkReviewRepository
 import com.ebookfrenzy.duvproject.data.repository.ReviewRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkNotificationRepository
 import com.ebookfrenzy.duvproject.data.repository.NotificationRepository
+import com.ebookfrenzy.duvproject.data.repository.AccountDeletionRepository
 import com.ebookfrenzy.duvproject.data.repository.AccountRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkAccountDeletionRepository
 import com.ebookfrenzy.duvproject.data.repository.AccountSwitchRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAccountSwitchRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAccountRepository
@@ -82,4 +84,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAccountSwitchRepository(impl: NetworkAccountSwitchRepository): AccountSwitchRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAccountDeletionRepository(impl: NetworkAccountDeletionRepository): AccountDeletionRepository
 }

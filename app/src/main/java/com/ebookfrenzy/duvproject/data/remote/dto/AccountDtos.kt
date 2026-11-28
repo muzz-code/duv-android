@@ -19,3 +19,6 @@ data class ReferralSummaryDto(
     val invitesSent: Int,
     val friendsJoined: Int,
 )
+
+/** "Delete my account" confirmation: the account's password. */
+data class DeleteAccountBody(val password: String)

@@ -153,4 +153,9 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.auctions.AuctionDetailFragment"
         android:label="@string/auction_detail_title"
         tools:layout="@layout/fragment_auction_detail" />
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.ebookfrenzy.duvproject.ui.user.settings.SettingsFragment"
+        android:label="@string/settings_title"
+        tools:layout="@layout/fragment_settings" />
 </navigation>

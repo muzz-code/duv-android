@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings tab: help and legal links, app version, and Delete my account. (No Figma frame for it yet.) -->
+<resources>
+    <!-- Where help and legal links go. The email is the one on Figma's receipt. A link left empty hides its row,
+         so fill these in once DUV's pages exist. -->
+    <string name="settings_support_email" translatable="false">info@duvlive.com</string>
+    <string name="settings_terms_url" translatable="false"></string>
+    <string name="settings_privacy_url" translatable="false"></string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_contact">Contact support</string>
+    <string name="settings_contact_subject">DUV Live support</string>
+    <string name="settings_terms">Terms of Service</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">App version</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_delete">Delete my account</string>
+    <string name="settings_delete_note">Erases your details and signs you out on every device.</string>
+    <string name="settings_no_app">No app on this phone can open that.</string>
+
+    <string name="settings_delete_title">Delete your account?</string>
+    <string name="settings_delete_message">This can\'t be undone. Your name, phone, photo and any entertainer details (bank account, ID, contacts) are erased, upcoming events are cancelled and the entertainers are told.\n\nPast bookings and payments stay on the other person\'s side as \"Deleted user\".\n\nEnter your password to confirm.</string>
+    <string name="settings_delete_password">Password</string>
+    <string name="settings_delete_yes">Delete account</string>
+    <string name="settings_delete_no">Keep it</string>
+    <string name="settings_delete_password_needed">Enter your password to delete your account.</string>
+    <string name="settings_deleted">Your account has been deleted.</string>
+
+    <dimen name="settings_row_height">52dp</dimen>
+    <dimen name="settings_text_row">15sp</dimen>
+    <dimen name="settings_text_note">12sp</dimen>
+    <dimen name="settings_dialog_padding">24dp</dimen>
+</resources>

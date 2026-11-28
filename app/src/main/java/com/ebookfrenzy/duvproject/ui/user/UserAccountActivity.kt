@@ -65,7 +65,8 @@ class UserAccountActivity : AppCompatActivity() {
         val bottomNavView: BottomNavigationView = binding.navigationView
         val navController: NavController =
             findNavController(R.id.nav_host_fragment_activity_user_account)
-        appBarConfiguration = AppBarConfiguration(navController.graph, drawerLayout)
+        // Home and the Settings tab are top level: the app bar shows the menu button there, not a back arrow.
+        appBarConfiguration = AppBarConfiguration(setOf(R.id.navigation_home, R.id.nav_settings), drawerLayout)
         supportActionBar?.setHomeAsUpIndicator(R.drawable.hamburger_menu)
 
         setupActionBarWithNavController(navController, appBarConfiguration)
