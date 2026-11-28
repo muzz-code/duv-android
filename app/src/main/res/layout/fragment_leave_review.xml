@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Leave A Review": completed bookings waiting for a review, or the empty state. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.reviews.LeaveReviewFragment">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/reviews_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/reviews_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/events_list_side"
+                android:paddingTop="@dimen/events_list_top"
+                android:paddingEnd="@dimen/events_list_side"
+                android:paddingBottom="@dimen/setup_bottom_space"
+                tools:listitem="@layout/item_review_card" />
+
+            <LinearLayout
+                android:id="@+id/reviews_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="@dimen/setup_screen_margin"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/events_empty_icon"
+                    android:layout_height="@dimen/events_empty_icon"
+                    android:alpha="0.35"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star_filled" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/events_empty_gap"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/reviews_empty"
+                    android:textColor="@color/events_empty"
+                    android:textSize="@dimen/events_text_empty" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/review_row_gap"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/reviews_empty_hint"
+                    android:textColor="@color/events_empty"
+                    android:textSize="@dimen/hire_text_meta" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

@@ -21,6 +21,7 @@ import com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventFormat
 import com.ebookfrenzy.duvproject.ui.user.payments.PaymentCheckoutFragment
 import com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment
+import com.ebookfrenzy.duvproject.ui.user.reviews.ReviewEntertainerFragment
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
@@ -49,7 +50,6 @@ class RequestDetailFragment : Fragment() {
             setupHeader.setupHeaderTitle.setText(R.string.requests_title)
             setupHeader.setupBack.setOnClickListener { findNavController().navigateUp() }
             requestCancel.setOnClickListener { confirmCancel() }
-            requestComplete.setOnClickListener { viewModel.complete() }
         }
         collectWhenStarted(viewModel.state) { state ->
             loader.setLoading(state.loading)
@@ -102,7 +102,19 @@ class RequestDetailFragment : Fragment() {
             }
         }
         requestCancel.isVisible = RequestText.canCancel(request)
-        requestComplete.isVisible = RequestText.canComplete(request)
+        // After the event: confirm it happened, then review the entertainer.
+        val completed = request.status == "COMPLETED"
+        requestComplete.isVisible = RequestText.canComplete(request) || completed
+        requestComplete.setText(if (completed) R.string.request_leave_review else R.string.request_complete)
+        requestComplete.setOnClickListener {
+            if (completed) {
+                findNavController().navigate(
+                    R.id.reviewEntertainerFragment, bundleOf(ReviewEntertainerFragment.ARG_REQUEST_ID to request.id),
+                )
+            } else {
+                viewModel.complete()
+            }
+        }
 
         requestFields.removeAllViews()
         RequestText.start(request)?.let { start ->

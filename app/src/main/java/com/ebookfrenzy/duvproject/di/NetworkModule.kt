@@ -6,6 +6,7 @@ import com.ebookfrenzy.duvproject.data.remote.EntertainerApi
 import com.ebookfrenzy.duvproject.data.remote.EventApi
 import com.ebookfrenzy.duvproject.data.remote.HireApi
 import com.ebookfrenzy.duvproject.data.remote.PaymentApi
+import com.ebookfrenzy.duvproject.data.remote.ReviewApi
 import com.ebookfrenzy.duvproject.data.remote.AuthInterceptor
 import com.ebookfrenzy.duvproject.data.remote.TokenAuthenticator
 import com.google.gson.Gson
@@ -87,6 +88,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun providePaymentApi(retrofit: Retrofit): PaymentApi = retrofit.create(PaymentApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideReviewApi(retrofit: Retrofit): ReviewApi = retrofit.create(ReviewApi::class.java)
 
     @Provides
     @Singleton

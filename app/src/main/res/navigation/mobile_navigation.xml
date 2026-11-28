@@ -111,4 +111,16 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment"
         android:label="@string/receipt_title"
         tools:layout="@layout/fragment_payment_receipt" />
+
+    <!-- Reviews: completed bookings to rate, and the review form. -->
+    <fragment
+        android:id="@+id/leaveReviewFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.reviews.LeaveReviewFragment"
+        android:label="@string/reviews_title"
+        tools:layout="@layout/fragment_leave_review" />
+    <fragment
+        android:id="@+id/reviewEntertainerFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.reviews.ReviewEntertainerFragment"
+        android:label="@string/review_title"
+        tools:layout="@layout/fragment_review_entertainer" />
 </navigation>

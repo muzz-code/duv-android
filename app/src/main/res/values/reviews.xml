@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User reviews (Figma "User > Leave A Review" and "Review Entertainer"). -->
+<resources>
+    <string name="reviews_title">Leave A Review</string>
+    <string name="reviews_empty">You have not reviewed any entertainer</string>
+    <string name="reviews_empty_hint">Entertainers you hire show here after their event, so you can rate them.</string>
+    <string name="reviews_line">%1$s at %2$s on %3$s</string>
+    <string name="reviews_rate_now">Rate Now</string>
+    <string name="review_title">Review</string>
+    <string name="review_professionalism">Professionalism</string>
+    <string name="review_accommodating">Accommodating</string>
+    <string name="review_overall_talent">Overall Talent</string>
+    <string name="review_recommend">Recommend</string>
+    <string name="review_hint">Your review (optional)</string>
+    <string name="review_submit">Review Entertainer</string>
+    <string name="review_rate_all">Give each of the four a rating from 1 to 5 stars</string>
+    <string name="review_thanks">Thanks! Your review of %1$s is up.</string>
+    <string name="review_star_description">%1$s: %2$d of 5 stars</string>
+    <string name="review_star_set">Rate %1$s %2$d of 5</string>
+    <string name="request_leave_review">Leave a Review</string>
+
+    <color name="review_star">#000000</color>
+    <color name="review_star_empty">#999999</color>
+
+    <dimen name="review_star_touch">40dp</dimen>
+    <dimen name="review_star_size">22dp</dimen>
+    <dimen name="review_row_gap">6dp</dimen>
+    <dimen name="review_photo">100dp</dimen>
+    <dimen name="review_text_label">13sp</dimen>
+    <dimen name="reviews_card_photo">72dp</dimen>
+    <dimen name="reviews_button_height">30dp</dimen>
+    <dimen name="reviews_button_padding">16dp</dimen>
+
+    <style name="Review.Row" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/review_row_gap</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Review.Label" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textColor">@color/setup_field_text</item>
+        <item name="android:textSize">@dimen/review_text_label</item>
+    </style>
+
+    <style name="Review.Stars" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+</resources>
