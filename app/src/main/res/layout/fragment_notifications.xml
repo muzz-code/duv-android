@@ -1,21 +1,79 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Notification": notification cards, newest first, or the empty state. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/setup_surface"
     tools:context="com.ebookfrenzy.duvproject.ui.user.notifications.NotificationsFragment">
 
-    <TextView
-        android:id="@+id/text_notifications"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/notifications_refresh"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/notifications_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingEnd="@dimen/setup_screen_margin"
+                android:paddingBottom="@dimen/setup_bottom_space"
+                tools:listitem="@layout/item_notification" />
+
+            <LinearLayout
+                android:id="@+id/notifications_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="@dimen/setup_screen_margin"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/events_empty_icon"
+                    android:layout_height="@dimen/events_empty_icon"
+                    android:alpha="0.3"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/notification_bell_plain" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/events_empty_gap"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/notifications_empty"
+                    android:textColor="@color/events_empty"
+                    android:textSize="@dimen/events_text_empty" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+
+    <TextView
+        android:id="@+id/notifications_mark_all"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/setup_header_height"
+        android:layout_gravity="end|top"
+        android:layout_marginEnd="@dimen/notifications_mark_all_end"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:paddingStart="@dimen/events_pill_padding"
+        android:paddingEnd="@dimen/events_pill_padding"
+        android:text="@string/notifications_mark_all"
+        android:textColor="@color/setup_button"
+        android:textSize="@dimen/notifications_text_body"
+        android:visibility="gone" />
+</FrameLayout>

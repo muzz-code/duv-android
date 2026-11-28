@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One notification (Figma "Notification" card): title, date, message; a dot marks it unread. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/notifications_card_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/notifications_card_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/notification_dot"
+            android:layout_width="@dimen/notifications_dot"
+            android:layout_height="@dimen/notifications_dot"
+            android:layout_marginEnd="@dimen/review_row_gap"
+            android:background="@drawable/bg_unread_dot" />
+
+        <TextView
+            android:id="@+id/notification_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_semibold"
+            android:maxLines="1"
+            android:textAllCaps="true"
+            android:textColor="@color/setup_field_text"
+            android:textSize="@dimen/notifications_text_title"
+            tools:text="New award" />
+
+        <TextView
+            android:id="@+id/notification_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="@color/setup_field_hint"
+            android:textSize="@dimen/notifications_text_date"
+            tools:text="29-07-21" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/notification_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/review_row_gap"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:textColor="@color/setup_field_text"
+        android:textSize="@dimen/notifications_text_body"
+        tools:text="You have been awarded the DUV CERTIFIED Award" />
+</LinearLayout>

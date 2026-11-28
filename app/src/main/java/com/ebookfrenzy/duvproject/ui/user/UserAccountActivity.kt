@@ -23,6 +23,7 @@ import com.ebookfrenzy.duvproject.ui.common.LogoutViewModel
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
 import com.ebookfrenzy.duvproject.data.local.TokenStore
+import com.ebookfrenzy.duvproject.ui.user.notifications.UnreadCountViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -33,6 +34,7 @@ class UserAccountActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var listener: NavController.OnDestinationChangedListener
     private val logoutViewModel: LogoutViewModel by viewModels()
+    private val unreadCount: UnreadCountViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
 
     @Inject lateinit var tokenStore: TokenStore
@@ -71,10 +73,24 @@ class UserAccountActivity : AppCompatActivity() {
             R.id.requestsFragment, R.id.requestDetailFragment,
             R.id.paymentCheckoutFragment, R.id.paymentHistoryFragment, R.id.paymentReceiptFragment,
             R.id.leaveReviewFragment, R.id.reviewEntertainerFragment,
+            R.id.navigation_notifications,
         )
         val barPadding = binding.container.paddingTop
+        // Bell: opens Notifications; the red dot shows only when something is unread.
+        binding.notificationBell.setOnClickListener { navController.navigate(R.id.navigation_notifications) }
+        collectWhenStarted(unreadCount.unread) { unread ->
+            binding.notificationBell.setImageResource(
+                if (unread > 0) R.drawable.notification_bell_icon else R.drawable.notification_bell_plain,
+            )
+            binding.notificationBell.contentDescription = if (unread > 0) {
+                getString(R.string.notifications_bell_unread, unread.toInt())
+            } else {
+                getString(R.string.notifications_bell)
+            }
+        }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showBars = destination.id !in ownHeader
+            if (showBars) unreadCount.refresh()
             binding.appBarUser.isVisible = showBars
             bottomNavView.isVisible = showBars
             binding.container.updatePadding(top = if (showBars) barPadding else 0)
@@ -99,11 +115,17 @@ class UserAccountActivity : AppCompatActivity() {
         drawerHire.setOnClickListener(closeAnd { navController.navigate(R.id.hireEntertainersFragment) })
         drawerPayments.setOnClickListener(closeAnd { navController.navigate(R.id.paymentHistoryFragment) })
         drawerReview.setOnClickListener(closeAnd { navController.navigate(R.id.leaveReviewFragment) })
+        drawerNotifications.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_notifications) })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
-        // Not built yet: Notifications, Public Events,
-        // Switch account, Edit Profile, Invite Friends. They just close the drawer for now.
-        listOf(drawerNotifications, drawerPublicEvents,
+        // Not built yet: Public Events, Switch account, Edit Profile, Invite Friends. They just close the drawer.
+        listOf(drawerPublicEvents,
             drawerSwitch, drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
+    }
+
+    /** Back in the app: something may have happened since. */
+    override fun onResume() {
+        super.onResume()
+        unreadCount.refresh()
     }
 
     override fun onDestroy() {
