@@ -1,6 +1,7 @@
 package com.ebookfrenzy.duvproject.data.remote
 
 import com.ebookfrenzy.duvproject.data.remote.dto.ChangePasswordBody
+import com.ebookfrenzy.duvproject.data.remote.dto.DeleteAccountBody
 import com.ebookfrenzy.duvproject.data.remote.dto.InviteBody
 import com.ebookfrenzy.duvproject.data.remote.dto.ReferralSummaryDto
 import com.ebookfrenzy.duvproject.data.remote.dto.UpdateProfileBody
@@ -33,6 +34,10 @@ interface AccountApi {
 
     @POST("api/v1/auth/change-password")
     suspend fun changePassword(@Body body: ChangePasswordBody): Response<Unit>
+
+    /** Settings > Delete my account. 204 when done. */
+    @POST("api/v1/users/me/delete")
+    suspend fun deleteAccount(@Body body: DeleteAccountBody): Response<Unit>
 
     @GET("api/v1/referrals/me")
     suspend fun referrals(): ReferralSummaryDto
