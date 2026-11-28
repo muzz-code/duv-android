@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entertainer "Requests": requests from organisers, newest to answer first, or the empty state. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigRequestsFragment">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/gigs_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/gigs_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingTop="@dimen/events_list_top"
+                android:paddingEnd="@dimen/setup_screen_margin"
+                android:paddingBottom="@dimen/setup_bottom_space"
+                tools:listitem="@layout/item_gig_card" />
+
+            <LinearLayout
+                android:id="@+id/gigs_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/events_empty_icon"
+                    android:layout_height="@dimen/events_empty_icon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_drawer_requests"
+                    android:tint="@color/events_empty" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/events_empty_gap"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/gigs_empty"
+                    android:textColor="@color/events_empty"
+                    android:textSize="@dimen/events_text_empty" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

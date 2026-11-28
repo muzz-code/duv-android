@@ -66,6 +66,8 @@ data class HireRequestDto(
     val offeredPrice: Double? = null,
     val note: String? = null,
     val createdAt: String? = null,
+    /** The organiser (the entertainer's view). */
+    val client: HireClientSummary? = null,
 ) {
     data class HireEventSummary(
         val id: Long,
@@ -75,7 +77,15 @@ data class HireRequestDto(
         val venue: String? = null,
         val state: String? = null,
         val cityLga: String? = null,
+        val streetAddress: String? = null,
+        val city: String? = null,
+        val landmark: String? = null,
+        val addressNotes: String? = null,
+        val description: String? = null,
     )
+
+    /** [phone] arrives once the booking is accepted. */
+    data class HireClientSummary(val id: Long, val name: String?, val phone: String? = null)
 
     /** [photoUrl] is the entertainer's photo endpoint path, or null. */
     data class HireEntertainerSummary(

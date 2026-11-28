@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entertainer side: hire requests from organisers ("gigs"). No Figma frame; follows the user side's styles. -->
+<resources>
+    <string name="gigs_title">Requests</string>
+    <string name="gigs_empty">No requests yet.\nOrganisers can find you once DUV approves your profile.</string>
+    <string name="gig_title">Request</string>
+    <string name="gig_from">From %1$s</string>
+    <string name="gig_offer">Offer</string>
+    <string name="gig_note">Note from the organiser</string>
+    <string name="gig_event">Event Details</string>
+    <string name="gig_label_date">Date</string>
+    <string name="gig_label_time">Time</string>
+    <string name="gig_label_venue">Venue</string>
+    <string name="gig_label_address">Address</string>
+    <string name="gig_label_landmark">Landmark</string>
+    <string name="gig_label_directions">Directions</string>
+    <string name="gig_label_area">Area</string>
+    <string name="gig_label_about">About the event</string>
+    <string name="gig_organiser">Organiser</string>
+    <string name="gig_label_name">Name</string>
+    <string name="gig_label_phone">Phone</string>
+    <string name="gig_phone_after">Shared once you accept</string>
+    <string name="gig_time_range">%1$s – %2$s</string>
+    <string name="gig_accept">Accept</string>
+    <string name="gig_decline">Decline</string>
+    <string name="gig_cancel">Cancel booking</string>
+    <string name="gig_call">Call %1$s</string>
+    <string name="gig_accepted">Accepted. The organiser has been told.</string>
+    <string name="gig_declined">Declined. The organiser has been told.</string>
+    <string name="gig_cancelled">Booking cancelled. The organiser has been told.</string>
+    <string name="gig_decline_title">Decline this request?</string>
+    <string name="gig_cancel_title">Cancel this booking?</string>
+    <string name="gig_cancel_message">The organiser is counting on you, so only cancel if you really can\'t make it.</string>
+    <string name="gig_reason_hint">Reason (optional)</string>
+    <string name="gig_keep">Keep it</string>
+    <string name="gig_status_message_pending">%1$s would like to book you for %2$s.</string>
+    <string name="gig_status_message_accepted">You\'re booked for %1$s.</string>
+    <string name="gig_status_message_declined">You declined this request.</string>
+    <string name="gig_status_message_cancelled">This booking was cancelled.</string>
+    <string name="gig_status_message_cancelled_reason">This booking was cancelled: %1$s</string>
+    <string name="gig_status_message_completed">The organiser marked this performance as done.</string>
+    <string name="gig_card_description">%1$s, %2$s, %3$s, %4$s</string>
+
+    <dimen name="gig_text_price">24sp</dimen>
+</resources>

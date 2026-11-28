@@ -79,7 +79,10 @@ class EntertainerActivity : AppCompatActivity() {
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
         // The set-up forms draw their own Figma header (back arrow + title), so the app bar steps aside there.
-        val ownHeader = setOf(R.id.entertainerProfileFragment, R.id.emergencyContactFragment)
+        val ownHeader = setOf(
+            R.id.entertainerProfileFragment, R.id.emergencyContactFragment,
+            R.id.gigRequestsFragment, R.id.gigDetailFragment,
+        )
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showAppBar = destination.id !in ownHeader
             binding.appBarUser.appBarLayout.isVisible = showAppBar
@@ -116,6 +119,7 @@ class EntertainerActivity : AppCompatActivity() {
         }
         drawerClose.setOnClickListener { drawerLayout.closeDrawer(GravityCompat.START) }
         drawerDashboard.setOnClickListener(closeAnd { navController.navigate(R.id.dashboardFragment) })
+        drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.gigRequestsFragment) })
         drawerEntertainerProfile.setOnClickListener(closeAnd { navController.navigate(R.id.entertainerProfileFragment) })
         drawerBank.setOnClickListener(closeAnd { SetupDialogFragment.show(supportFragmentManager, Step.BANK) })
         drawerEmergency.setOnClickListener(closeAnd { navController.navigate(R.id.emergencyContactFragment) })

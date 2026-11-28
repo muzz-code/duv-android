@@ -25,4 +25,14 @@
         android:name="com.ebookfrenzy.duvproject.ui.entertainer.EditProfileFragment"
         android:label="EditProfileFragment"
         tools:layout="@layout/fragment_edit_profile"/>
+    <fragment
+        android:id="@+id/gigRequestsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigRequestsFragment"
+        android:label="@string/gigs_title"
+        tools:layout="@layout/fragment_gig_requests" />
+    <fragment
+        android:id="@+id/gigDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment"
+        android:label="@string/gig_title"
+        tools:layout="@layout/fragment_gig_detail" />
 </navigation>

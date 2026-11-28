@@ -19,4 +19,5 @@
     <string name="switch_become_message">You\'ll set up an entertainer profile (stage name, bank account, ID and so on), and DUV will review it before people can hire you.\n\nYour events, requests and payments stay as they are. Switch back any time from the menu.</string>
     <string name="switch_become_yes">Continue</string>
     <string name="switch_become_no">Not now</string>
+    <string name="drawer_account_setup">ACCOUNT SET-UP</string>
 </resources>

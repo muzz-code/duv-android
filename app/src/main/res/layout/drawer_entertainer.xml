@@ -59,6 +59,20 @@
             android:text="@string/dashboard" />
 
         <TextView
+            android:id="@+id/drawer_requests"
+            style="@style/Drawer.Item"
+            android:drawableStart="@drawable/ic_drawer_requests"
+            android:text="@string/gigs_title" />
+
+        <View
+            style="@style/Drawer.Divider"
+            android:layout_marginTop="@dimen/drawer_section_gap" />
+
+        <TextView
+            style="@style/Drawer.Label"
+            android:text="@string/drawer_account_setup" />
+
+        <TextView
             android:id="@+id/drawer_entertainer_profile"
             style="@style/Drawer.Item.Roboto"
             android:drawableStart="@drawable/ic_drawer_entertainer_profile"

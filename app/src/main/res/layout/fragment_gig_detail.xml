@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One request an entertainer received: what's on offer, the event and where it is, the organiser, and the
+     actions (Accept / Decline while pending, Cancel booking once accepted). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <LinearLayout
+            android:id="@+id/gig_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/events_list_top"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space"
+            android:visibility="invisible"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/gig_event_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="@color/setup_title"
+                    android:textSize="@dimen/events_text_detail_title"
+                    tools:text="Wedding" />
+
+                <TextView
+                    android:id="@+id/gig_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textSize="@dimen/auction_text_body"
+                    tools:text="Pending"
+                    tools:textColor="@color/request_pending" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/gig_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/auction_row_gap"
+                android:fontFamily="@font/poppins"
+                android:textColor="@color/events_card_text"
+                android:textSize="@dimen/auction_text_body"
+                tools:text="Kemi Ade would like to book you for ₦150,000." />
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/auction_section_gap"
+                android:text="@string/gig_offer" />
+
+            <TextView
+                android:id="@+id/gig_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/setup_title"
+                android:textSize="@dimen/gig_text_price"
+                tools:text="₦150,000" />
+
+            <TextView
+                android:id="@+id/gig_note_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/auction_row_gap"
+                android:fontFamily="@font/poppins"
+                android:text="@string/gig_note"
+                android:textColor="@color/auction_label"
+                android:textSize="@dimen/auction_text_body" />
+
+            <TextView
+                android:id="@+id/gig_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/setup_title"
+                android:textSize="@dimen/auction_text_body"
+                tools:text="Please play Afrobeats." />
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/auction_section_gap"
+                android:text="@string/gig_event" />
+
+            <LinearLayout
+                android:id="@+id/gig_event_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/auction_section_gap"
+                android:text="@string/gig_organiser" />
+
+            <LinearLayout
+                android:id="@+id/gig_organiser_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/gig_call"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:visibility="gone"
+                tools:text="Call Kemi Ade"
+                tools:visibility="visible" />
+
+            <Button
+                android:id="@+id/gig_accept"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/gig_accept"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/gig_decline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/auction_row_gap"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:text="@string/gig_decline"
+                android:textColor="@color/setup_status_error"
+                android:textSize="@dimen/auction_text_body"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/gig_cancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/auction_row_gap"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:text="@string/gig_cancel"
+                android:textColor="@color/setup_status_error"
+                android:textSize="@dimen/auction_text_body"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>
