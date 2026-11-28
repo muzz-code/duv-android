@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Auctions" (empty state) and "Hire Entertainers > Auction", plus the auction detail with its bids. -->
+<resources>
+    <string name="auctions_title">Auctions</string>
+    <string name="auctions_empty">No Auction Found.\nYou can create a new\nAuction after adding a\nnew Event</string>
+    <string name="auctions_add">Create an auction</string>
+
+    <string name="auction_hint_type">Entertainer Type</string>
+    <string name="auction_hint_place">Choose a place of event</string>
+    <string name="auction_hint_audience">Select an audience size</string>
+    <string name="auction_hint_age">Select the event\'s age group</string>
+    <string name="auction_hint_genre">Preferred Genre</string>
+    <string name="auction_hint_language">Preferred Language</string>
+    <string name="auction_hint_start">Auction Start Date</string>
+    <string name="auction_hint_end">Auction End Date</string>
+    <string name="auction_hint_base">Base Budget (in Naira)</string>
+    <string name="auction_hint_highest">Highest Budget (in Naira)</string>
+    <string name="auction_create">Start Auction</string>
+    <string name="auction_created">Auction started. Entertainers have been told about it.</string>
+    <string name="auction_error_event">Choose the event this auction is for.</string>
+    <string name="auction_error_dates">Choose the auction start and end dates.</string>
+    <string name="auction_error_end_before_start">The auction can\'t end before it starts.</string>
+    <string name="auction_error_after_event">The auction must end before your event. Choose an earlier end date.</string>
+    <string name="auction_error_end_passed">That end date has passed. Choose a later one.</string>
+
+    <string name="auction_status_scheduled">Starts soon</string>
+    <string name="auction_status_open">Open</string>
+    <string name="auction_status_closed">Choose a winner</string>
+    <string name="auction_status_awarded">Booked</string>
+    <string name="auction_status_cancelled">Cancelled</string>
+    <plurals name="auction_bids">
+        <item quantity="one">%d bid</item>
+        <item quantity="other">%d bids</item>
+    </plurals>
+    <string name="auction_opens">Bidding opens %1$s</string>
+    <string name="auction_closes">Bids close %1$s</string>
+    <string name="auction_closed_on">Closed %1$s</string>
+    <string name="auction_ended_early">Bidding ended early</string>
+    <string name="auction_budget_range">%1$s – %2$s</string>
+    <string name="auction_budget_up_to">Up to %1$s</string>
+    <string name="auction_budget_from">From %1$s</string>
+    <string name="auction_card_description">%1$s auction, %2$s, %3$s</string>
+
+    <string name="auction_detail_title">Auction</string>
+    <string name="auction_details">Auction Details</string>
+    <string name="auction_label_status">Status</string>
+    <string name="auction_label_window">Bidding</string>
+    <string name="auction_label_budget">Budget</string>
+    <string name="auction_label_type">Entertainer</string>
+    <string name="auction_label_place">Place of event</string>
+    <string name="auction_label_audience">Audience</string>
+    <string name="auction_label_age">Age group</string>
+    <string name="auction_label_genre">Genre</string>
+    <string name="auction_label_language">Language</string>
+    <string name="auction_any_type">Any type</string>
+    <string name="auction_window">%1$s – %2$s</string>
+    <string name="auction_now">Now</string>
+    <string name="auction_bids_heading">Bids (%1$d)</string>
+    <string name="auction_bids_empty">No bids yet. Entertainers who match will be told about your auction.</string>
+    <string name="auction_bids_waiting">Bidding hasn\'t started yet.</string>
+    <string name="auction_choose">Choose</string>
+    <string name="auction_winner">Winner</string>
+    <string name="auction_rating">★ %1$.1f (%2$d)</string>
+    <string name="auction_no_reviews">No reviews yet</string>
+    <string name="auction_choose_confirm">Book %1$s for %2$s at %3$s? The other bidders will be told someone else was chosen.</string>
+    <string name="auction_choose_yes">Book them</string>
+    <string name="auction_awarded">Booked! You\'ll find it in Requests, ready to pay.</string>
+    <string name="auction_cancel">Cancel Auction</string>
+    <string name="auction_cancel_confirm">Cancel this auction? Entertainers won\'t be able to bid any more.</string>
+    <string name="auction_cancel_yes">Cancel auction</string>
+    <string name="auction_cancel_no">Keep it</string>
+    <string name="auction_cancelled">Auction cancelled.</string>
+    <string name="auction_view_requests">View in Requests</string>
+
+    <color name="auction_scheduled">#1F4E9C</color>
+    <color name="auction_open">#1E7B34</color>
+    <color name="auction_closed">#8A4B00</color>
+    <color name="auction_awarded">#570808</color>
+    <color name="auction_cancelled">#80000000</color>
+    <color name="auction_label">#6F5B5B</color>
+
+    <dimen name="auction_bid_photo">48dp</dimen>
+    <dimen name="auction_row_gap">8dp</dimen>
+    <dimen name="auction_section_gap">20dp</dimen>
+    <dimen name="auction_label_width">120dp</dimen>
+    <dimen name="auction_choose_height">32dp</dimen>
+    <dimen name="auction_text_title">16sp</dimen>
+    <dimen name="auction_text_body">13sp</dimen>
+    <dimen name="auction_text_small">11sp</dimen>
+    <dimen name="auction_text_amount">15sp</dimen>
+</resources>

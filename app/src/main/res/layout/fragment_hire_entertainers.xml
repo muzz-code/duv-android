@@ -88,23 +88,86 @@
                     android:textSize="@dimen/hire_text_intro"
                     tools:text="@string/hire_recommended_intro" />
 
-                <TextView
-                    android:id="@+id/hire_auction_note"
-                    style="@style/Hire.SectionText"
-                    android:layout_marginTop="@dimen/setup_field_gap"
-                    android:text="@string/hire_auction_coming_soon"
-                    android:visibility="gone" />
+                <!-- Shared by both tabs: the event to hire for. -->
+                <EditText
+                    android:id="@+id/hire_event"
+                    style="@style/Setup.Field.Dropdown"
+                    android:hint="@string/hire_hint_event" />
+
+                <!-- Figma "Auction" tab: entertainers bid; the organiser picks one. -->
+                <LinearLayout
+                    android:id="@+id/hire_auction_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/auction_type"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_type" />
+
+                    <EditText
+                        android:id="@+id/auction_place"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_place" />
+
+                    <EditText
+                        android:id="@+id/auction_audience"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_audience" />
+
+                    <EditText
+                        android:id="@+id/auction_age"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_age" />
+
+                    <EditText
+                        android:id="@+id/auction_genre"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_genre" />
+
+                    <EditText
+                        android:id="@+id/auction_language"
+                        style="@style/Setup.Field"
+                        android:hint="@string/auction_hint_language"
+                        android:inputType="textCapWords" />
+
+                    <EditText
+                        android:id="@+id/auction_start"
+                        style="@style/Setup.Field.Picker"
+                        android:hint="@string/auction_hint_start" />
+
+                    <EditText
+                        android:id="@+id/auction_end"
+                        style="@style/Setup.Field.Picker"
+                        android:hint="@string/auction_hint_end" />
+
+                    <EditText
+                        android:id="@+id/auction_base"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_base" />
+
+                    <EditText
+                        android:id="@+id/auction_highest"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/auction_hint_highest" />
+
+                    <Button
+                        android:id="@+id/auction_create"
+                        style="@style/Setup.Button"
+                        android:layout_width="@dimen/hire_button_width"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/setup_button_gap"
+                        android:text="@string/auction_create"
+                        android:textSize="@dimen/setup_text_small_button" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/hire_recommended_form"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-
-                    <EditText
-                        android:id="@+id/hire_event"
-                        style="@style/Setup.Field.Dropdown"
-                        android:hint="@string/hire_hint_event" />
 
                     <EditText
                         android:id="@+id/hire_type"

@@ -1,44 +1,74 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Auctions": the user's auctions, or the empty state; + starts an auction from Hire Entertainers. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/setup_surface"
     tools:context="com.ebookfrenzy.duvproject.ui.user.auctions.AuctionsFragment">
 
-    <ImageView
-        android:id="@+id/action_image_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_auction"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.354" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/auctions_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
 
-    <TextView
-        android:id="@+id/no_auction_found_text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:fontFamily="@font/roboto"
-        android:textColor="@color/light_gray"
-        android:text="No Auction Found.\nYou can create a new \nAuction after adding a \nnew Event"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/action_image_view" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/auctions_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingTop="@dimen/events_list_top"
+                android:paddingEnd="@dimen/setup_screen_margin"
+                android:paddingBottom="@dimen/setup_bottom_space"
+                tools:listitem="@layout/item_auction_card" />
+
+            <LinearLayout
+                android:id="@+id/auctions_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/events_empty_icon"
+                    android:layout_height="@dimen/events_empty_icon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_auction" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/events_empty_gap"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/auctions_empty"
+                    android:textColor="@color/events_empty"
+                    android:textSize="@dimen/events_text_empty" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/auctions_add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/margin_26dp"
-        android:layout_marginBottom="32dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/events_fab_margin"
+        android:contentDescription="@string/auctions_add"
         android:src="@drawable/ic_add"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:tint="@color/white" />
+        app:backgroundTint="@color/setup_button"
+        app:tint="@color/setup_surface" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

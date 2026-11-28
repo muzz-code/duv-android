@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One auction: the event, what the organiser asked for, and the bids (cheapest first) with Choose. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.auctions.AuctionDetailFragment">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/auction_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/auction_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingTop="@dimen/events_list_top"
+                android:paddingEnd="@dimen/setup_screen_margin"
+                android:paddingBottom="@dimen/setup_bottom_space"
+                android:visibility="invisible"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/auction_event_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="@color/setup_title"
+                    android:textSize="@dimen/events_text_detail_title"
+                    tools:text="Anniversary" />
+
+                <TextView
+                    android:id="@+id/auction_event_when"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:textColor="@color/events_card_text"
+                    android:textSize="@dimen/auction_text_body"
+                    tools:text="Thu, DEC 24, 2026 · Yaba, Lagos" />
+
+                <TextView
+                    style="@style/Setup.Heading"
+                    android:layout_marginTop="@dimen/auction_section_gap"
+                    android:text="@string/auction_details" />
+
+                <LinearLayout
+                    android:id="@+id/auction_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/auction_bids_heading"
+                    style="@style/Setup.Heading"
+                    android:layout_marginTop="@dimen/auction_section_gap"
+                    tools:text="Bids (2)" />
+
+                <TextView
+                    android:id="@+id/auction_bids_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/auction_row_gap"
+                    android:fontFamily="@font/poppins"
+                    android:textColor="@color/auction_label"
+                    android:textSize="@dimen/auction_text_body"
+                    android:visibility="gone"
+                    tools:text="@string/auction_bids_empty" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/auction_bids"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/auction_row_gap"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_bid" />
+
+                <Button
+                    android:id="@+id/auction_view_requests"
+                    style="@style/Setup.Button"
+                    android:layout_marginTop="@dimen/setup_button_gap"
+                    android:text="@string/auction_view_requests"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/auction_cancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/auction_section_gap"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="@string/auction_cancel"
+                    android:textColor="@color/setup_status_error"
+                    android:textSize="@dimen/auction_text_body"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

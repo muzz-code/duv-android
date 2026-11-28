@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One bid: photo, stage name, type and rating, the amount and message, and Choose (or the Winner label). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/auction_row_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:orientation="vertical"
+    android:padding="@dimen/public_detail_row_gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/bid_photo"
+            android:layout_width="@dimen/auction_bid_photo"
+            android:layout_height="@dimen/auction_bid_photo"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_setup_photo_placeholder"
+            app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/public_detail_row_gap"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/bid_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:maxLines="1"
+                android:textColor="@color/setup_title"
+                android:textSize="@dimen/auction_text_body"
+                tools:text="DJ Dax · DJ" />
+
+            <TextView
+                android:id="@+id/bid_rating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:textColor="@color/auction_label"
+                android:textSize="@dimen/auction_text_small"
+                tools:text="★ 4.5 (3)" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/bid_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/auction_text_amount"
+            tools:text="₦200,000" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/bid_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/auction_row_gap"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="Full set with lights." />
+
+    <TextView
+        android:id="@+id/bid_choose"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/auction_choose_height"
+        android:layout_gravity="end"
+        android:layout_marginTop="@dimen/auction_row_gap"
+        android:background="@drawable/bg_setup_chip"
+        android:backgroundTint="@color/setup_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:minWidth="88dp"
+        android:paddingStart="@dimen/public_detail_row_gap"
+        android:paddingEnd="@dimen/public_detail_row_gap"
+        android:text="@string/auction_choose"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/auction_text_body" />
+</LinearLayout>

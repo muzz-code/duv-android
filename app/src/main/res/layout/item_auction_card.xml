@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One auction: event name and status, when the event is, the bidding window, bid count and budget. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/events_card_row_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/public_detail_row_gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/auction_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_medium"
+            android:maxLines="1"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/auction_text_title"
+            tools:text="Anniversary" />
+
+        <TextView
+            android:id="@+id/auction_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium"
+            android:textSize="@dimen/auction_text_small"
+            tools:text="Open"
+            tools:textColor="@color/auction_open" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/auction_event_when"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/auction_text_small"
+        tools:text="Thu, DEC 24, 2026 · Yaba, Lagos" />
+
+    <TextView
+        android:id="@+id/auction_window"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/auction_row_gap"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/auction_label"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="Bids close Dec 20" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/auction_bids"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/auction_text_body"
+            tools:text="3 bids" />
+
+        <TextView
+            android:id="@+id/auction_budget"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:textColor="@color/events_card_text"
+            android:textSize="@dimen/auction_text_body"
+            tools:text="₦100,000 – ₦500,000" />
+    </LinearLayout>
+</LinearLayout>
