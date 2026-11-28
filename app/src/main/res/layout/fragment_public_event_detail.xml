@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma public event detail: photo, name with date and city, Start / End Time, Venue / Organizer and More
+     Information. The organiser also sees DUV's review and can edit or cancel. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.publicevents.PublicEventDetailFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/public_detail_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/setup_header_height"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space"
+            android:visibility="invisible"
+            tools:visibility="visible">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/public_detail_photo"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/public_detail_photo"
+                android:layout_marginTop="@dimen/public_detail_gap"
+                android:background="@color/public_photo_placeholder"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/PublicEvents.Rounded" />
+
+            <TextView
+                android:id="@+id/public_detail_review"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/public_detail_gap"
+                android:background="@drawable/bg_public_chip"
+                android:fontFamily="@font/poppins"
+                android:padding="@dimen/public_detail_row_gap"
+                android:textSize="@dimen/public_text_note"
+                android:visibility="gone"
+                tools:backgroundTint="#FFF3E0"
+                tools:text="@string/public_review_pending"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/public_detail_gap"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/public_detail_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="@color/public_text"
+                    android:textSize="@dimen/public_text_detail_title"
+                    tools:text="Food Fest" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/public_detail_day"
+                        style="@style/PublicEvents.Label"
+                        android:textColor="@color/setup_button"
+                        tools:text="Sep. 4" />
+
+                    <TextView
+                        android:id="@+id/public_detail_city"
+                        style="@style/PublicEvents.Label"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:textSize="@dimen/public_text_detail_date"
+                        tools:text="Abuja Municipal" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:background="@color/events_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/PublicEvents.Label" android:text="@string/public_start_time" />
+
+                    <TextView
+                        android:id="@+id/public_detail_start"
+                        style="@style/PublicEvents.Value"
+                        tools:text="Sat, Sep 4, 2027\n12:00AM" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/PublicEvents.Label" android:text="@string/public_end_time" />
+
+                    <TextView
+                        android:id="@+id/public_detail_end"
+                        style="@style/PublicEvents.Value"
+                        android:gravity="end"
+                        tools:text="Mon, Sep 13, 2027\n12:00AM" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/PublicEvents.Label" android:text="@string/public_venue" />
+
+                    <TextView
+                        android:id="@+id/public_detail_venue"
+                        style="@style/PublicEvents.Value"
+                        tools:text="Sadju Hall, 4th Street" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/public_detail_organizer_box"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/PublicEvents.Label" android:text="@string/public_organizer" />
+
+                    <TextView
+                        android:id="@+id/public_detail_organizer"
+                        style="@style/PublicEvents.Value"
+                        android:gravity="end"
+                        tools:text="John Doe" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/public_detail_more_label"
+                style="@style/PublicEvents.Label"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:text="@string/public_more_info" />
+
+            <TextView
+                android:id="@+id/public_detail_more"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:textColor="@color/public_text"
+                android:textSize="@dimen/public_text_body"
+                tools:text="Food, music and friends." />
+
+            <TextView
+                android:id="@+id/public_detail_link_label"
+                style="@style/PublicEvents.Label"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:text="@string/public_link" />
+
+            <TextView
+                android:id="@+id/public_detail_link"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoLink="web"
+                android:fontFamily="@font/poppins"
+                android:textColor="@color/setup_button"
+                android:textColorLink="@color/setup_button"
+                android:textSize="@dimen/public_text_body"
+                tools:text="https://duvlive.com/e/1" />
+
+            <Button
+                android:id="@+id/public_detail_edit"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/public_edit"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/public_detail_cancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/public_detail_row_gap"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:text="@string/public_cancel"
+                android:textColor="@color/setup_status_error"
+                android:textSize="@dimen/public_text_body"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

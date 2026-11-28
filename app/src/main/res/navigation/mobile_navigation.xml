@@ -133,4 +133,19 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment"
         android:label="@string/invite_title"
         tools:layout="@layout/fragment_invite_friends" />
+    <fragment
+        android:id="@+id/publicEventsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.publicevents.PublicEventsFragment"
+        android:label="@string/public_title"
+        tools:layout="@layout/fragment_public_events" />
+    <fragment
+        android:id="@+id/addPublicEventFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.publicevents.AddPublicEventFragment"
+        android:label="@string/public_add"
+        tools:layout="@layout/fragment_add_public_event" />
+    <fragment
+        android:id="@+id/publicEventDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.publicevents.PublicEventDetailFragment"
+        android:label="@string/public_detail_title"
+        tools:layout="@layout/fragment_public_event_detail" />
 </navigation>

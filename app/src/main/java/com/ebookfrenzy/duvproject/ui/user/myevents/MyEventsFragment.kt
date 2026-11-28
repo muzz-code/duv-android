@@ -109,7 +109,7 @@ class MyEventsFragment : Fragment() {
     }
 
     /** Equal gaps between the two columns and between rows. */
-    private class GridGap(private val column: Int, private val row: Int) : RecyclerView.ItemDecoration() {
+    internal class GridGap(private val column: Int, private val row: Int) : RecyclerView.ItemDecoration() {
         override fun getItemOffsets(out: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
             val position = parent.getChildAdapterPosition(view)
             if (position == RecyclerView.NO_POSITION) return

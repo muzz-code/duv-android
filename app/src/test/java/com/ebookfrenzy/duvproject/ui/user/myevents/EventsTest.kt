@@ -78,7 +78,7 @@ class EventsTest {
         override suspend fun save(id: Long?, request: EventRequest): ApiResult<EventDto> {
             saved = id to request
             return ApiResult.Success(
-                EventDto(9, request.title, request.eventType, request.startsAt, request.endsAt, null, request.state,
+                EventDto(9, request.title, request.eventType ?: "OTHER", request.startsAt, request.endsAt, null, request.state,
                     request.cityLga, request.description, false, "ACTIVE", request.streetAddress, request.city,
                     request.landmark, request.addressNotes),
             )

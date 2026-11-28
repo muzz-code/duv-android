@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PublicEvents.Rounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/public_card_radius</item>
+    </style>
+
+    <style name="PublicEvents.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textColor">@color/public_text</item>
+        <item name="android:textSize">@dimen/public_text_label</item>
+    </style>
+
+    <style name="PublicEvents.Value" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textColor">@color/public_muted</item>
+        <item name="android:textSize">@dimen/public_text_value</item>
+    </style>
+</resources>
