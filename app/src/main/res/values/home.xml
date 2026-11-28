@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User home (Figma "User > Dashboard"). -->
+<resources>
+    <string name="home_hello">Hello, %1$s</string>
+    <string name="home_hello_plain">Hello</string>
+    <string name="home_requests">Requests</string>
+    <string name="home_no_requests">No Request Found.</string>
+    <string name="home_recommend">Recommend a friend</string>
+    <string name="home_see_all">View all</string>
+    <string name="home_see_all_events">View all upcoming events</string>
+    <string name="home_see_all_requests">View all requests</string>
+
+    <dimen name="home_section_top">24dp</dimen>
+    <dimen name="home_side">24dp</dimen>
+    <dimen name="home_row_gap">14dp</dimen>
+    <dimen name="home_row_padding_v">8dp</dimen>
+    <dimen name="home_event_card_width">170dp</dimen>
+    <dimen name="home_request_card_width">170dp</dimen>
+    <dimen name="home_empty_icon">64dp</dimen>
+    <dimen name="home_empty_top">16dp</dimen>
+    <dimen name="home_text_section">16sp</dimen>
+    <dimen name="home_text_see_all">13sp</dimen>
+
+    <style name="Home.SectionHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/home_section_top</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/home_side</item>
+        <item name="android:paddingEnd">@dimen/home_side</item>
+    </style>
+
+    <style name="Home.SectionTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textColor">@color/setup_title</item>
+        <item name="android:textSize">@dimen/home_text_section</item>
+    </style>
+
+    <style name="Home.SeeAll" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/events_more_touch</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:text">@string/home_see_all</item>
+        <item name="android:textColor">@color/setup_button</item>
+        <item name="android:textSize">@dimen/home_text_see_all</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Home.Row" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:nestedScrollingEnabled">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/home_side</item>
+        <item name="android:paddingTop">@dimen/home_row_padding_v</item>
+        <item name="android:paddingEnd">@dimen/home_side</item>
+        <item name="android:paddingBottom">@dimen/home_row_padding_v</item>
+    </style>
+
+    <style name="Home.Empty" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/home_empty_top</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Home.EmptyIcon" parent="">
+        <item name="android:layout_width">@dimen/home_empty_icon</item>
+        <item name="android:layout_height">@dimen/home_empty_icon</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Home.EmptyText" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/events_empty_gap</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/events_empty</item>
+        <item name="android:textSize">@dimen/events_text_empty</item>
+    </style>
+</resources>

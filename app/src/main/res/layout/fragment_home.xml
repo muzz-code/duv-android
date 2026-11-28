@@ -1,176 +1,180 @@
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Dashboard": upcoming events and requests (or their empty states), then Recommend a Friend.
+     + adds an event. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/setup_surface"
+    tools:context=".ui.user.home.HomeFragment">
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/home_refresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:backgroundTint="@color/black"
-        tools:context="com.ebookfrenzy.duvproject.ui.user.home.HomeFragment">
+        android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/calender_image_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_28dp"
-            android:src="@drawable/ic_calendar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/you_have_no_event_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/roboto"
-            android:text="@string/you_have_no_upcoming_events"
-            android:textAlignment="center"
-            android:textColor="@color/light_gray"
-            android:textSize="12sp"
-            app:layout_constraintEnd_toEndOf="@+id/calender_image_view"
-            app:layout_constraintStart_toStartOf="@+id/calender_image_view"
-            app:layout_constraintTop_toBottomOf="@id/calender_image_view" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/plus_fab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:src="@drawable/ic_add"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/you_have_no_event_text_view"
-            app:layout_constraintTop_toBottomOf="@id/you_have_no_event_text_view"
-            app:tint="@color/white" />
-
-        <ImageView
-            android:id="@+id/request_image_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:src="@drawable/ic_request"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/plus_fab" />
-
-        <TextView
-            android:id="@+id/no_request_found_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:fontFamily="@font/roboto"
-            android:text="No Request Found."
-            android:textAlignment="center"
-            android:textColor="@color/light_gray"
-            android:textSize="18sp"
-            app:layout_constraintEnd_toEndOf="@+id/request_image_view"
-            app:layout_constraintStart_toStartOf="@+id/request_image_view"
-            app:layout_constraintTop_toBottomOf="@id/request_image_view" />
-
-        <TextView
-            android:id="@+id/recommend_a_friend_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_28dp"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/poppins_medium"
-            android:text="Recommend a friend"
-            android:textColor="@color/light_oxblood"
-            android:textSize="@dimen/text_size_16sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/no_request_found_text_view" />
-
-        <View
-            android:id="@+id/fragment_home_view"
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="@dimen/margin_24dp"
-            android:layout_marginTop="@dimen/margin_8dp"
-            android:background="#DBDBDB"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/recommend_a_friend_text_view" />
+            android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/fragment_home_email_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_16dp"
-            android:fontFamily="@font/poppins"
-            android:text="Email"
-            android:textColor="#CC5C4B4B"
-            android:textSize="14sp"
-            app:layout_constraintStart_toStartOf="@+id/fragment_home_view"
-            app:layout_constraintTop_toBottomOf="@id/fragment_home_view" />
-
-
-        <EditText
-            android:id="@+id/textInputLayout"
-            android:layout_width="@dimen/margin_0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/margin_24dp"
-            android:layout_marginTop="@dimen/margin_8dp"
-            android:background="@drawable/edit_text_background"
-            android:drawableLeft="@drawable/ic_email"
-            android:drawablePadding="@dimen/margin_12dp"
-            android:hint="Email Address"
-            android:paddingVertical="12dp"
-            android:paddingStart="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/fragment_home_email_text_view" />
-
-
-        <TextView
-            android:id="@+id/recommend_as_text_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/poppins"
-            android:text="Recommend As"
-            android:textColor="#CC5C4B4B"
-            android:textSize="14sp"
-            app:layout_constraintStart_toStartOf="@+id/fragment_home_email_text_view"
-            app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/recommendation_spinner_layout"
-            android:layout_width="0dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginHorizontal="@dimen/margin_24dp"
-            android:background="@drawable/edit_text_background"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/recommend_as_text_view">
-
-            <Spinner
-                android:id="@+id/recomendation_spinner"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:paddingVertical="@dimen/margin_10dp"
-                android:paddingStart="@dimen/margin_14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/setup_bottom_space">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- Upcoming events -->
+                <LinearLayout style="@style/Home.SectionHeader">
 
+                    <TextView
+                        style="@style/Home.SectionTitle"
+                        android:text="@string/events_upcoming" />
 
-        <Button
-            style="@style/recommend_oxblood_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/margin_24dp"
-            android:paddingVertical="@dimen/margin_10dp"
-            android:text="Recommend Friend"
-            android:textAllCaps="false"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/recommendation_spinner_layout" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.core.widget.NestedScrollView>
+                    <TextView
+                        android:id="@+id/home_events_all"
+                        style="@style/Home.SeeAll"
+                        android:contentDescription="@string/home_see_all_events" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/home_events"
+                    style="@style/Home.Row"
+                    tools:listitem="@layout/item_event_card" />
+
+                <LinearLayout
+                    android:id="@+id/home_events_empty"
+                    style="@style/Home.Empty">
+
+                    <ImageView
+                        style="@style/Home.EmptyIcon"
+                        android:src="@drawable/ic_calendar" />
+
+                    <TextView
+                        style="@style/Home.EmptyText"
+                        android:text="@string/you_have_no_upcoming_events" />
+                </LinearLayout>
+
+                <!-- Requests -->
+                <LinearLayout style="@style/Home.SectionHeader">
+
+                    <TextView
+                        style="@style/Home.SectionTitle"
+                        android:text="@string/home_requests" />
+
+                    <TextView
+                        android:id="@+id/home_requests_all"
+                        style="@style/Home.SeeAll"
+                        android:contentDescription="@string/home_see_all_requests" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/home_requests"
+                    style="@style/Home.Row"
+                    tools:listitem="@layout/item_request_card" />
+
+                <LinearLayout
+                    android:id="@+id/home_requests_empty"
+                    style="@style/Home.Empty">
+
+                    <ImageView
+                        style="@style/Home.EmptyIcon"
+                        android:src="@drawable/ic_request" />
+
+                    <TextView
+                        style="@style/Home.EmptyText"
+                        android:text="@string/home_no_requests" />
+                </LinearLayout>
+
+                <!-- Recommend a Friend (sending invites comes with the Invite Friends screen). -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_24dp"
+                    android:layout_marginTop="@dimen/home_section_top"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/home_recommend"
+                    android:textColor="@color/light_oxblood"
+                    android:textSize="@dimen/text_size_16sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="@dimen/margin_24dp"
+                    android:layout_marginTop="@dimen/margin_8dp"
+                    android:background="#DBDBDB" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_24dp"
+                    android:layout_marginTop="@dimen/margin_16dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Email"
+                    android:textColor="#CC5C4B4B"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/textInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/margin_24dp"
+                    android:layout_marginTop="@dimen/margin_8dp"
+                    android:background="@drawable/edit_text_background"
+                    android:drawableLeft="@drawable/ic_email"
+                    android:drawablePadding="@dimen/margin_12dp"
+                    android:hint="Email Address"
+                    android:importantForAutofill="no"
+                    android:inputType="textEmailAddress"
+                    android:paddingVertical="12dp"
+                    android:paddingStart="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_24dp"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Recommend As"
+                    android:textColor="#CC5C4B4B"
+                    android:textSize="14sp" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/margin_24dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/edit_text_background">
+
+                    <Spinner
+                        android:id="@+id/recomendation_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="@dimen/margin_10dp"
+                        android:paddingStart="@dimen/margin_14dp" />
+                </FrameLayout>
+
+                <Button
+                    style="@style/recommend_oxblood_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/margin_24dp"
+                    android:layout_marginTop="@dimen/margin_16dp"
+                    android:paddingVertical="@dimen/margin_10dp"
+                    android:text="Recommend Friend"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/plus_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/events_fab_margin"
+        android:contentDescription="@string/events_add"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/setup_button"
+        app:tint="@color/setup_surface" />
+</FrameLayout>

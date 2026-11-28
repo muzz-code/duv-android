@@ -22,7 +22,9 @@ import com.ebookfrenzy.duvproject.ui.common.LoadingOverlay
 import com.ebookfrenzy.duvproject.ui.common.LogoutViewModel
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
+import com.ebookfrenzy.duvproject.data.local.TokenStore
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class UserAccountActivity : AppCompatActivity() {
@@ -32,6 +34,8 @@ class UserAccountActivity : AppCompatActivity() {
     private lateinit var listener: NavController.OnDestinationChangedListener
     private val logoutViewModel: LogoutViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
+
+    @Inject lateinit var tokenStore: TokenStore
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +51,8 @@ class UserAccountActivity : AppCompatActivity() {
         binding = ActivityUserAccountBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.userAccountToolbar)
+        binding.userGreeting.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
 
 
         val drawerLayout: DrawerLayout = binding.drawerLayout

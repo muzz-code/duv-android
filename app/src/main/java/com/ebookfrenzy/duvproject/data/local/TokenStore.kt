@@ -29,6 +29,9 @@ class TokenStore @Inject constructor(@ApplicationContext context: Context) {
     /** True when the logged-in account has the Entertainer role (decides which home screen to open). */
     val isEntertainer: Boolean get() = prefs.getBoolean(KEY_ENTERTAINER, false)
 
+    /** The signed-in user's first name, for greetings ("Hello, Ada"). */
+    val firstName: String? get() = prefs.getString(KEY_FIRST_NAME, null)
+
     @Synchronized
     fun save(auth: AuthResponse) = prefs.edit {
         putString(KEY_ACCESS, auth.accessToken)

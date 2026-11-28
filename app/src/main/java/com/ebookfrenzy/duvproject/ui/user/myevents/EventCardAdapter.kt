@@ -15,12 +15,17 @@ class EventCardAdapter(
     private val showAddEntertainer: Boolean,
     private val onOpen: (EventDto) -> Unit,
     private val onAddEntertainer: (EventDto) -> Unit,
+    /** Card width for a horizontal row (Home); null fills the grid column. */
+    private val fixedWidthPx: Int? = null,
 ) : ListAdapter<EventDto, EventCardAdapter.Holder>(Diff) {
 
     class Holder(val binding: ItemEventCardBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Holder(ItemEventCardBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        val binding = ItemEventCardBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        fixedWidthPx?.let { binding.root.layoutParams.width = it }
+        return Holder(binding)
+    }
 
     override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.binding) {
         val event = getItem(position)
