@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Add Public Event": photo, name, start and end, organizer, address, state and LGA, venue, link and more
+     information, then Save Event. Figma's two date fields are split into date and time so events can span days. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.publicevents.AddPublicEventFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/setup_header_height"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space">
+
+            <TextView
+                android:id="@+id/public_heading"
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/setup_section_top"
+                android:text="@string/public_new_heading" />
+
+            <FrameLayout
+                android:id="@+id/public_photo_frame"
+                android:layout_width="@dimen/public_add_photo"
+                android:layout_height="@dimen/public_add_photo"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/setup_heading_gap"
+                android:contentDescription="@string/public_photo_description">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/public_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    app:civ_circle_background_color="@color/setup_photo_placeholder" />
+
+                <ImageView
+                    android:layout_width="@dimen/setup_camera_badge"
+                    android:layout_height="@dimen/setup_camera_badge"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_setup_camera_badge"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/setup_camera_badge_padding"
+                    android:src="@drawable/ic_setup_camera" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/public_name"
+                style="@style/Setup.Field"
+                android:hint="@string/public_hint_name"
+                android:inputType="textCapWords" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/public_start_date"
+                    style="@style/Setup.Field.Picker"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="@string/public_hint_start_date" />
+
+                <Space
+                    android:layout_width="@dimen/public_field_pair_gap"
+                    android:layout_height="0dp" />
+
+                <EditText
+                    android:id="@+id/public_start_time"
+                    style="@style/Setup.Field.Dropdown"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="@string/public_hint_start_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/public_end_date"
+                    style="@style/Setup.Field.Picker"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="@string/public_hint_end_date" />
+
+                <Space
+                    android:layout_width="@dimen/public_field_pair_gap"
+                    android:layout_height="0dp" />
+
+                <EditText
+                    android:id="@+id/public_end_time"
+                    style="@style/Setup.Field.Dropdown"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="@string/public_hint_end_time" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/public_organizer"
+                style="@style/Setup.Field"
+                android:hint="@string/public_hint_organizer"
+                android:inputType="textCapWords" />
+
+            <EditText
+                android:id="@+id/public_address"
+                style="@style/Setup.Field"
+                android:hint="@string/public_hint_address"
+                android:inputType="textPostalAddress|textCapWords" />
+
+            <EditText
+                android:id="@+id/public_state"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_state" />
+
+            <EditText
+                android:id="@+id/public_lga"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_lga" />
+
+            <EditText
+                android:id="@+id/public_venue"
+                style="@style/Setup.Field"
+                android:hint="@string/public_hint_venue"
+                android:inputType="textCapWords" />
+
+            <EditText
+                android:id="@+id/public_link"
+                style="@style/Setup.Field"
+                android:hint="@string/public_hint_link"
+                android:inputType="textUri" />
+
+            <EditText
+                android:id="@+id/public_more_info"
+                style="@style/Setup.Field"
+                android:gravity="top|start"
+                android:hint="@string/public_hint_more_info"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/setup_heading_gap"
+                android:fontFamily="@font/poppins"
+                android:text="@string/public_review_note"
+                android:textColor="@color/public_muted"
+                android:textSize="@dimen/public_text_note" />
+
+            <Button
+                android:id="@+id/public_save"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/public_save" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

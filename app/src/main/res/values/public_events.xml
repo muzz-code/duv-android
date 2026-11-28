@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Your Public Events", "Add Public Event" and the public event detail. -->
+<resources>
+    <string name="public_title">Public Events</string>
+    <string name="public_tab_upcoming">Upcoming</string>
+    <string name="public_tab_mine">Your Public Events</string>
+    <string name="public_empty_upcoming">No public events coming up yet.</string>
+    <string name="public_empty_mine">You haven\'t added a public event yet.\nTap + to add one.</string>
+    <string name="public_add">Add Public Event</string>
+    <string name="public_edit_title">Edit Public Event</string>
+    <string name="public_new_heading">New Public Event</string>
+    <string name="public_photo_description">Event photo. Tap to choose one.</string>
+    <string name="public_hint_name">Type your event name</string>
+    <string name="public_hint_start_date">Event Start Date</string>
+    <string name="public_hint_start_time">Start Time</string>
+    <string name="public_hint_end_date">Event End Date</string>
+    <string name="public_hint_end_time">End Time</string>
+    <string name="public_hint_organizer">Organizer</string>
+    <string name="public_hint_address">Event Address</string>
+    <string name="public_hint_venue">Name of Venue</string>
+    <string name="public_hint_link">Event Link (optional)</string>
+    <string name="public_hint_more_info">More information about your event</string>
+    <string name="public_save">Save Event</string>
+    <string name="public_review_note">DUV reviews public events before everyone can see them, usually within 24 hours.</string>
+    <string name="public_saved">Saved. DUV will review your event before it\'s listed.</string>
+    <string name="public_error_dates">Choose the start and end date and time.</string>
+    <string name="public_error_end_before_start">The event must end after it starts.</string>
+    <string name="public_error_link">Event link must start with http:// or https://</string>
+
+    <string name="public_status_pending">Pending</string>
+    <string name="public_status_approved">Approved</string>
+    <string name="public_status_rejected">Not approved</string>
+    <string name="public_status_cancelled">Cancelled</string>
+    <string name="public_status_ended">Ended</string>
+    <string name="public_card_description">%1$s, %2$s, %3$s</string>
+
+    <string name="public_detail_title">Event</string>
+    <string name="public_start_time">Start Time</string>
+    <string name="public_end_time">End Time</string>
+    <string name="public_venue">Venue</string>
+    <string name="public_organizer">Organizer</string>
+    <string name="public_more_info">More Information</string>
+    <string name="public_link">Event Link</string>
+    <string name="public_review_pending">Waiting for DUV\'s review. It will be listed for everyone once approved.</string>
+    <string name="public_review_rejected">DUV couldn\'t approve this event: %1$s\nEdit it and it will be reviewed again.</string>
+    <string name="public_review_approved">Approved. Everyone can see this event.</string>
+    <string name="public_edit">Edit Event</string>
+    <string name="public_cancel">Cancel Event</string>
+    <string name="public_cancel_confirm">Cancel this public event? It will be removed from Public Events.</string>
+    <string name="public_cancel_yes">Cancel event</string>
+    <string name="public_cancel_no">Keep it</string>
+    <string name="public_cancelled">Event cancelled.</string>
+
+    <color name="public_text">#2B2F5B</color>
+    <color name="public_muted">#8C8FA3</color>
+    <color name="public_chip">#CC000000</color>
+    <color name="public_chip_approved">#E61E7B34</color>
+    <color name="public_chip_rejected">#E6B3261E</color>
+    <color name="public_photo_placeholder">#EEE3E3</color>
+    <color name="public_review_pending">#FFF3E0</color>
+    <color name="public_review_approved">#E6F4EA</color>
+    <color name="public_review_rejected">#FCE8E6</color>
+
+    <!-- Header (setup_header_height 49) + tabs (hire_tab_height 40 + hire_tab_indicator 2). -->
+    <dimen name="public_list_top">91dp</dimen>
+    <dimen name="public_card_photo">120dp</dimen>
+    <dimen name="public_card_radius">14dp</dimen>
+    <dimen name="public_card_title_top">6dp</dimen>
+    <dimen name="public_chip_margin">8dp</dimen>
+    <dimen name="public_chip_pad_h">8dp</dimen>
+    <dimen name="public_chip_pad_v">2dp</dimen>
+    <dimen name="public_detail_photo">200dp</dimen>
+    <dimen name="public_detail_gap">16dp</dimen>
+    <dimen name="public_detail_row_gap">12dp</dimen>
+    <dimen name="public_add_photo">110dp</dimen>
+    <dimen name="public_field_pair_gap">12dp</dimen>
+    <dimen name="public_text_card_title">16sp</dimen>
+    <dimen name="public_text_card_meta">11sp</dimen>
+    <dimen name="public_text_chip">10sp</dimen>
+    <dimen name="public_text_detail_title">22sp</dimen>
+    <dimen name="public_text_detail_date">16sp</dimen>
+    <dimen name="public_text_label">14sp</dimen>
+    <dimen name="public_text_value">12sp</dimen>
+    <dimen name="public_text_body">14sp</dimen>
+    <dimen name="public_text_note">12sp</dimen>
+</resources>

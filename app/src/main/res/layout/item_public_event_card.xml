@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Your Public Events" card: rounded photo with a status chip, then the event name and its dates. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/public_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/public_card_photo">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/public_card_photo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/public_photo_placeholder"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/PublicEvents.Rounded"
+            tools:src="@drawable/img_setup_photo_placeholder" />
+
+        <TextView
+            android:id="@+id/public_card_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="@dimen/public_chip_margin"
+            android:background="@drawable/bg_public_chip"
+            android:backgroundTint="@color/public_chip"
+            android:fontFamily="@font/poppins_medium"
+            android:paddingStart="@dimen/public_chip_pad_h"
+            android:paddingTop="@dimen/public_chip_pad_v"
+            android:paddingEnd="@dimen/public_chip_pad_h"
+            android:paddingBottom="@dimen/public_chip_pad_v"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/public_text_chip"
+            android:visibility="gone"
+            tools:text="@string/public_status_pending"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/public_card_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/public_card_title_top"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_semibold"
+        android:maxLines="1"
+        android:textColor="@color/public_text"
+        android:textSize="@dimen/public_text_card_title"
+        tools:text="Food Fest" />
+
+    <TextView
+        android:id="@+id/public_card_dates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/public_muted"
+        android:textSize="@dimen/public_text_card_meta"
+        tools:text="Sep. 4 – Sep. 13" />
+</LinearLayout>

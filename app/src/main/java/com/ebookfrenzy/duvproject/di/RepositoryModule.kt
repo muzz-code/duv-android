@@ -17,6 +17,8 @@ import com.ebookfrenzy.duvproject.data.repository.NetworkNotificationRepository
 import com.ebookfrenzy.duvproject.data.repository.NotificationRepository
 import com.ebookfrenzy.duvproject.data.repository.AccountRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAccountRepository
+import com.ebookfrenzy.duvproject.data.repository.PublicEventRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkPublicEventRepository
 import com.ebookfrenzy.duvproject.data.repository.OnBoardingRepository
 import dagger.Binds
 import dagger.Module
@@ -64,4 +66,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAccountRepository(impl: NetworkAccountRepository): AccountRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPublicEventRepository(impl: NetworkPublicEventRepository): PublicEventRepository
 }

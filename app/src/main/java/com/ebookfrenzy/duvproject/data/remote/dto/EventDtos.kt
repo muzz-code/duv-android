@@ -20,12 +20,21 @@ data class EventDto(
     val city: String?,
     val landmark: String?,
     val addressNotes: String?,
+    /** Figma "Add Public Event" extras. */
+    val organizer: String? = null,
+    val eventLink: String? = null,
+    /** Path of the photo endpoint, or null when there's no photo. */
+    val photoUrl: String? = null,
+    /** Public events only: PENDING, APPROVED or REJECTED (DUV's reason in [publicReviewNote]). */
+    val publicReview: String? = null,
+    val publicReviewNote: String? = null,
 )
 
 /** Body for creating or editing an event (Figma "Add Event"). */
 data class EventRequest(
     val title: String,
-    val eventType: String,
+    /** Required for private events; public events (no type on Figma's form) leave it null. */
+    val eventType: String?,
     val startsAt: String,
     val endsAt: String,
     val state: String,
@@ -37,6 +46,8 @@ data class EventRequest(
     val landmark: String?,
     val addressNotes: String?,
     val venue: String? = null,
+    val organizer: String? = null,
+    val eventLink: String? = null,
 )
 
 /** One page of a list endpoint. */

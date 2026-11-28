@@ -75,6 +75,7 @@ class UserAccountActivity : AppCompatActivity() {
             R.id.leaveReviewFragment, R.id.reviewEntertainerFragment,
             R.id.navigation_notifications,
             R.id.editProfileFragment, R.id.inviteFriendsFragment,
+            R.id.publicEventsFragment, R.id.addPublicEventFragment, R.id.publicEventDetailFragment,
         )
         val barPadding = binding.container.paddingTop
         // Bell: opens Notifications; the red dot shows only when something is unread.
@@ -120,8 +121,9 @@ class UserAccountActivity : AppCompatActivity() {
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
         drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
         drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
-        // Not built yet: Public Events and Switch account. They just close the drawer.
-        listOf(drawerPublicEvents, drawerSwitch).forEach { it.setOnClickListener(closeAnd {}) }
+        drawerPublicEvents.setOnClickListener(closeAnd { navController.navigate(R.id.publicEventsFragment) })
+        // Not built yet: Switch account. It just closes the drawer.
+        drawerSwitch.setOnClickListener(closeAnd {})
     }
 
     /** Back in the app: something may have happened since. */
