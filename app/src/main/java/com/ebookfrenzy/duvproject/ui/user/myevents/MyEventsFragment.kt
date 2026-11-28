@@ -16,6 +16,7 @@ import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.databinding.FragmentMyEventsBinding
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
+import com.ebookfrenzy.duvproject.ui.user.hire.HireEntertainersFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -42,7 +43,11 @@ class MyEventsFragment : Fragment() {
             onOpen = { event ->
                 findNavController().navigate(R.id.eventDetailFragment, bundleOf(EventDetailFragment.ARG_EVENT_ID to event.id))
             },
-            onAddEntertainer = { requireActivity().showSnackbar(R.string.events_hire_coming_soon) },
+            onAddEntertainer = { event ->
+                findNavController().navigate(
+                    R.id.hireEntertainersFragment, bundleOf(HireEntertainersFragment.ARG_EVENT_ID to event.id),
+                )
+            },
         )
         with(binding) {
             setupHeader.setupBack.setOnClickListener { findNavController().navigateUp() }

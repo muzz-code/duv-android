@@ -9,7 +9,6 @@
     <string name="events_empty">No Event Found.\nYou can create a new Event</string>
     <string name="events_empty_past">No past events yet.</string>
     <string name="events_add_entertainer">Add Entertainer</string>
-    <string name="events_hire_coming_soon">Hiring entertainers for an event is coming soon.</string>
     <string name="events_add">Add Event</string>
     <string name="events_new">New event</string>
     <string name="events_card_description">%1$s, %2$s, %3$s</string>

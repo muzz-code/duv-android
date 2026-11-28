@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="hire_tab_height">40dp</dimen>
+    <dimen name="hire_tab_indicator">2dp</dimen>
+    <dimen name="hire_tab_line">1dp</dimen>
+    <dimen name="hire_intro_top">20dp</dimen>
+    <dimen name="hire_button_width">220dp</dimen>
+    <dimen name="hire_list_side">20dp</dimen>
+    <dimen name="hire_list_gap">12dp</dimen>
+    <dimen name="hire_row_padding">12dp</dimen>
+    <dimen name="hire_row_photo">56dp</dimen>
+    <dimen name="hire_row_text_gap">12dp</dimen>
+    <dimen name="hire_profile_photo">120dp</dimen>
+    <dimen name="hire_profile_top">24dp</dimen>
+    <dimen name="hire_profile_section_gap">20dp</dimen>
+    <dimen name="hire_profile_label_gap">4dp</dimen>
+    <dimen name="hire_dialog_padding">20dp</dimen>
+    <dimen name="hire_text_tab">14sp</dimen>
+    <dimen name="hire_text_intro">14sp</dimen>
+    <dimen name="hire_text_name">16sp</dimen>
+    <dimen name="hire_text_meta">13sp</dimen>
+    <dimen name="hire_text_profile_name">20sp</dimen>
+    <dimen name="hire_text_section">14sp</dimen>
+</resources>

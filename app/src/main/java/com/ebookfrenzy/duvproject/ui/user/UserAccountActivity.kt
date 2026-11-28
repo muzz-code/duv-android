@@ -59,7 +59,10 @@ class UserAccountActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
         bottomNavView.setupWithNavController(navController)
         // My Events screens draw their own Figma header (back arrow + title), so the app bar and tabs step aside.
-        val ownHeader = setOf(R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment)
+        val ownHeader = setOf(
+            R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment,
+            R.id.hireEntertainersFragment, R.id.hireResultsFragment, R.id.hireProfileFragment,
+        )
         val barPadding = binding.container.paddingTop
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showBars = destination.id !in ownHeader
@@ -84,10 +87,11 @@ class UserAccountActivity : AppCompatActivity() {
         drawerAuctions.setOnClickListener(closeAnd { navController.navigate(R.id.auctionsFragment2) })
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.requestsFragment) })
         drawerMyEvents.setOnClickListener(closeAnd { navController.navigate(R.id.myEventsFragment) })
+        drawerHire.setOnClickListener(closeAnd { navController.navigate(R.id.hireEntertainersFragment) })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
-        // Not built yet: Notifications, Hire Entertainers, Payments History, Leave a review, Public Events,
+        // Not built yet: Notifications, Payments History, Leave a review, Public Events,
         // Switch account, Edit Profile, Invite Friends. They just close the drawer for now.
-        listOf(drawerNotifications, drawerHire, drawerPayments, drawerReview, drawerPublicEvents,
+        listOf(drawerNotifications, drawerPayments, drawerReview, drawerPublicEvents,
             drawerSwitch, drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
     }
 

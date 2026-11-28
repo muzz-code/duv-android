@@ -63,4 +63,26 @@
             android:defaultValue="-1L"
             app:argType="long" />
     </fragment>
+
+    <!-- Hire Entertainers (Figma "User > Hire Entertainers"): choices, matching entertainers, profile + request. -->
+    <fragment
+        android:id="@+id/hireEntertainersFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireEntertainersFragment"
+        android:label="@string/hire_title"
+        tools:layout="@layout/fragment_hire_entertainers">
+        <argument
+            android:name="eventId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/hireResultsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireResultsFragment"
+        android:label="@string/hire_results_title"
+        tools:layout="@layout/fragment_hire_results" />
+    <fragment
+        android:id="@+id/hireProfileFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment"
+        android:label="@string/hire_profile_title"
+        tools:layout="@layout/fragment_hire_profile" />
 </navigation>

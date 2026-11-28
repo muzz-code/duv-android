@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One matching entertainer: photo, stage name, type and place, charge range, rating. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/hire_list_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/hire_row_padding">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/hire_row_photo"
+        android:layout_width="@dimen/hire_row_photo"
+        android:layout_height="@dimen/hire_row_photo"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_setup_photo_placeholder"
+        app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/hire_row_text_gap"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/hire_row_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_semibold"
+            android:maxLines="1"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/hire_text_name"
+            tools:text="DJ Spinall" />
+
+        <TextView
+            android:id="@+id/hire_row_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="@color/setup_field_text"
+            android:textSize="@dimen/hire_text_meta"
+            tools:text="DJ · Lagos" />
+
+        <TextView
+            android:id="@+id/hire_row_charges"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="@color/setup_field_text"
+            android:textSize="@dimen/hire_text_meta"
+            tools:text="₦100,000 – ₦500,000" />
+
+        <TextView
+            android:id="@+id/hire_row_rating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="@color/setup_field_hint"
+            android:textSize="@dimen/hire_text_meta"
+            tools:text="★ 4.5 (12)" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_setup_chevron_right" />
+</LinearLayout>

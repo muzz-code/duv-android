@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Offer and note sent with a hire request. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/hire_dialog_padding"
+    android:paddingEnd="@dimen/hire_dialog_padding">
+
+    <TextView
+        android:id="@+id/hire_dialog_event"
+        style="@style/Hire.SectionText"
+        android:layout_marginTop="0dp" />
+
+    <EditText
+        android:id="@+id/hire_dialog_offer"
+        style="@style/Setup.Field"
+        android:hint="@string/hire_hint_offer"
+        android:inputType="number"
+        android:maxLength="10" />
+
+    <EditText
+        android:id="@+id/hire_dialog_note"
+        style="@style/Setup.Field"
+        android:hint="@string/hire_hint_note"
+        android:inputType="textCapSentences" />
+</LinearLayout>
