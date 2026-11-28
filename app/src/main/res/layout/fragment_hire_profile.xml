@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An approved entertainer's public profile, with "Hire" to send them a request for the chosen event. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <LinearLayout
+            android:id="@+id/hire_profile_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/hire_profile_top"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space"
+            android:visibility="invisible">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/hire_profile_photo"
+                android:layout_width="@dimen/hire_profile_photo"
+                android:layout_height="@dimen/hire_profile_photo"
+                android:layout_gravity="center_horizontal"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_setup_photo_placeholder"
+                app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+            <TextView
+                android:id="@+id/hire_profile_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/hire_row_text_gap"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:textColor="@color/setup_title"
+                android:textSize="@dimen/hire_text_profile_name"
+                tools:text="DJ Spinall" />
+
+            <TextView
+                android:id="@+id/hire_profile_meta"
+                style="@style/Hire.SectionText"
+                android:gravity="center"
+                tools:text="DJ · Lagos" />
+
+            <TextView
+                android:id="@+id/hire_profile_rating"
+                style="@style/Hire.SectionText"
+                android:gravity="center"
+                android:textColor="@color/setup_field_hint"
+                tools:text="★ 4.5 (12)" />
+
+            <TextView
+                android:id="@+id/hire_profile_about_label"
+                style="@style/Hire.SectionLabel"
+                android:text="@string/hire_about" />
+
+            <TextView
+                android:id="@+id/hire_profile_about"
+                style="@style/Hire.SectionText"
+                tools:text="Afrobeats and amapiano for weddings." />
+
+            <TextView
+                style="@style/Hire.SectionLabel"
+                android:text="@string/hire_charges_label" />
+
+            <TextView
+                android:id="@+id/hire_profile_charges"
+                style="@style/Hire.SectionText"
+                tools:text="₦100,000 – ₦500,000" />
+
+            <TextView
+                android:id="@+id/hire_profile_travels"
+                style="@style/Hire.SectionText"
+                tools:text="Travels to other states" />
+
+            <TextView
+                android:id="@+id/hire_profile_available_label"
+                style="@style/Hire.SectionLabel"
+                android:text="@string/hire_available_for" />
+
+            <TextView
+                android:id="@+id/hire_profile_available"
+                style="@style/Hire.SectionText"
+                tools:text="Wedding, Birthday" />
+
+            <TextView
+                android:id="@+id/hire_profile_since"
+                style="@style/Hire.SectionText"
+                android:layout_marginTop="@dimen/hire_profile_section_gap"
+                tools:text="Performing since 2018" />
+
+            <TextView
+                android:id="@+id/hire_profile_youtube"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/hire_profile_label_gap"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/events_more_touch"
+                android:text="@string/hire_watch_youtube"
+                android:textColor="@color/setup_button"
+                android:textSize="@dimen/hire_text_meta" />
+
+            <Button
+                android:id="@+id/hire_profile_hire"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                tools:text="Hire DJ Spinall" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Hire Entertainers" ("DUV Live" with Auction / Recommended tabs). Recommended asks for the event,
+     entertainer type, budget range and location, then shows matching entertainers. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.hire.HireEntertainersFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/setup_bottom_space">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingEnd="@dimen/setup_screen_margin">
+
+                <TextView
+                    android:id="@+id/hire_tab_auction"
+                    style="@style/Hire.Tab"
+                    android:text="@string/hire_tab_auction" />
+
+                <TextView
+                    android:id="@+id/hire_tab_recommended"
+                    style="@style/Hire.Tab"
+                    android:text="@string/hire_tab_recommended" />
+            </LinearLayout>
+
+            <!-- Grey line under both tabs, with the selected tab's maroon underline on top. -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/hire_tab_indicator"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingEnd="@dimen/setup_screen_margin">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/hire_tab_line"
+                    android:layout_gravity="bottom"
+                    android:background="@color/events_divider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/hire_indicator_auction"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@color/setup_button" />
+
+                    <View
+                        android:id="@+id/hire_indicator_recommended"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@color/setup_button" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/setup_screen_margin"
+                android:paddingEnd="@dimen/setup_screen_margin">
+
+                <TextView
+                    android:id="@+id/hire_intro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/hire_intro_top"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="@color/setup_title"
+                    android:textSize="@dimen/hire_text_intro"
+                    tools:text="@string/hire_recommended_intro" />
+
+                <TextView
+                    android:id="@+id/hire_auction_note"
+                    style="@style/Hire.SectionText"
+                    android:layout_marginTop="@dimen/setup_field_gap"
+                    android:text="@string/hire_auction_coming_soon"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/hire_recommended_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/hire_event"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/hire_hint_event" />
+
+                    <EditText
+                        android:id="@+id/hire_type"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/hire_hint_type" />
+
+                    <EditText
+                        android:id="@+id/hire_lowest"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/hire_hint_lowest" />
+
+                    <EditText
+                        android:id="@+id/hire_highest"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/hire_hint_highest" />
+
+                    <EditText
+                        android:id="@+id/hire_location"
+                        style="@style/Setup.Field.Dropdown"
+                        android:hint="@string/hire_hint_location" />
+
+                    <Button
+                        android:id="@+id/hire_recommend"
+                        style="@style/Setup.Button"
+                        android:layout_width="@dimen/hire_button_width"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/setup_button_gap"
+                        android:text="@string/hire_recommend"
+                        android:textSize="@dimen/setup_text_small_button" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

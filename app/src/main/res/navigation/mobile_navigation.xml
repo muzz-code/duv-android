@@ -30,11 +30,107 @@
     <fragment
         android:id="@+id/requestsFragment"
         android:name="com.ebookfrenzy.duvproject.ui.user.requests.RequestsFragment"
-        android:label="Request"
+        android:label="@string/requests_title"
         tools:layout="@layout/fragment_requests"/>
+    <fragment
+        android:id="@+id/requestDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.requests.RequestDetailFragment"
+        android:label="@string/requests_title"
+        tools:layout="@layout/fragment_request_detail">
+        <argument
+            android:name="requestId"
+            app:argType="long" />
+    </fragment>
+    <!-- My Events (Figma "User"): upcoming list, past list (past = true), event detail and the add/edit form.
+         These screens draw their own header, so the activity hides its app bar and bottom tabs on them. -->
     <fragment
         android:id="@+id/myEventsFragment"
         android:name="com.ebookfrenzy.duvproject.ui.user.myevents.MyEventsFragment"
-        android:label="My Events"
-        tools:layout="@layout/fragment_my_events"/>
+        android:label="@string/events_my_events"
+        tools:layout="@layout/fragment_my_events">
+        <argument
+            android:name="past"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.myevents.EventDetailFragment"
+        android:label="@string/events_your_events"
+        tools:layout="@layout/fragment_event_detail">
+        <argument
+            android:name="eventId"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/addEventFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.myevents.AddEventFragment"
+        android:label="@string/events_add"
+        tools:layout="@layout/fragment_add_event">
+        <argument
+            android:name="eventId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <!-- Hire Entertainers (Figma "User > Hire Entertainers"): choices, matching entertainers, profile + request. -->
+    <fragment
+        android:id="@+id/hireEntertainersFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireEntertainersFragment"
+        android:label="@string/hire_title"
+        tools:layout="@layout/fragment_hire_entertainers">
+        <argument
+            android:name="eventId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/hireResultsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireResultsFragment"
+        android:label="@string/hire_results_title"
+        tools:layout="@layout/fragment_hire_results" />
+    <fragment
+        android:id="@+id/hireProfileFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment"
+        android:label="@string/hire_profile_title"
+        tools:layout="@layout/fragment_hire_profile" />
+
+    <!-- Payments: Pay Now (Paystack checkout), Payment History and the receipt. -->
+    <fragment
+        android:id="@+id/paymentCheckoutFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentCheckoutFragment"
+        android:label="@string/payments_checkout_title"
+        tools:layout="@layout/fragment_payment_checkout" />
+    <fragment
+        android:id="@+id/paymentHistoryFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment"
+        android:label="@string/payments_title"
+        tools:layout="@layout/fragment_payment_history" />
+    <fragment
+        android:id="@+id/paymentReceiptFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment"
+        android:label="@string/receipt_title"
+        tools:layout="@layout/fragment_payment_receipt" />
+
+    <!-- Reviews: completed bookings to rate, and the review form. -->
+    <fragment
+        android:id="@+id/leaveReviewFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.reviews.LeaveReviewFragment"
+        android:label="@string/reviews_title"
+        tools:layout="@layout/fragment_leave_review" />
+    <fragment
+        android:id="@+id/reviewEntertainerFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.reviews.ReviewEntertainerFragment"
+        android:label="@string/review_title"
+        tools:layout="@layout/fragment_review_entertainer" />
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.EditProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_edit_profile" />
+    <fragment
+        android:id="@+id/inviteFriendsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment"
+        android:label="@string/invite_title"
+        tools:layout="@layout/fragment_invite_friends" />
 </navigation>

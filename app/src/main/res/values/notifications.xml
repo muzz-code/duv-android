@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User notifications (Figma "User > Notification"). -->
+<resources>
+    <string name="notifications_title">Notification</string>
+    <string name="notifications_empty">No notifications yet.\nWe\'ll let you know when entertainers reply.</string>
+    <string name="notifications_mark_all">Mark all read</string>
+    <string name="notifications_unread">Unread</string>
+    <string name="notifications_bell">Notifications</string>
+    <string name="notifications_bell_unread">Notifications, %1$d unread</string>
+
+    <dimen name="notifications_card_gap">16dp</dimen>
+    <dimen name="notifications_card_padding">12dp</dimen>
+    <dimen name="notifications_dot">8dp</dimen>
+    <dimen name="notifications_text_title">12sp</dimen>
+    <dimen name="notifications_text_date">10sp</dimen>
+    <dimen name="notifications_text_body">12sp</dimen>
+    <dimen name="notifications_mark_all_end">8dp</dimen>
+</resources>

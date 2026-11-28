@@ -5,6 +5,18 @@ import com.ebookfrenzy.duvproject.data.repository.LocalOnBoardingRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAuthRepository
 import com.ebookfrenzy.duvproject.data.repository.EntertainerSetupRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkEntertainerSetupRepository
+import com.ebookfrenzy.duvproject.data.repository.EventRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkEventRepository
+import com.ebookfrenzy.duvproject.data.repository.HireRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkHireRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkPaymentRepository
+import com.ebookfrenzy.duvproject.data.repository.PaymentRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkReviewRepository
+import com.ebookfrenzy.duvproject.data.repository.ReviewRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkNotificationRepository
+import com.ebookfrenzy.duvproject.data.repository.NotificationRepository
+import com.ebookfrenzy.duvproject.data.repository.AccountRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkAccountRepository
 import com.ebookfrenzy.duvproject.data.repository.OnBoardingRepository
 import dagger.Binds
 import dagger.Module
@@ -28,4 +40,28 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindEntertainerSetupRepository(impl: NetworkEntertainerSetupRepository): EntertainerSetupRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindEventRepository(impl: NetworkEventRepository): EventRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindHireRepository(impl: NetworkHireRepository): HireRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPaymentRepository(impl: NetworkPaymentRepository): PaymentRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReviewRepository(impl: NetworkReviewRepository): ReviewRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNotificationRepository(impl: NetworkNotificationRepository): NotificationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAccountRepository(impl: NetworkAccountRepository): AccountRepository
 }

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One request (Figma "User > Request" card): status, photo, entertainer, offer, date/time and place. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="@dimen/requests_card_min_height"
+    android:orientation="vertical"
+    android:padding="@dimen/events_card_padding">
+
+    <TextView
+        android:id="@+id/request_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:fontFamily="@font/poppins_medium"
+        android:textSize="@dimen/requests_text_status"
+        tools:text="Pending"
+        tools:textColor="@color/request_pending" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/request_photo"
+            android:layout_width="@dimen/requests_photo"
+            android:layout_height="@dimen/requests_photo"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_setup_photo_placeholder"
+            app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/events_meta_between"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/request_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:maxLines="1"
+                android:textColor="@color/events_card_text"
+                android:textSize="@dimen/requests_text_name"
+                tools:text="John Doe" />
+
+            <TextView
+                android:id="@+id/request_price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_regular"
+                android:maxLines="1"
+                android:textColor="@color/events_card_text"
+                android:textSize="@dimen/events_text_card_meta"
+                tools:text="₦1,000,000" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/events_meta_gap"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/request_when"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:maxLines="2"
+            android:textColor="@color/events_card_text"
+            android:textSize="@dimen/events_text_card_meta"
+            tools:text="OCT. 28(THU)\n7.00PM(Night)" />
+
+        <TextView
+            android:id="@+id/request_where"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/events_meta_between"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="end"
+            android:maxLines="2"
+            android:textColor="@color/events_card_text"
+            android:textSize="@dimen/events_text_card_meta"
+            tools:text="Aba North,\nAbia State" />
+    </LinearLayout>
+</LinearLayout>

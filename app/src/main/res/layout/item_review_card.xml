@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One booking to rate (Figma "Leave A Review" card): event, photo, entertainer, "MC at … on …", Rate Now. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="@dimen/events_card_padding">
+
+    <TextView
+        android:id="@+id/review_card_event"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_regular"
+        android:maxLines="1"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/requests_text_name"
+        tools:text="Anniversary" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/review_row_gap"
+        android:background="@color/events_divider" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/review_card_photo"
+        android:layout_width="@dimen/reviews_card_photo"
+        android:layout_height="@dimen/reviews_card_photo"
+        android:layout_marginTop="@dimen/events_title_gap"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_setup_photo_placeholder"
+        app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+    <TextView
+        android:id="@+id/review_card_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/review_row_gap"
+        android:fontFamily="@font/poppins_medium"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/events_text_card_meta"
+        tools:text="John Doe" />
+
+    <TextView
+        android:id="@+id/review_card_line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="@color/events_card_text"
+        android:textSize="@dimen/payments_text_small"
+        tools:text="MC at Ball on Mon, Aug 16, 2021" />
+
+    <TextView
+        android:id="@+id/review_card_rate"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/reviews_button_height"
+        android:layout_marginTop="@dimen/events_title_gap"
+        android:background="@drawable/bg_setup_button"
+        android:fontFamily="@font/poppins_medium"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingStart="@dimen/reviews_button_padding"
+        android:paddingEnd="@dimen/reviews_button_padding"
+        android:text="@string/reviews_rate_now"
+        android:textColor="@color/setup_surface"
+        android:textSize="@dimen/requests_text_status" />
+</LinearLayout>

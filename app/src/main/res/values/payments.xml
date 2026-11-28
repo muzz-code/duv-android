@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User payments (Figma "User > Payment History" and the receipt), and Pay Now. -->
+<resources>
+    <string name="payments_title">Payment History</string>
+    <string name="payments_empty">No Payment History Found.</string>
+    <string name="payments_paid_on">paid on %1$s</string>
+    <string name="payments_pending">Not paid yet</string>
+    <string name="payments_card_description">%1$s, %2$s, %3$s</string>
+    <string name="payments_checkout_title">Pay Now</string>
+    <string name="payments_checking">Confirming your payment…</string>
+    <string name="payments_paid">Payment received. Thank you!</string>
+    <string name="payments_not_finished">The payment wasn\'t finished. You can try again from the request.</string>
+    <string name="payments_view_receipt">View Receipt</string>
+
+    <string name="receipt_title">Payment Receipt</string>
+    <string name="receipt_date_issued">Date issued: %1$s</string>
+    <string name="receipt_number">Receipt No: %1$s</string>
+    <string name="receipt_ref">Ref: %1$s</string>
+    <string name="receipt_contact">info@duvlive.com</string>
+    <string name="receipt_event_description">EVENT DESCRIPTION</string>
+    <string name="receipt_total">TOTAL</string>
+    <string name="receipt_payment_to">payment to %1$s (%2$s)</string>
+    <string name="receipt_event_name">Event Name: %1$s</string>
+    <string name="receipt_duration">Duration: %1$s</string>
+    <string name="receipt_place">Place of Event: %1$s</string>
+    <string name="receipt_payment_info">PAYMENT INFO</string>
+    <string name="receipt_paid_on">PAID ON</string>
+    <string name="receipt_card">Card: **** **** **** %1$s</string>
+    <string name="receipt_thank_you">THANK YOU</string>
+    <string name="receipt_tagline">LIVE YOUR BEST LIFE</string>
+
+    <dimen name="payments_card_min_height">110dp</dimen>
+    <dimen name="payments_text_amount">15sp</dimen>
+    <dimen name="payments_text_small">10sp</dimen>
+    <dimen name="receipt_padding">18dp</dimen>
+    <dimen name="receipt_gap">14dp</dimen>
+    <dimen name="receipt_text">11sp</dimen>
+    <dimen name="receipt_text_heading">12sp</dimen>
+    <dimen name="receipt_logo">48dp</dimen>
+</resources>

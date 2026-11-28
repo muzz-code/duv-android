@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Your Events" card text (Figma: Poppins, black). -->
+    <style name="Events.DetailValue" parent="">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textColor">@color/setup_field_text</item>
+        <item name="android:textSize">@dimen/events_text_detail_value</item>
+    </style>
+
+    <style name="Events.DetailMuted" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/setup_field_hint</item>
+        <item name="android:textSize">@dimen/events_text_detail_request</item>
+    </style>
+
+    <style name="Events.RequestRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/events_detail_line_gap</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Events.RequestLabel" parent="">
+        <item name="android:layout_width">@dimen/events_detail_label_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/setup_field_text</item>
+        <item name="android:textSize">@dimen/events_text_detail_request</item>
+    </style>
+
+    <style name="Events.RequestValue" parent="Events.RequestLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+</resources>

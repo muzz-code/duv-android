@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User "Request" screens (Figma "User > Request" list and "Request for …" detail). -->
+<resources>
+    <string name="requests_title">Request</string>
+    <string name="requests_empty">No Request Found.\nYou can create a new Request after adding a new Event</string>
+    <string name="requests_new">Hire an entertainer</string>
+    <string name="requests_card_description">%1$s, %2$s, %3$s, %4$s</string>
+
+    <string name="request_status_pending">Pending</string>
+    <string name="request_status_accepted">Approved</string>
+    <string name="request_status_declined">Declined</string>
+    <string name="request_status_cancelled">Cancelled</string>
+    <string name="request_status_completed">Completed</string>
+
+    <string name="request_for">Request for %1$s</string>
+    <string name="request_your_offer">Your Offer: %1$s</string>
+    <string name="request_message_pending">Waiting for %1$s to respond to your offer of %2$s</string>
+    <string name="request_message_accepted">Your offer of %1$s was accepted</string>
+    <string name="request_message_declined">%1$s declined your offer of %2$s</string>
+    <string name="request_message_declined_reason">%1$s declined your offer of %2$s: %3$s</string>
+    <string name="request_message_cancelled">This request was cancelled</string>
+    <string name="request_message_cancelled_reason">This request was cancelled: %1$s</string>
+    <string name="request_message_completed">%1$s performed at your event. Thank you for using DUV Live!</string>
+    <string name="request_view_profile">View Profile</string>
+    <string name="request_pay_now">Pay Now</string>
+    <string name="request_event_details">Event Details</string>
+    <string name="request_date">Date</string>
+    <string name="request_start_time">Start Time</string>
+    <string name="request_duration">Duration</string>
+    <string name="request_address">Address</string>
+    <string name="request_requirements">Requirements</string>
+    <string name="request_cancel">Cancel Request</string>
+    <string name="request_cancel_title">Cancel this request?</string>
+    <string name="request_cancel_message">%1$s will be told that you no longer need them for this event.</string>
+    <string name="request_keep">Keep</string>
+    <string name="request_cancelled">Request cancelled</string>
+    <string name="request_complete">Mark as Completed</string>
+    <string name="request_completed">Marked as completed</string>
+    <string name="events_view_details">View Details</string>
+</resources>

@@ -1,60 +1,95 @@
 package com.ebookfrenzy.duvproject.ui.user.requests
 
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.ebookfrenzy.duvproject.R
+import com.ebookfrenzy.duvproject.databinding.FragmentRequestsBinding
+import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
+import com.ebookfrenzy.duvproject.ui.user.hire.EntertainerPhotos
+import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
+import dagger.hilt.android.AndroidEntryPoint
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [RequestsFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
+/** Figma "User > Request": the user's hire requests as two-column cards, or the empty state with + to hire. */
+@AndroidEntryPoint
 class RequestsFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    private var _binding: FragmentRequestsBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel: RequestsViewModel by viewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentRequestsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val adapter = RequestCardAdapter(
+            scope = viewLifecycleOwner.lifecycleScope,
+            loadPhoto = { path, size -> EntertainerPhotos.load(viewModel.repository, path, size) },
+            onOpen = { request ->
+                findNavController().navigate(R.id.requestDetailFragment, bundleOf(RequestDetailFragment.ARG_REQUEST_ID to request.id))
+            },
+        )
+        with(binding) {
+            setupHeader.setupHeaderTitle.setText(R.string.requests_title)
+            setupHeader.setupBack.setOnClickListener { findNavController().navigateUp() }
+            requestsList.layoutManager = GridLayoutManager(requireContext(), COLUMNS)
+            requestsList.addItemDecoration(Gap(resources.getDimensionPixelSize(R.dimen.events_card_gap)))
+            requestsList.adapter = adapter
+            requestsRefresh.setColorSchemeResources(R.color.setup_button)
+            requestsRefresh.setOnRefreshListener { viewModel.load() }
+            requestsAdd.setOnClickListener { findNavController().navigate(R.id.hireEntertainersFragment) }
+        }
+        collectWhenStarted(viewModel.state) { state ->
+            binding.requestsRefresh.isRefreshing = state.loading && state.requests != null
+            val requests = state.requests ?: return@collectWhenStarted
+            adapter.submitList(requests)
+            binding.requestsEmpty.isVisible = requests.isEmpty()
+        }
+        collectWhenStarted(viewModel.messages) { message ->
+            when (message) {
+                is EventMessage.Res -> requireActivity().showSnackbar(message.text)
+                is EventMessage.Text -> requireActivity().showSnackbar(message.text)
+            }
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_requests, container, false)
+    /** Back from a request: its status may have changed. */
+    override fun onResume() {
+        super.onResume()
+        viewModel.load()
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment RequestsFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            RequestsFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    private class Gap(private val gap: Int) : RecyclerView.ItemDecoration() {
+        override fun getItemOffsets(out: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+            val position = parent.getChildAdapterPosition(view)
+            if (position == RecyclerView.NO_POSITION) return
+            val col = position % COLUMNS
+            out.left = gap * col / COLUMNS
+            out.right = gap - gap * (col + 1) / COLUMNS
+            if (position >= COLUMNS) out.top = gap
+        }
+    }
+
+    private companion object {
+        const val COLUMNS = 2
     }
 }

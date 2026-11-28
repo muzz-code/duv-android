@@ -35,6 +35,9 @@ data class UserDto(
     val signupCategory: String?,
     val roles: List<String>,
     val emailVerified: Boolean,
+    val alternatePhone: String? = null,
+    /** Path of the photo endpoint, or null when there's no photo. */
+    val photoUrl: String? = null,
 )
 
 /** The backend's single error format (ApiError). */

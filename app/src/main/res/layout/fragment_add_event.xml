@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Add Event": event details and address. Also used to edit an event. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.myevents.AddEventFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/setup_header_height"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space">
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/setup_section_top"
+                android:text="@string/events_details" />
+
+            <EditText
+                android:id="@+id/event_type"
+                style="@style/Setup.Field.Dropdown"
+                android:layout_marginTop="@dimen/setup_heading_gap"
+                android:hint="@string/events_hint_type" />
+
+            <EditText
+                android:id="@+id/event_date"
+                style="@style/Setup.Field.Picker"
+                android:hint="@string/events_hint_date" />
+
+            <EditText
+                android:id="@+id/event_start_time"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_start_time" />
+
+            <EditText
+                android:id="@+id/event_duration"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_duration" />
+
+            <EditText
+                android:id="@+id/event_more_info"
+                style="@style/Setup.Field"
+                android:hint="@string/events_hint_more_info"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/Setup.Heading"
+                android:layout_marginTop="@dimen/setup_section_gap"
+                android:text="@string/events_address" />
+
+            <EditText
+                android:id="@+id/event_street"
+                style="@style/Setup.Field"
+                android:layout_marginTop="@dimen/setup_heading_gap"
+                android:hint="@string/events_hint_street"
+                android:inputType="textPostalAddress|textCapWords" />
+
+            <EditText
+                android:id="@+id/event_state"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_state" />
+
+            <EditText
+                android:id="@+id/event_lga"
+                style="@style/Setup.Field.Dropdown"
+                android:hint="@string/events_hint_lga" />
+
+            <EditText
+                android:id="@+id/event_city"
+                style="@style/Setup.Field"
+                android:hint="@string/events_hint_city"
+                android:inputType="textCapWords" />
+
+            <EditText
+                android:id="@+id/event_landmark"
+                style="@style/Setup.Field"
+                android:hint="@string/events_hint_landmark"
+                android:inputType="textCapSentences" />
+
+            <EditText
+                android:id="@+id/event_address_notes"
+                style="@style/Setup.Field"
+                android:hint="@string/events_hint_address_notes"
+                android:inputType="textCapSentences" />
+
+            <Button
+                android:id="@+id/event_save"
+                style="@style/Setup.Button"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/events_save" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

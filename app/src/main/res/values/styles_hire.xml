@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Hire.Tab" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/hire_tab_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/hire_text_tab</item>
+    </style>
+
+    <style name="Hire.SectionLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/hire_profile_section_gap</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textColor">@color/setup_title</item>
+        <item name="android:textSize">@dimen/hire_text_section</item>
+    </style>
+
+    <style name="Hire.SectionText" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/hire_profile_label_gap</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/setup_field_text</item>
+        <item name="android:textSize">@dimen/hire_text_meta</item>
+    </style>
+
+    <style name="Hire.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entertainers matching the Recommended choices. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.hire.HireResultsFragment">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/hire_results"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/hire_list_side"
+        android:paddingTop="@dimen/hire_list_gap"
+        android:paddingEnd="@dimen/hire_list_side"
+        android:paddingBottom="@dimen/setup_bottom_space"
+        tools:listitem="@layout/item_hire_entertainer" />
+
+    <TextView
+        android:id="@+id/hire_results_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/setup_screen_margin"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:text="@string/hire_results_empty"
+        android:textColor="@color/events_empty"
+        android:textSize="@dimen/events_text_empty"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

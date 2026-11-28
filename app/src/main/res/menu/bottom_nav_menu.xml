@@ -2,11 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
         <item
-            android:id="@+id/nav_home"
+            android:id="@id/navigation_home"
             android:icon="@drawable/bottom_nav_home_icon"
             android:title="Home" />
         <item
-            android:id="@+id/nav_event"
+            android:id="@id/myEventsFragment"
             android:icon="@drawable/bottom_nav_event_icon"
             android:title="Event" />
         <item

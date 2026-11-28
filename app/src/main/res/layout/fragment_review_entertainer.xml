@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Review Entertainer": photo, name, "MC at … on …", four star ratings, review text, submit. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.reviews.ReviewEntertainerFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <LinearLayout
+            android:id="@+id/review_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/setup_screen_margin"
+            android:paddingTop="@dimen/hire_profile_top"
+            android:paddingEnd="@dimen/setup_screen_margin"
+            android:paddingBottom="@dimen/setup_bottom_space"
+            android:visibility="invisible">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/review_photo"
+                android:layout_width="@dimen/review_photo"
+                android:layout_height="@dimen/review_photo"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_setup_photo_placeholder"
+                app:shapeAppearanceOverlay="@style/Hire.Circle" />
+
+            <TextView
+                android:id="@+id/review_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/hire_row_text_gap"
+                android:fontFamily="@font/poppins_semibold"
+                android:textColor="@color/setup_field_text"
+                android:textSize="@dimen/hire_text_profile_name"
+                tools:text="John Doe" />
+
+            <TextView
+                android:id="@+id/review_line"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:textColor="@color/setup_field_text"
+                android:textSize="@dimen/hire_text_meta"
+                tools:text="MC at Ball on Mon, Aug 16, 2021" />
+
+            <!-- One row per rating so each star stays a comfortable tap target. -->
+            <LinearLayout style="@style/Review.Row">
+
+                <TextView style="@style/Review.Label" android:text="@string/review_professionalism" />
+
+                <com.ebookfrenzy.duvproject.ui.user.reviews.StarRatingView
+                    android:id="@+id/review_professionalism"
+                    style="@style/Review.Stars" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Review.Row">
+
+                <TextView style="@style/Review.Label" android:text="@string/review_accommodating" />
+
+                <com.ebookfrenzy.duvproject.ui.user.reviews.StarRatingView
+                    android:id="@+id/review_accommodating"
+                    style="@style/Review.Stars" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Review.Row">
+
+                <TextView style="@style/Review.Label" android:text="@string/review_overall_talent" />
+
+                <com.ebookfrenzy.duvproject.ui.user.reviews.StarRatingView
+                    android:id="@+id/review_overall"
+                    style="@style/Review.Stars" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Review.Row">
+
+                <TextView style="@style/Review.Label" android:text="@string/review_recommend" />
+
+                <com.ebookfrenzy.duvproject.ui.user.reviews.StarRatingView
+                    android:id="@+id/review_recommend"
+                    style="@style/Review.Stars" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/review_comment"
+                style="@style/Setup.Field"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:hint="@string/review_hint"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="2000"
+                android:maxLines="6"
+                android:minLines="3"
+                android:paddingTop="@dimen/request_field_padding"
+                android:paddingBottom="@dimen/request_field_padding" />
+
+            <Button
+                android:id="@+id/review_submit"
+                style="@style/Setup.Button"
+                android:layout_width="@dimen/hire_button_width"
+                android:layout_marginTop="@dimen/setup_button_gap"
+                android:text="@string/review_submit"
+                android:textSize="@dimen/setup_text_small_button" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>

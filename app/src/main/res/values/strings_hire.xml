@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User "Hire Entertainers" (Figma "User > Hire Entertainers": Auction / Recommended), results and profile. -->
+<resources>
+    <string name="hire_title">DUV Live</string>
+    <string name="hire_tab_auction">Auction</string>
+    <string name="hire_tab_recommended">Recommended</string>
+    <string name="hire_auction_intro">Select the best Entertainer for your Event based on bids from Entertainers</string>
+    <string name="hire_auction_coming_soon">Auctions are coming soon. For now, use Recommended to find and request an entertainer directly.</string>
+    <string name="hire_recommended_intro">Let\'s suggest the best Entertainer for your event</string>
+    <string name="hire_hint_event">Select your event</string>
+    <string name="hire_hint_type">Choose your preferred Entertainer Type</string>
+    <string name="hire_hint_lowest">Lowest Budget (in Naira)</string>
+    <string name="hire_hint_highest">Highest Budget (in Naira)</string>
+    <string name="hire_hint_location">Location (optional)</string>
+    <string name="hire_recommend">Recommend Entertainer</string>
+    <string name="hire_no_events">Add an event first, then choose entertainers for it.</string>
+    <string name="hire_any_type">Any type</string>
+    <string name="hire_any_location">Anywhere</string>
+    <string name="hire_error_budget">Your lowest budget can\'t be more than your highest budget</string>
+
+    <string name="hire_results_title">Recommended</string>
+    <string name="hire_results_empty">No entertainer matches these choices yet.\nTry another type, budget or location.</string>
+    <string name="hire_charges">%1$s – %2$s</string>
+    <string name="hire_rating">★ %1$.1f (%2$d)</string>
+    <string name="hire_rating_new">New on DUV</string>
+    <string name="hire_type_place">%1$s · %2$s</string>
+
+    <string name="hire_profile_title">Entertainer</string>
+    <string name="hire_years">Performing since %1$d</string>
+    <string name="hire_about">About</string>
+    <string name="hire_available_for">Available for</string>
+    <string name="hire_charges_label">Charges</string>
+    <string name="hire_travels">Travels to other states</string>
+    <string name="hire_stays_local">Performs in their own state only</string>
+    <string name="hire_watch_youtube">Watch on YouTube</string>
+    <string name="hire_request_button">Hire %1$s</string>
+    <string name="hire_photo_description">Photo of %1$s</string>
+
+    <string name="hire_dialog_title">Request %1$s</string>
+    <string name="hire_dialog_event">For: %1$s</string>
+    <string name="hire_hint_offer">Your offer (₦)</string>
+    <string name="hire_hint_note">Note to the entertainer (optional)</string>
+    <string name="hire_send">Send Request</string>
+    <string name="hire_error_offer">Enter an amount in naira</string>
+    <string name="hire_sent">Request sent to %1$s</string>
+</resources>

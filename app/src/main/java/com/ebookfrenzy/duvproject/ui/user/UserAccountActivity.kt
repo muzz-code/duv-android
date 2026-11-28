@@ -6,6 +6,8 @@ import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -20,7 +22,10 @@ import com.ebookfrenzy.duvproject.ui.common.LoadingOverlay
 import com.ebookfrenzy.duvproject.ui.common.LogoutViewModel
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
+import com.ebookfrenzy.duvproject.data.local.TokenStore
+import com.ebookfrenzy.duvproject.ui.user.notifications.UnreadCountViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class UserAccountActivity : AppCompatActivity() {
@@ -29,7 +34,10 @@ class UserAccountActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var listener: NavController.OnDestinationChangedListener
     private val logoutViewModel: LogoutViewModel by viewModels()
+    private val unreadCount: UnreadCountViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
+
+    @Inject lateinit var tokenStore: TokenStore
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +53,8 @@ class UserAccountActivity : AppCompatActivity() {
         binding = ActivityUserAccountBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.userAccountToolbar)
+        binding.userGreeting.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
 
 
         val drawerLayout: DrawerLayout = binding.drawerLayout
@@ -56,6 +66,36 @@ class UserAccountActivity : AppCompatActivity() {
 
         setupActionBarWithNavController(navController, appBarConfiguration)
         bottomNavView.setupWithNavController(navController)
+        // My Events screens draw their own Figma header (back arrow + title), so the app bar and tabs step aside.
+        val ownHeader = setOf(
+            R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment,
+            R.id.hireEntertainersFragment, R.id.hireResultsFragment, R.id.hireProfileFragment,
+            R.id.requestsFragment, R.id.requestDetailFragment,
+            R.id.paymentCheckoutFragment, R.id.paymentHistoryFragment, R.id.paymentReceiptFragment,
+            R.id.leaveReviewFragment, R.id.reviewEntertainerFragment,
+            R.id.navigation_notifications,
+            R.id.editProfileFragment, R.id.inviteFriendsFragment,
+        )
+        val barPadding = binding.container.paddingTop
+        // Bell: opens Notifications; the red dot shows only when something is unread.
+        binding.notificationBell.setOnClickListener { navController.navigate(R.id.navigation_notifications) }
+        collectWhenStarted(unreadCount.unread) { unread ->
+            binding.notificationBell.setImageResource(
+                if (unread > 0) R.drawable.notification_bell_icon else R.drawable.notification_bell_plain,
+            )
+            binding.notificationBell.contentDescription = if (unread > 0) {
+                getString(R.string.notifications_bell_unread, unread.toInt())
+            } else {
+                getString(R.string.notifications_bell)
+            }
+        }
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val showBars = destination.id !in ownHeader
+            if (showBars) unreadCount.refresh()
+            binding.appBarUser.isVisible = showBars
+            bottomNavView.isVisible = showBars
+            binding.container.updatePadding(top = if (showBars) barPadding else 0)
+        }
         setUpDrawer(drawerLayout, navController)
 
         collectWhenStarted(logoutViewModel.isLoading) { loader.setLoading(it) }
@@ -73,11 +113,21 @@ class UserAccountActivity : AppCompatActivity() {
         drawerAuctions.setOnClickListener(closeAnd { navController.navigate(R.id.auctionsFragment2) })
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.requestsFragment) })
         drawerMyEvents.setOnClickListener(closeAnd { navController.navigate(R.id.myEventsFragment) })
+        drawerHire.setOnClickListener(closeAnd { navController.navigate(R.id.hireEntertainersFragment) })
+        drawerPayments.setOnClickListener(closeAnd { navController.navigate(R.id.paymentHistoryFragment) })
+        drawerReview.setOnClickListener(closeAnd { navController.navigate(R.id.leaveReviewFragment) })
+        drawerNotifications.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_notifications) })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
-        // Not built yet: Notifications, Hire Entertainers, Payments History, Leave a review, Public Events,
-        // Switch account, Edit Profile, Invite Friends. They just close the drawer for now.
-        listOf(drawerNotifications, drawerHire, drawerPayments, drawerReview, drawerPublicEvents,
-            drawerSwitch, drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
+        drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
+        drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
+        // Not built yet: Public Events and Switch account. They just close the drawer.
+        listOf(drawerPublicEvents, drawerSwitch).forEach { it.setOnClickListener(closeAnd {}) }
+    }
+
+    /** Back in the app: something may have happened since. */
+    override fun onResume() {
+        super.onResume()
+        unreadCount.refresh()
     }
 
     override fun onDestroy() {

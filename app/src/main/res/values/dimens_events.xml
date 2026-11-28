@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My Events screens (Figma "User > Upcoming Events / Your Events"). Text is a little larger than Figma's 8-12px
+     so it stays readable on a phone. -->
+<resources>
+    <dimen name="events_list_side">24dp</dimen>
+    <dimen name="events_list_top">22dp</dimen>
+    <dimen name="events_card_gap">22dp</dimen>
+    <dimen name="events_card_row_gap">22dp</dimen>
+    <dimen name="events_card_radius">5dp</dimen>
+    <dimen name="events_card_elevation">2dp</dimen>
+    <dimen name="events_card_padding">8dp</dimen>
+    <dimen name="events_meta_between">6dp</dimen>
+    <dimen name="events_card_padding_top">12dp</dimen>
+    <dimen name="events_pill_height">20dp</dimen>
+    <dimen name="events_pill_padding">10dp</dimen>
+    <dimen name="events_pill_radius">5dp</dimen>
+    <dimen name="events_pill_border">0.8dp</dimen>
+    <dimen name="events_title_gap">8dp</dimen>
+    <dimen name="events_meta_gap">10dp</dimen>
+    <dimen name="events_link_top">18dp</dimen>
+    <dimen name="events_fab_margin">24dp</dimen>
+    <dimen name="events_empty_icon">80dp</dimen>
+    <dimen name="events_empty_gap">12dp</dimen>
+    <dimen name="events_more_touch">48dp</dimen>
+
+    <dimen name="events_detail_card_top">36dp</dimen>
+    <dimen name="events_detail_side">18dp</dimen>
+    <dimen name="events_detail_padding">18dp</dimen>
+    <dimen name="events_detail_divider_gap">12dp</dimen>
+    <dimen name="events_detail_row_gap">18dp</dimen>
+    <dimen name="events_detail_section_gap">28dp</dimen>
+    <dimen name="events_detail_request_gap">14dp</dimen>
+    <dimen name="events_detail_label_width">110dp</dimen>
+    <dimen name="events_detail_line_gap">10dp</dimen>
+
+    <dimen name="events_text_pill">9sp</dimen>
+    <dimen name="events_text_card_title">15sp</dimen>
+    <dimen name="events_text_card_meta">10sp</dimen>
+    <dimen name="events_text_link">13sp</dimen>
+    <dimen name="events_text_empty">16sp</dimen>
+    <dimen name="events_text_detail_title">22sp</dimen>
+    <dimen name="events_text_detail_value">15sp</dimen>
+    <dimen name="events_text_detail_label">15sp</dimen>
+    <dimen name="events_text_detail_section">16sp</dimen>
+    <dimen name="events_text_detail_request">14sp</dimen>
+
+    <!-- Requests (Figma "User > Request") -->
+    <dimen name="requests_photo">56dp</dimen>
+    <dimen name="requests_card_min_height">150dp</dimen>
+    <dimen name="requests_text_status">10sp</dimen>
+    <dimen name="requests_text_name">13sp</dimen>
+    <dimen name="request_detail_photo">110dp</dimen>
+    <dimen name="request_detail_button_gap">14dp</dimen>
+    <dimen name="request_field_gap">10dp</dimen>
+    <dimen name="request_field_padding">10dp</dimen>
+    <dimen name="request_text_title">16sp</dimen>
+    <dimen name="request_text_label">11sp</dimen>
+    <dimen name="request_text_value">15sp</dimen>
+</resources>

@@ -3,6 +3,12 @@ package com.ebookfrenzy.duvproject.di
 import com.ebookfrenzy.duvproject.BuildConfig
 import com.ebookfrenzy.duvproject.data.remote.AuthApi
 import com.ebookfrenzy.duvproject.data.remote.EntertainerApi
+import com.ebookfrenzy.duvproject.data.remote.EventApi
+import com.ebookfrenzy.duvproject.data.remote.HireApi
+import com.ebookfrenzy.duvproject.data.remote.PaymentApi
+import com.ebookfrenzy.duvproject.data.remote.ReviewApi
+import com.ebookfrenzy.duvproject.data.remote.NotificationApi
+import com.ebookfrenzy.duvproject.data.remote.AccountApi
 import com.ebookfrenzy.duvproject.data.remote.AuthInterceptor
 import com.ebookfrenzy.duvproject.data.remote.TokenAuthenticator
 import com.google.gson.Gson
@@ -72,6 +78,30 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideEntertainerApi(retrofit: Retrofit): EntertainerApi = retrofit.create(EntertainerApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideEventApi(retrofit: Retrofit): EventApi = retrofit.create(EventApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideHireApi(retrofit: Retrofit): HireApi = retrofit.create(HireApi::class.java)
+
+    @Provides
+    @Singleton
+    fun providePaymentApi(retrofit: Retrofit): PaymentApi = retrofit.create(PaymentApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideReviewApi(retrofit: Retrofit): ReviewApi = retrofit.create(ReviewApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideNotificationApi(retrofit: Retrofit): NotificationApi = retrofit.create(NotificationApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAccountApi(retrofit: Retrofit): AccountApi = retrofit.create(AccountApi::class.java)
 
     @Provides
     @Singleton
