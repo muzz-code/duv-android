@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Receipt.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/setup_field_text</item>
+        <item name="android:textSize">@dimen/receipt_text</item>
+    </style>
+
+    <style name="Receipt.Heading" parent="Receipt.Text">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/receipt_text_heading</item>
+    </style>
+
+    <style name="Receipt.Row" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/receipt_gap</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Receipt.Line" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginTop">@dimen/receipt_gap</item>
+        <item name="android:background">@color/events_divider</item>
+    </style>
+</resources>

@@ -6,7 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.data.remote.ApiResult
 import com.ebookfrenzy.duvproject.data.remote.dto.HireRequestDto
+import com.ebookfrenzy.duvproject.data.remote.dto.PaymentDto
 import com.ebookfrenzy.duvproject.data.repository.HireRepository
+import com.ebookfrenzy.duvproject.data.repository.PaymentRepository
 import com.ebookfrenzy.duvproject.ui.user.hire.EntertainerPhotos
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,9 +49,18 @@ class RequestsViewModel @Inject constructor(val repository: HireRepository) : Vi
 
 /** One request: what was offered, the answer, and Cancel / Mark as Completed. */
 @HiltViewModel
-class RequestDetailViewModel @Inject constructor(private val repository: HireRepository) : ViewModel() {
+class RequestDetailViewModel @Inject constructor(
+    private val repository: HireRepository,
+    private val payments: PaymentRepository,
+) : ViewModel() {
 
-    data class State(val loading: Boolean = false, val request: HireRequestDto? = null, val photo: Bitmap? = null)
+    /** [payment] is this booking's payment record, once there is one (Pay Now creates it). */
+    data class State(
+        val loading: Boolean = false,
+        val request: HireRequestDto? = null,
+        val photo: Bitmap? = null,
+        val payment: PaymentDto? = null,
+    )
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
@@ -62,7 +73,8 @@ class RequestDetailViewModel @Inject constructor(private val repository: HireRep
         viewModelScope.launch {
             when (val result = repository.hireRequest(id)) {
                 is ApiResult.Success -> {
-                    _state.value = _state.value.copy(loading = false, request = result.data)
+                    val payment = (payments.payments() as? ApiResult.Success)?.data?.firstOrNull { it.hireRequestId == id }
+                    _state.value = _state.value.copy(loading = false, request = result.data, payment = payment)
                     val path = result.data.entertainer.photoUrl
                     if (path != null && _state.value.photo == null) {
                         EntertainerPhotos.load(repository, path, photoSizePx)?.let { _state.value = _state.value.copy(photo = it) }

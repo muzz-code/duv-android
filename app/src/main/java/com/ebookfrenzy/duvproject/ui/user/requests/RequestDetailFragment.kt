@@ -19,6 +19,8 @@ import com.ebookfrenzy.duvproject.ui.common.loadingOverlay
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventFormat
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentCheckoutFragment
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,7 +48,6 @@ class RequestDetailFragment : Fragment() {
         with(binding) {
             setupHeader.setupHeaderTitle.setText(R.string.requests_title)
             setupHeader.setupBack.setOnClickListener { findNavController().navigateUp() }
-            requestPayNow.setOnClickListener { requireActivity().showSnackbar(R.string.request_pay_coming_soon) }
             requestCancel.setOnClickListener { confirmCancel() }
             requestComplete.setOnClickListener { viewModel.complete() }
         }
@@ -61,6 +62,11 @@ class RequestDetailFragment : Fragment() {
                 is EventMessage.Text -> requireActivity().showSnackbar(message.text)
             }
         }
+    }
+
+    /** Back from paying: show "View Receipt". */
+    override fun onResume() {
+        super.onResume()
         viewModel.load(requireArguments().getLong(ARG_REQUEST_ID), resources.getDimensionPixelSize(R.dimen.request_detail_photo))
     }
 
@@ -84,8 +90,17 @@ class RequestDetailFragment : Fragment() {
                 ),
             )
         }
-        // Paying only makes sense once the entertainer has accepted.
-        requestPayNow.isVisible = request.status == "ACCEPTED"
+        // Paying makes sense once the entertainer has accepted; once paid, the button opens the receipt.
+        val payment = viewModel.state.value.payment?.takeIf { it.status == "PAID" }
+        requestPayNow.isVisible = request.status == "ACCEPTED" || payment != null
+        requestPayNow.setText(if (payment != null) R.string.payments_view_receipt else R.string.request_pay_now)
+        requestPayNow.setOnClickListener {
+            if (payment != null) {
+                findNavController().navigate(R.id.paymentReceiptFragment, bundleOf(PaymentReceiptFragment.ARG_PAYMENT_ID to payment.id))
+            } else {
+                findNavController().navigate(R.id.paymentCheckoutFragment, bundleOf(PaymentCheckoutFragment.ARG_REQUEST_ID to request.id))
+            }
+        }
         requestCancel.isVisible = RequestText.canCancel(request)
         requestComplete.isVisible = RequestText.canComplete(request)
 

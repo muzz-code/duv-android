@@ -69,6 +69,7 @@ class UserAccountActivity : AppCompatActivity() {
             R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment,
             R.id.hireEntertainersFragment, R.id.hireResultsFragment, R.id.hireProfileFragment,
             R.id.requestsFragment, R.id.requestDetailFragment,
+            R.id.paymentCheckoutFragment, R.id.paymentHistoryFragment, R.id.paymentReceiptFragment,
         )
         val barPadding = binding.container.paddingTop
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -95,10 +96,11 @@ class UserAccountActivity : AppCompatActivity() {
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.requestsFragment) })
         drawerMyEvents.setOnClickListener(closeAnd { navController.navigate(R.id.myEventsFragment) })
         drawerHire.setOnClickListener(closeAnd { navController.navigate(R.id.hireEntertainersFragment) })
+        drawerPayments.setOnClickListener(closeAnd { navController.navigate(R.id.paymentHistoryFragment) })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
-        // Not built yet: Notifications, Payments History, Leave a review, Public Events,
+        // Not built yet: Notifications, Leave a review, Public Events,
         // Switch account, Edit Profile, Invite Friends. They just close the drawer for now.
-        listOf(drawerNotifications, drawerPayments, drawerReview, drawerPublicEvents,
+        listOf(drawerNotifications, drawerReview, drawerPublicEvents,
             drawerSwitch, drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
     }
 

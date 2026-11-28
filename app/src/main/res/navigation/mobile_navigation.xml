@@ -94,4 +94,21 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.hire.HireProfileFragment"
         android:label="@string/hire_profile_title"
         tools:layout="@layout/fragment_hire_profile" />
+
+    <!-- Payments: Pay Now (Paystack checkout), Payment History and the receipt. -->
+    <fragment
+        android:id="@+id/paymentCheckoutFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentCheckoutFragment"
+        android:label="@string/payments_checkout_title"
+        tools:layout="@layout/fragment_payment_checkout" />
+    <fragment
+        android:id="@+id/paymentHistoryFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment"
+        android:label="@string/payments_title"
+        tools:layout="@layout/fragment_payment_history" />
+    <fragment
+        android:id="@+id/paymentReceiptFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment"
+        android:label="@string/receipt_title"
+        tools:layout="@layout/fragment_payment_receipt" />
 </navigation>

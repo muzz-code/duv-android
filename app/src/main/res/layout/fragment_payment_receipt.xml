@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > Payment Receipt": logo, receipt numbers, event description and total, payment info, thank you. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/events_detail_side">
+
+            <LinearLayout
+                android:id="@+id/receipt_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_event_card"
+                android:elevation="@dimen/events_card_elevation"
+                android:orientation="vertical"
+                android:padding="@dimen/receipt_padding"
+                android:visibility="invisible">
+
+                <ImageView
+                    android:layout_width="@dimen/receipt_logo"
+                    android:layout_height="@dimen/receipt_logo"
+                    android:layout_gravity="center_horizontal"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/img_drawer_logo" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/receipt_gap"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView android:id="@+id/receipt_date" style="@style/Receipt.Text" tools:text="Date issued: Aug 12, 2021" />
+                        <TextView android:id="@+id/receipt_number" style="@style/Receipt.Text" tools:text="Receipt No: DUV-000012" />
+                        <TextView android:id="@+id/receipt_ref" style="@style/Receipt.Text" tools:text="Ref: DUV-12-ab12cd34" />
+                    </LinearLayout>
+
+                    <TextView style="@style/Receipt.Text" android:text="@string/receipt_contact" />
+                </LinearLayout>
+
+                <View style="@style/Receipt.Line" />
+
+                <LinearLayout style="@style/Receipt.Row">
+                    <TextView style="@style/Receipt.Heading" android:layout_width="0dp" android:layout_weight="1" android:text="@string/receipt_event_description" />
+                    <TextView style="@style/Receipt.Heading" android:text="@string/receipt_total" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Receipt.Row">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView android:id="@+id/receipt_payment_to" style="@style/Receipt.Text" tools:text="payment to dax (DJ)" />
+                        <TextView android:id="@+id/receipt_event_name" style="@style/Receipt.Text" tools:text="Event Name: Wedding" />
+                        <TextView android:id="@+id/receipt_duration" style="@style/Receipt.Text" tools:text="Duration: 4 hours" />
+                        <TextView android:id="@+id/receipt_place" style="@style/Receipt.Text" tools:text="Place of Event: Eko Hotel, Lagos" />
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/receipt_total" style="@style/Receipt.Text" tools:text="₦250,000.00" />
+                </LinearLayout>
+
+                <View style="@style/Receipt.Line" />
+
+                <LinearLayout style="@style/Receipt.Row">
+                    <TextView style="@style/Receipt.Heading" android:layout_width="0dp" android:layout_weight="1" android:text="@string/receipt_payment_info" />
+                    <TextView style="@style/Receipt.Heading" android:layout_width="0dp" android:layout_weight="0.7" android:text="@string/receipt_paid_on" />
+                    <TextView style="@style/Receipt.Heading" android:text="@string/receipt_total" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Receipt.Row">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView android:id="@+id/receipt_bank" style="@style/Receipt.Text" tools:text="TEST BANK (Visa)" />
+                        <TextView android:id="@+id/receipt_card_number" style="@style/Receipt.Text" tools:text="Card: **** **** **** 4081" />
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/receipt_paid_on" style="@style/Receipt.Text" android:layout_width="0dp" android:layout_weight="0.7" tools:text="Aug 12, 2021" />
+                    <TextView android:id="@+id/receipt_paid_total" style="@style/Receipt.Text" tools:text="₦250,000.00" />
+                </LinearLayout>
+
+                <View style="@style/Receipt.Line" />
+
+                <LinearLayout style="@style/Receipt.Row">
+                    <TextView style="@style/Receipt.Heading" android:layout_width="0dp" android:layout_weight="1" android:text="@string/receipt_thank_you" android:textColor="@color/setup_button" />
+                    <TextView style="@style/Receipt.Text" android:text="@string/receipt_tagline" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>
