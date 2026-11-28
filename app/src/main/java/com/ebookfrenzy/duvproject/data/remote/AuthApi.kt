@@ -21,6 +21,10 @@ interface AuthApi {
 
     // These two reply with no body (204/202). Retrofit 2.9 crashes on an empty body for a suspend
     // function returning Unit, so they return Response; call requireSuccess() on the result.
+    /** "Switch to Entertainer Account": adds the entertainer role; the new tokens carry it. */
+    @POST("api/v1/auth/become-entertainer")
+    suspend fun becomeEntertainer(): AuthResponse
+
     @POST("api/v1/auth/logout")
     suspend fun logout(@Body body: RefreshTokenRequest): Response<Unit>
 

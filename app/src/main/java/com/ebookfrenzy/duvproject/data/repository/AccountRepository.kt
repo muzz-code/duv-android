@@ -37,7 +37,7 @@ class NetworkAccountRepository @Inject constructor(
 
     /** Also updates the stored first name, so the "Hello, …" greeting follows. */
     override suspend fun update(body: UpdateProfileBody) =
-        apiCall(gson) { api.update(body).also { tokens.saveFirstName(it.firstName) } }
+        apiCall(gson) { api.update(body).also { tokens.saveName(it.firstName, it.lastName) } }
 
     override suspend fun uploadPhoto(jpeg: ByteArray) = apiCall(gson) {
         api.uploadPhoto(MultipartBody.Part.createFormData("file", "me.jpg", jpeg.toRequestBody("image/jpeg".toMediaType())))

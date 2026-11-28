@@ -22,7 +22,8 @@ class NetworkAuthRepository @Inject constructor(
 ) : AuthRepository {
 
     override val isLoggedIn: Boolean get() = tokenStore.isLoggedIn
-    override val isEntertainer: Boolean get() = tokenStore.isEntertainer
+    /** Which home screen to open: the side the person last switched to (see [TokenStore.showsEntertainerSide]). */
+    override val isEntertainer: Boolean get() = tokenStore.showsEntertainerSide
 
     override suspend fun register(
         firstName: String,
@@ -50,7 +51,11 @@ class NetworkAuthRepository @Inject constructor(
         when (val result = apiCall(gson, call)) {
             is ApiResult.Failure -> result
             is ApiResult.Success -> {
-                withContext(Dispatchers.IO) { tokenStore.save(result.data) }
+                withContext(Dispatchers.IO) {
+                    tokenStore.save(result.data)
+                    // A fresh sign-in starts on the account's own side.
+                    tokenStore.showSide(tokenStore.isEntertainer)
+                }
                 ApiResult.Success(Session(result.data.user.firstName, tokenStore.isEntertainer))
             }
         }

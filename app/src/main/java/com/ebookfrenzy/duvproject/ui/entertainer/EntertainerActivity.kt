@@ -5,11 +5,9 @@ import com.ebookfrenzy.duvproject.ui.common.LogoutViewModel
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
 import com.ebookfrenzy.duvproject.ui.common.setStatusBar
-import com.ebookfrenzy.duvproject.ui.user.UserAccountActivity
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDialogFragment
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDialogFragment.Step
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
@@ -30,7 +28,11 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.databinding.ActivityUserBinding
+import com.ebookfrenzy.duvproject.ui.common.SwitchAccountViewModel
+import com.ebookfrenzy.duvproject.ui.common.openHome
+import com.ebookfrenzy.duvproject.data.local.TokenStore
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class EntertainerActivity : AppCompatActivity() {
@@ -38,7 +40,9 @@ class EntertainerActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityUserBinding
     private val logoutViewModel: LogoutViewModel by viewModels()
+    private val switchViewModel: SwitchAccountViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
+    @Inject lateinit var tokenStore: TokenStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,10 +57,14 @@ class EntertainerActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.appBarUser.toolbar)
+        // "Hello, Ada" with the signed-in name (it used to say a fixed "Hello, John").
+        binding.appBarUser.entertainerProfileAppBarTextView.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
 
         val drawerLayout: DrawerLayout = binding.drawerLayout
         val navController = findNavController(R.id.nav_host_fragment_content_user)
         setUpDrawer(drawerLayout)
+        showDrawerName(drawerLayout)
 
         val actionBarDrawerToggle = ActionBarDrawerToggle(
             this, drawerLayout,
@@ -85,9 +93,21 @@ class EntertainerActivity : AppCompatActivity() {
 
         collectWhenStarted(logoutViewModel.isLoading) { loader.setLoading(it) }
         collectWhenStarted(logoutViewModel.loggedOut) { openLogin() }
+        collectWhenStarted(switchViewModel.switched) { entertainer -> openHome(entertainer) }
     }
 
     /** Drawer built from the Figma "Entertainer's Account Setup > Menu" frame (layout/drawer_entertainer.xml). */
+    /** The drawer header shows the signed-in name; refreshed as the drawer opens, so Edit Profile changes show. */
+    private fun showDrawerName(drawerLayout: DrawerLayout) {
+        fun show() { binding.drawer.drawerName.text = tokenStore.fullName.orEmpty() }
+        show()
+        drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerStateChanged(newState: Int) {
+                if (newState != DrawerLayout.STATE_IDLE && !drawerLayout.isDrawerOpen(GravityCompat.START)) show()
+            }
+        })
+    }
+
     private fun setUpDrawer(drawerLayout: DrawerLayout) = with(binding.drawer) {
         val navController = findNavController(R.id.nav_host_fragment_content_user)
         fun closeAnd(action: () -> Unit) = View.OnClickListener {
@@ -103,9 +123,8 @@ class EntertainerActivity : AppCompatActivity() {
         drawerIdentification.setOnClickListener(closeAnd {
             SetupDialogFragment.show(supportFragmentManager, Step.IDENTIFICATION)
         })
-        drawerSwitch.setOnClickListener(closeAnd {
-            startActivity(Intent(this@EntertainerActivity, UserAccountActivity::class.java))
-        })
+        // "Switch to User Account": every account can hire, so this needs no server call. The app remembers it.
+        drawerSwitch.setOnClickListener(closeAnd { switchViewModel.switchToUser() })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
         // Not built yet: Edit Profile, Invite Friends. They just close the drawer for now.
         listOf(drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
