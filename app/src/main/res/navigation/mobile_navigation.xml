@@ -32,9 +32,35 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.requests.RequestsFragment"
         android:label="Request"
         tools:layout="@layout/fragment_requests"/>
+    <!-- My Events (Figma "User"): upcoming list, past list (past = true), event detail and the add/edit form.
+         These screens draw their own header, so the activity hides its app bar and bottom tabs on them. -->
     <fragment
         android:id="@+id/myEventsFragment"
         android:name="com.ebookfrenzy.duvproject.ui.user.myevents.MyEventsFragment"
-        android:label="My Events"
-        tools:layout="@layout/fragment_my_events"/>
+        android:label="@string/events_my_events"
+        tools:layout="@layout/fragment_my_events">
+        <argument
+            android:name="past"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.myevents.EventDetailFragment"
+        android:label="@string/events_your_events"
+        tools:layout="@layout/fragment_event_detail">
+        <argument
+            android:name="eventId"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/addEventFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.myevents.AddEventFragment"
+        android:label="@string/events_add"
+        tools:layout="@layout/fragment_add_event">
+        <argument
+            android:name="eventId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
 </navigation>

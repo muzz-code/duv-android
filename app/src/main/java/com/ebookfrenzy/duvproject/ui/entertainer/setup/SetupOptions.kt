@@ -37,7 +37,7 @@ object SetupOptions {
     val years: List<String> get() = (Year.now().value downTo 1970).map(Int::toString)
 
     val eventTypes = listOf(
-        Choice("Wedding", "WEDDING"), Choice("Birthday", "BIRTHDAY"), Choice("Corporate", "CORPORATE"),
+        Choice("Wedding", "WEDDING"), Choice("Anniversary", "ANNIVERSARY"), Choice("Birthday", "BIRTHDAY"), Choice("Corporate", "CORPORATE"),
         Choice("Club", "CLUB"), Choice("Concert", "CONCERT"), Choice("Party", "PARTY"),
         Choice("Religious", "RELIGIOUS"), Choice("Other", "OTHER"),
     )

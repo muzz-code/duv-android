@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Figma "Upcoming Events" cards: #291414 text at 80%, #544343 pill outline. -->
+    <color name="events_card_text">#CC291414</color>
+    <color name="events_pill">#544343</color>
+    <color name="events_empty">#C4C4C4</color>
+    <color name="events_more">#A0A0A0</color>
+    <color name="events_divider">#E5E5E5</color>
+</resources>

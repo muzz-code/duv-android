@@ -5,6 +5,8 @@ import com.ebookfrenzy.duvproject.data.repository.LocalOnBoardingRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkAuthRepository
 import com.ebookfrenzy.duvproject.data.repository.EntertainerSetupRepository
 import com.ebookfrenzy.duvproject.data.repository.NetworkEntertainerSetupRepository
+import com.ebookfrenzy.duvproject.data.repository.EventRepository
+import com.ebookfrenzy.duvproject.data.repository.NetworkEventRepository
 import com.ebookfrenzy.duvproject.data.repository.OnBoardingRepository
 import dagger.Binds
 import dagger.Module
@@ -28,4 +30,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindEntertainerSetupRepository(impl: NetworkEntertainerSetupRepository): EntertainerSetupRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindEventRepository(impl: NetworkEventRepository): EventRepository
 }

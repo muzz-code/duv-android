@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User "My Events" screens (Figma "User": My Events, Upcoming/Past Events, Your Events, Add Event). -->
+<resources>
+    <string name="events_my_events">My Events</string>
+    <string name="events_upcoming">Upcoming Events</string>
+    <string name="events_past">Past Events</string>
+    <string name="events_view_past">View Past Events</string>
+    <string name="events_view_upcoming">View Upcoming Events</string>
+    <string name="events_empty">No Event Found.\nYou can create a new Event</string>
+    <string name="events_empty_past">No past events yet.</string>
+    <string name="events_add_entertainer">Add Entertainer</string>
+    <string name="events_hire_coming_soon">Hiring entertainers for an event is coming soon.</string>
+    <string name="events_add">Add Event</string>
+    <string name="events_new">New event</string>
+    <string name="events_card_description">%1$s, %2$s, %3$s</string>
+
+    <!-- Detail (Figma "Your Events") -->
+    <string name="events_your_events">Your Events</string>
+    <string name="events_more_options">Event options</string>
+    <string name="events_edit">Edit</string>
+    <string name="events_delete">Delete</string>
+    <string name="events_share">Share</string>
+    <string name="events_start_time">Start Time</string>
+    <string name="events_duration">Duration</string>
+    <string name="events_requests">Entertainer Requests</string>
+    <string name="events_no_requests">No entertainer requests for this event yet.</string>
+    <string name="events_request_type">Type :</string>
+    <string name="events_request_hire_type">Hire Type :</string>
+    <string name="events_request_status">Status :</string>
+    <string name="events_hire_type_direct">Direct request</string>
+    <string name="events_delete_title">Delete this event?</string>
+    <string name="events_delete_message">It will be removed from your events. Any entertainer requests or auction for it will be cancelled, and the entertainers will be told.</string>
+    <string name="events_deleted">Event deleted</string>
+    <string name="events_share_text">%1$s on %2$s at %3$s, %4$s. Shared from DUV Live.</string>
+
+    <!-- Add / edit (Figma "Add Event") -->
+    <string name="events_edit_title">Edit Event</string>
+    <string name="events_details">Event Details</string>
+    <string name="events_address">Event Address</string>
+    <string name="events_hint_type">Select Event Type</string>
+    <string name="events_hint_date">Event Date</string>
+    <string name="events_hint_start_time">Approx. Start Time</string>
+    <string name="events_hint_duration">Select Duration</string>
+    <string name="events_hint_more_info">More information (optional)</string>
+    <string name="events_hint_street">Street Line</string>
+    <string name="events_hint_state">Select State</string>
+    <string name="events_hint_lga">Select Local Government</string>
+    <string name="events_hint_city">City</string>
+    <string name="events_hint_landmark">Landmark (optional)</string>
+    <string name="events_hint_address_notes">Enter more description (optional)</string>
+    <string name="events_save">Save Event</string>
+    <string name="events_saved">Event saved</string>
+    <string name="events_error_date">Choose a date that hasn\'t passed</string>
+    <string name="events_error_start_passed">That start time has already passed. Choose a later time.</string>
+    <plurals name="events_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="events_morning">Morning</string>
+    <string name="events_afternoon">Afternoon</string>
+    <string name="events_evening">Evening</string>
+    <string name="events_night">Night</string>
+</resources>

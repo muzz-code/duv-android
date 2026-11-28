@@ -6,6 +6,8 @@ import android.view.WindowManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -56,6 +58,15 @@ class UserAccountActivity : AppCompatActivity() {
 
         setupActionBarWithNavController(navController, appBarConfiguration)
         bottomNavView.setupWithNavController(navController)
+        // My Events screens draw their own Figma header (back arrow + title), so the app bar and tabs step aside.
+        val ownHeader = setOf(R.id.myEventsFragment, R.id.eventDetailFragment, R.id.addEventFragment)
+        val barPadding = binding.container.paddingTop
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val showBars = destination.id !in ownHeader
+            binding.appBarUser.isVisible = showBars
+            bottomNavView.isVisible = showBars
+            binding.container.updatePadding(top = if (showBars) barPadding else 0)
+        }
         setUpDrawer(drawerLayout, navController)
 
         collectWhenStarted(logoutViewModel.isLoading) { loader.setLoading(it) }

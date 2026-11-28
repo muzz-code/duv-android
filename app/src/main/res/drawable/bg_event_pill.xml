@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Add Entertainer" pill on an upcoming event card. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/setup_surface" />
+    <stroke android:width="@dimen/events_pill_border" android:color="@color/events_pill" />
+    <corners android:radius="@dimen/events_pill_radius" />
+</shape>

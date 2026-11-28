@@ -1,43 +1,106 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "User > My Events / Upcoming Events / Past Events": two-column event cards, a link to the other list,
+     and a + button to add an event. The header stays fixed while the list scrolls beneath it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.ebookfrenzy.duvproject.ui.user.requests.RequestsFragment">
+    android:background="@color/setup_surface"
+    tools:context="com.ebookfrenzy.duvproject.ui.user.myevents.MyEventsFragment">
 
-    <ImageView
-        android:id="@+id/my_events_image_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_calendar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.354" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/events_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/setup_header_height">
 
-    <TextView
-        android:id="@+id/my_events_found_text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_12dp"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:fontFamily="@font/roboto"
-        android:textColor="@color/light_gray"
-        android:text="No Event Found.\nYou can create a new Even"
-        app:layout_constraintEnd_toEndOf="@+id/my_events_image_view"
-        app:layout_constraintStart_toStartOf="@+id/my_events_image_view"
-        app:layout_constraintTop_toBottomOf="@+id/my_events_image_view" />
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/events_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/events_list_side"
+                    android:paddingTop="@dimen/events_list_top"
+                    android:paddingEnd="@dimen/events_list_side"
+                    android:paddingBottom="@dimen/setup_bottom_space">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/events_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false"
+                        tools:itemCount="6"
+                        tools:listitem="@layout/item_event_card" />
+
+                    <TextView
+                        android:id="@+id/events_switch_list"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="@dimen/events_link_top"
+                        android:background="?attr/selectableItemBackground"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:minHeight="@dimen/events_more_touch"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.05"
+                        android:textColor="@color/setup_title"
+                        android:textSize="@dimen/events_text_link"
+                        tools:text="@string/events_view_past" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/events_empty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="@dimen/events_empty_icon"
+                        android:layout_height="@dimen/events_empty_icon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_calendar" />
+
+                    <TextView
+                        android:id="@+id/events_empty_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/events_empty_gap"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:text="@string/events_empty"
+                        android:textColor="@color/events_empty"
+                        android:textSize="@dimen/events_text_empty" />
+                </LinearLayout>
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/events_add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/margin_26dp"
-        android:layout_marginBottom="32dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/events_fab_margin"
+        android:contentDescription="@string/events_add"
         android:src="@drawable/ic_add"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:tint="@color/white" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        app:backgroundTint="@color/setup_button"
+        app:tint="@color/setup_surface" />
+
+    <include
+        android:id="@+id/setup_header"
+        layout="@layout/setup_header" />
+</FrameLayout>
