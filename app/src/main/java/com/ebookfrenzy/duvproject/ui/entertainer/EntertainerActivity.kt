@@ -62,8 +62,7 @@ class EntertainerActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.appBarUser.toolbar)
         // "Hello, Ada" with the signed-in name (it used to say a fixed "Hello, John").
-        binding.appBarUser.entertainerProfileAppBarTextView.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
-            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
+        showGreeting()
 
         val drawerLayout: DrawerLayout = binding.drawerLayout
         val navController = findNavController(R.id.nav_host_fragment_content_user)
@@ -88,7 +87,7 @@ class EntertainerActivity : AppCompatActivity() {
             R.id.gigRequestsFragment, R.id.gigDetailFragment,
             R.id.biddingFragment, R.id.bidFragment,
             R.id.bookingsFragment, R.id.paymentHistoryFragment, R.id.paymentReceiptFragment, R.id.myReviewsFragment,
-            R.id.navigation_notifications,
+            R.id.navigation_notifications, R.id.editProfileFragment, R.id.inviteFriendsFragment,
         )
         // Bell: opens Notifications; the red dot shows only when something is unread.
         binding.appBarUser.entertainerProfileAppBarNotificationBellImage.setOnClickListener { navController.navigate(R.id.navigation_notifications) }
@@ -104,7 +103,10 @@ class EntertainerActivity : AppCompatActivity() {
         }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showAppBar = destination.id !in ownHeader
-            if (showAppBar) unreadCount.refresh()
+            if (showAppBar) {
+                unreadCount.refresh()
+                showGreeting() // the name may have changed in Edit Profile
+            }
             binding.appBarUser.appBarLayout.isVisible = showAppBar
             // The scrolling-view behaviour keeps the old app-bar offset unless the content is reset too.
             binding.appBarUser.contentUser.root.translationY = 0f
@@ -120,6 +122,11 @@ class EntertainerActivity : AppCompatActivity() {
     }
 
     /** Drawer built from the Figma "Entertainer's Account Setup > Menu" frame (layout/drawer_entertainer.xml). */
+    private fun showGreeting() {
+        binding.appBarUser.entertainerProfileAppBarTextView.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
+            ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
+    }
+
     /** The drawer header shows the signed-in name; refreshed as the drawer opens, so Edit Profile changes show. */
     private fun showDrawerName(drawerLayout: DrawerLayout) {
         fun show() { binding.drawer.drawerName.text = tokenStore.fullName.orEmpty() }
@@ -157,8 +164,9 @@ class EntertainerActivity : AppCompatActivity() {
         // "Switch to User Account": every account can hire, so this needs no server call. The app remembers it.
         drawerSwitch.setOnClickListener(closeAnd { switchViewModel.switchToUser() })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
-        // Not built yet: Edit Profile, Invite Friends. They just close the drawer for now.
-        listOf(drawerEditProfile, drawerInvite).forEach { it.setOnClickListener(closeAnd {}) }
+        // The same screens as the user side: the account's name, phones, photo and password, and invites.
+        drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
+        drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
     }
 
     override fun onDestroy() {

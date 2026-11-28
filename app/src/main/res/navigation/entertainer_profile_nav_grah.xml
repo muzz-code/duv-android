@@ -22,9 +22,14 @@
         tools:layout="@layout/entertainer_profile_fragment" />
     <fragment
         android:id="@+id/editProfileFragment"
-        android:name="com.ebookfrenzy.duvproject.ui.entertainer.EditProfileFragment"
-        android:label="EditProfileFragment"
-        tools:layout="@layout/fragment_edit_profile"/>
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.EditProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_edit_profile" />
+    <fragment
+        android:id="@+id/inviteFriendsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment"
+        android:label="@string/invite_title"
+        tools:layout="@layout/fragment_invite_friends" />
     <fragment
         android:id="@+id/gigRequestsFragment"
         android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigRequestsFragment"
