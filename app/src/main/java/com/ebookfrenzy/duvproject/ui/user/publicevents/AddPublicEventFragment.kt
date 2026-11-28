@@ -1,6 +1,5 @@
 package com.ebookfrenzy.duvproject.ui.user.publicevents
 
-import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -27,8 +26,8 @@ import com.ebookfrenzy.duvproject.ui.entertainer.setup.requireFilled
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventFormat
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
+import com.ebookfrenzy.duvproject.ui.user.myevents.pickFutureDate
 import dagger.hilt.android.AndroidEntryPoint
-import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -168,17 +167,6 @@ class AddPublicEventFragment : Fragment() {
         }
     }
 
-    /** Date picker that starts today: public events can't be in the past. */
-    private fun EditText.pickFutureDate() = setOnClickListener {
-        val today = LocalDate.now(EventFormat.zone())
-        val current = SetupOptions.parseUiDate(text.toString())?.takeIf { !it.isBefore(today) } ?: today
-        DatePickerDialog(context, { _, y, m, d ->
-            setText(LocalDate.of(y, m + 1, d).format(SetupOptions.uiDate))
-            error = null
-        }, current.year, current.monthValue - 1, current.dayOfMonth).apply {
-            datePicker.minDate = today.atStartOfDay(EventFormat.zone()).toInstant().toEpochMilli()
-        }.show()
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()

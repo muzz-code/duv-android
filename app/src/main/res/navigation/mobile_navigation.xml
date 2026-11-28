@@ -25,7 +25,7 @@
     <fragment
         android:id="@+id/auctionsFragment2"
         android:name="com.ebookfrenzy.duvproject.ui.user.auctions.AuctionsFragment"
-        android:label="Auctions"
+        android:label="@string/auctions_title"
         tools:layout="@layout/fragment_auctions" />
     <fragment
         android:id="@+id/requestsFragment"
@@ -148,4 +148,9 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.publicevents.PublicEventDetailFragment"
         android:label="@string/public_detail_title"
         tools:layout="@layout/fragment_public_event_detail" />
+    <fragment
+        android:id="@+id/auctionDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.auctions.AuctionDetailFragment"
+        android:label="@string/auction_detail_title"
+        tools:layout="@layout/fragment_auction_detail" />
 </navigation>

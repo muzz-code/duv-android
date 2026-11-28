@@ -76,6 +76,7 @@ class UserAccountActivity : AppCompatActivity() {
             R.id.navigation_notifications,
             R.id.editProfileFragment, R.id.inviteFriendsFragment,
             R.id.publicEventsFragment, R.id.addPublicEventFragment, R.id.publicEventDetailFragment,
+            R.id.auctionsFragment2, R.id.auctionDetailFragment,
         )
         val barPadding = binding.container.paddingTop
         // Bell: opens Notifications; the red dot shows only when something is unread.

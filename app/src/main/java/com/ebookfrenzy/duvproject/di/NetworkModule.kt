@@ -9,6 +9,7 @@ import com.ebookfrenzy.duvproject.data.remote.PaymentApi
 import com.ebookfrenzy.duvproject.data.remote.ReviewApi
 import com.ebookfrenzy.duvproject.data.remote.NotificationApi
 import com.ebookfrenzy.duvproject.data.remote.AccountApi
+import com.ebookfrenzy.duvproject.data.remote.AuctionApi
 import com.ebookfrenzy.duvproject.data.remote.AuthInterceptor
 import com.ebookfrenzy.duvproject.data.remote.TokenAuthenticator
 import com.google.gson.Gson
@@ -102,6 +103,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAccountApi(retrofit: Retrofit): AccountApi = retrofit.create(AccountApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAuctionApi(retrofit: Retrofit): AuctionApi = retrofit.create(AuctionApi::class.java)
 
     @Provides
     @Singleton

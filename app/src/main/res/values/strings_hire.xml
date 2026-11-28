@@ -5,7 +5,6 @@
     <string name="hire_tab_auction">Auction</string>
     <string name="hire_tab_recommended">Recommended</string>
     <string name="hire_auction_intro">Select the best Entertainer for your Event based on bids from Entertainers</string>
-    <string name="hire_auction_coming_soon">Auctions are coming soon. For now, use Recommended to find and request an entertainer directly.</string>
     <string name="hire_recommended_intro">Let\'s suggest the best Entertainer for your event</string>
     <string name="hire_hint_event">Select your event</string>
     <string name="hire_hint_type">Choose your preferred Entertainer Type</string>

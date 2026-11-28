@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One "label: value" line in the auction details. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/auction_row_gap"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/auction_row_label"
+        android:layout_width="@dimen/auction_label_width"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins"
+        android:textColor="@color/auction_label"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="Budget" />
+
+    <TextView
+        android:id="@+id/auction_row_value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="@font/poppins_medium"
+        android:textColor="@color/setup_title"
+        android:textSize="@dimen/auction_text_body"
+        tools:text="₦100,000 – ₦500,000" />
+</LinearLayout>

@@ -1,11 +1,9 @@
 package com.ebookfrenzy.duvproject.ui.user.myevents
 
-import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -21,7 +19,6 @@ import com.ebookfrenzy.duvproject.ui.entertainer.setup.pickOneOf
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.requireFilled
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import dagger.hilt.android.AndroidEntryPoint
-import java.time.LocalDate
 
 /** Figma "User > Add Event": event details and address. With [ARG_EVENT_ID] it edits that event. */
 @AndroidEntryPoint
@@ -120,17 +117,6 @@ class AddEventFragment : Fragment() {
         eventAddressNotes.setText(event.addressNotes)
     }
 
-    /** Date picker that starts today: events can't be in the past. */
-    private fun EditText.pickFutureDate() = setOnClickListener {
-        val today = LocalDate.now(EventFormat.zone())
-        val current = SetupOptions.parseUiDate(text.toString())?.takeIf { !it.isBefore(today) } ?: today
-        DatePickerDialog(context, { _, y, m, d ->
-            setText(LocalDate.of(y, m + 1, d).format(SetupOptions.uiDate))
-            error = null
-        }, current.year, current.monthValue - 1, current.dayOfMonth).apply {
-            datePicker.minDate = today.atStartOfDay(EventFormat.zone()).toInstant().toEpochMilli()
-        }.show()
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()
