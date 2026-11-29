@@ -7,8 +7,6 @@
     <string name="drawer_role_entertainer">Entertainer</string>
     <string name="drawer_auctions">Auctions</string>
     <string name="drawer_requests">Requests</string>
-    <string name="drawer_my_events">My Events</string>
-    <string name="drawer_notifications">Notifications</string>
     <string name="drawer_hire_entertainers">Hire Entertainers</string>
     <string name="drawer_payments_history">Payments History</string>
     <string name="drawer_leave_review">Leave a review</string>
@@ -19,5 +17,10 @@
     <string name="switch_become_message">You\'ll set up an entertainer profile (stage name, bank account, ID and so on), and DUV will review it before people can hire you.\n\nYour events, requests and payments stay as they are. Switch back any time from the menu.</string>
     <string name="switch_become_yes">Continue</string>
     <string name="switch_become_no">Not now</string>
-    <string name="drawer_account_setup">ACCOUNT SET-UP</string>
+    <!-- Active (approved) entertainer drawer. -->
+    <string name="drawer_gems">GEMS</string>
+    <string name="drawer_badges">Badges</string>
+    <string name="drawer_gallery">Gallery</string>
+    <string name="drawer_videos">Videos</string>
+    <string name="drawer_coming_soon">%1$s is coming soon.</string>
 </resources>

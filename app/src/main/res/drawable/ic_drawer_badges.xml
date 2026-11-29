@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Menu" (active entertainer) "Badges" icon, exported as SVG: an 18dp glyph centred in 24dp like the other drawer icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/drawer_item_icon_size"
+    android:height="@dimen/drawer_item_icon_size"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="3" android:translateY="3">
+        <path
+            android:fillColor="@color/drawer_icon"
+            android:pathData="M9 0L0 3.27273V8.18182C0 12.7227 3.84 16.9691 9 18C14.16 16.9691 18 12.7227 18 8.18182V3.27273L9 0ZM12.08 12.2727L9 10.7591L5.93 12.2727L6.74 9.40909L4.03 7.49455L7.61 7.24091L9 4.54091L10.39 7.23273L13.97 7.48636L11.26 9.40909L12.08 12.2727Z" />
+    </group>
+</vector>

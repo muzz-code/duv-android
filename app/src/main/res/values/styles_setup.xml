@@ -141,13 +141,6 @@
         <item name="android:maxLines">2</item>
     </style>
 
-    <!-- The entertainer set-up steps Figma sets in Roboto, black at 80%. -->
-    <style name="Drawer.Item.Roboto">
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0</item>
-        <item name="android:textColor">@color/drawer_item_roboto</item>
-    </style>
-
     <style name="Drawer.Item.Logout">
         <item name="android:textSize">@dimen/drawer_text_logout</item>
     </style>

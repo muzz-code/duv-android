@@ -153,14 +153,11 @@ class UserAccountActivity : AppCompatActivity() {
             action()
         }
         drawerClose.setOnClickListener { drawerLayout.closeDrawer(GravityCompat.START) }
-        drawerDashboard.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_home) })
         drawerAuctions.setOnClickListener(closeAnd { navController.navigate(R.id.auctionsFragment2) })
         drawerRequests.setOnClickListener(closeAnd { navController.navigate(R.id.requestsFragment) })
-        drawerMyEvents.setOnClickListener(closeAnd { navController.navigate(R.id.myEventsFragment) })
         drawerHire.setOnClickListener(closeAnd { navController.navigate(R.id.hireEntertainersFragment) })
         drawerPayments.setOnClickListener(closeAnd { navController.navigate(R.id.paymentHistoryFragment) })
         drawerReview.setOnClickListener(closeAnd { navController.navigate(R.id.leaveReviewFragment) })
-        drawerNotifications.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_notifications) })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
         drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
         drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
