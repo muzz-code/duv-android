@@ -28,6 +28,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
+import androidx.navigation.ui.setupWithNavController
 import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.databinding.ActivityUserBinding
 import com.ebookfrenzy.duvproject.ui.common.SwitchAccountViewModel
@@ -51,6 +52,12 @@ class EntertainerActivity : AppCompatActivity() {
     private val drawerSetup: SetupDashboardViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
     @Inject lateinit var tokenStore: TokenStore
+
+    /** DUV has approved the account: approved-only parts (full drawer, bottom bar) show. */
+    private var approved = false
+
+    /** The current screen when it is one that has the bottom bar, else null. */
+    private var bottomNavFor: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,10 +87,8 @@ class EntertainerActivity : AppCompatActivity() {
 
         actionBarDrawerToggle.drawerArrowDrawable.color = resources?.getColor(R.color.black)!!
 
-        appBarConfiguration = AppBarConfiguration(
-            navController.graph,
-            drawerLayout
-        )
+        // Home and Settings are top-level (menu button, no back arrow), like the user side.
+        appBarConfiguration = AppBarConfiguration(setOf(R.id.dashboardFragment, R.id.nav_settings), drawerLayout)
         setupActionBarWithNavController(navController, appBarConfiguration)
         // The set-up forms draw their own Figma header (back arrow + title), so the app bar steps aside there.
         val ownHeader = setOf(
@@ -105,8 +110,13 @@ class EntertainerActivity : AppCompatActivity() {
                 getString(R.string.notifications_bell)
             }
         }
+        val bottomNav = binding.appBarUser.contentUser.entertainerBottomNav
+        bottomNav.setupWithNavController(navController)
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showAppBar = destination.id !in ownHeader
+            // The bottom bar belongs to the approved home and Settings.
+            bottomNavFor = destination.id.takeIf { it in BOTTOM_NAV_SCREENS }
+            bottomNav.isVisible = approved && bottomNavFor != null
             if (showAppBar) {
                 unreadCount.refresh()
                 showGreeting() // the name may have changed in Edit Profile
@@ -155,7 +165,8 @@ class EntertainerActivity : AppCompatActivity() {
      * "Ada Obi | DJ". Shows the set-up version until the profile has loaded.
      */
     private fun showDrawerVersion(setup: EntertainerSetupDto?) = with(binding.drawer) {
-        val approved = setup != null && SetupProgress.from(setup).stage == SetupProgress.Stage.APPROVED
+        approved = setup != null && SetupProgress.from(setup).stage == SetupProgress.Stage.APPROVED
+        binding.appBarUser.contentUser.entertainerBottomNav.isVisible = approved && bottomNavFor != null
         val type = setup?.entertainerType?.let { SetupOptions.entertainmentTypes.labelFor(it) ?: it }
         drawerActiveItems.isVisible = approved
         drawerGemsSection.isVisible = approved
@@ -196,6 +207,10 @@ class EntertainerActivity : AppCompatActivity() {
         // The same screens as the user side: the account's name, phones, photo and password, and invites.
         drawerEditProfile.setOnClickListener(closeAnd { navController.navigate(R.id.editProfileFragment) })
         drawerInvite.setOnClickListener(closeAnd { navController.navigate(R.id.inviteFriendsFragment) })
+    }
+
+    private companion object {
+        val BOTTOM_NAV_SCREENS = setOf(R.id.dashboardFragment, R.id.nav_settings)
     }
 
     override fun onDestroy() {
