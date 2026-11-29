@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Approved entertainer's home (Figma "Entertainer > Dashboard", frame 49:1075): swipeable Events / Auction /
+     Requests cards with counts, Upcoming Events and Pending Payments panels, then Recommend a Friend. -->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_refresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/setup_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/margin_16dp"
+            android:paddingBottom="@dimen/margin_24dp">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/home_cards"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/home_card_height" />
+
+            <LinearLayout
+                android:id="@+id/home_card_dots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/margin_24dp"
+                android:importantForAccessibility="no"
+                android:orientation="horizontal" />
+
+            <!-- Upcoming Events -->
+            <LinearLayout
+                android:id="@+id/home_upcoming_panel"
+                style="@style/HomePanel"
+                android:layout_marginTop="40dp">
+
+                <LinearLayout
+                    android:id="@+id/home_upcoming_header"
+                    style="@style/HomePanelHeader">
+
+                    <TextView
+                        style="@style/HomePanelTitle"
+                        android:text="@string/home_upcoming_title" />
+
+                    <TextView
+                        android:id="@+id/home_upcoming_all"
+                        style="@style/HomePanelLink"
+                        android:text="@string/home_view_all" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/home_upcoming_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+                <TextView
+                    android:id="@+id/home_upcoming_empty"
+                    style="@style/HomePanelEmpty"
+                    android:text="@string/home_upcoming_empty"
+                    app:drawableTopCompat="@drawable/ic_home_panel_calendar" />
+            </LinearLayout>
+
+            <!-- Pending Payments -->
+            <LinearLayout
+                android:id="@+id/home_payments_panel"
+                style="@style/HomePanel"
+                android:layout_marginTop="18dp">
+
+                <LinearLayout
+                    android:id="@+id/home_payments_header"
+                    style="@style/HomePanelHeader">
+
+                    <TextView
+                        style="@style/HomePanelTitle"
+                        android:text="@string/home_payments_title" />
+
+                    <TextView
+                        android:id="@+id/home_payments_all"
+                        style="@style/HomePanelLink"
+                        android:text="@string/home_view_all" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/home_payments_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/home_payments_empty"
+                    style="@style/HomePanelEmpty"
+                    android:text="@string/home_payments_empty"
+                    app:drawableTopCompat="@drawable/ic_home_panel_payment" />
+            </LinearLayout>
+
+            <!-- Recommend a Friend: the same as the client home. -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_24dp"
+                android:layout_marginTop="40dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/home_recommend"
+                android:textColor="@color/light_oxblood"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/margin_24dp"
+                android:layout_marginTop="@dimen/margin_8dp"
+                android:background="#DBDBDB" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_24dp"
+                android:layout_marginTop="@dimen/margin_16dp"
+                android:fontFamily="@font/poppins"
+                android:text="@string/home_recommend_email"
+                android:textColor="#CC5C4B4B"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/home_invite_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margin_24dp"
+                android:layout_marginTop="@dimen/margin_8dp"
+                android:background="@drawable/edit_text_background"
+                android:drawableLeft="@drawable/ic_email"
+                android:drawablePadding="@dimen/margin_12dp"
+                android:hint="@string/invite_hint_email"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress"
+                android:paddingVertical="12dp"
+                android:paddingStart="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_24dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppins"
+                android:text="@string/home_recommend_as"
+                android:textColor="#CC5C4B4B"
+                android:textSize="14sp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margin_24dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/edit_text_background">
+
+                <Spinner
+                    android:id="@+id/home_invite_relationship"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:paddingStart="14dp" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/home_invite_send"
+                style="@style/recommend_oxblood_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margin_24dp"
+                android:layout_marginTop="@dimen/margin_16dp"
+                android:paddingVertical="10dp"
+                android:text="@string/invite_send"
+                android:textAllCaps="false" />
+
+            <!-- Not in Figma: keeps the set-up steps (profile, bank, contacts, YouTube, ID) one tap away. -->
+            <TextView
+                android:id="@+id/home_setup_details"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/margin_16dp"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/margin_16dp"
+                android:text="@string/home_setup_details"
+                android:textColor="@color/setup_button"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

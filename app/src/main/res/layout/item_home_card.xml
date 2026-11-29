@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One summary card (Figma "Entertainer > Dashboard"): title, count, label and icon on a coloured card. -->
+<!-- The outer frame keeps the gap between cards; ViewPager2 pages must fill the pager. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/home_card_half_gap"
+    android:paddingEnd="@dimen/home_card_half_gap">
+
+<FrameLayout
+    android:id="@+id/home_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:paddingStart="@dimen/home_card_padding"
+    android:paddingTop="@dimen/margin_8dp"
+    android:paddingEnd="@dimen/home_card_padding"
+    android:paddingBottom="@dimen/margin_8dp"
+    tools:backgroundTint="@color/home_card_auction">
+
+    <ImageView
+        android:id="@+id/home_card_icon"
+        android:layout_width="@dimen/home_card_icon"
+        android:layout_height="@dimen/home_card_icon"
+        android:layout_gravity="end|center_vertical"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_home_card_auction" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/home_card_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium"
+            android:letterSpacing="0.02"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            tools:text="@string/home_card_auction" />
+
+        <TextView
+            android:id="@+id/home_card_count"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            tools:text="0" />
+
+        <TextView
+            android:id="@+id/home_card_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:letterSpacing="0.04"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            tools:text="@string/home_card_auction_label" />
+    </LinearLayout>
+</FrameLayout>
+</FrameLayout>

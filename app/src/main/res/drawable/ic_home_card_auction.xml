@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Entertainer > Dashboard" Auction card: the cart, exported as SVG (white at 70%). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="70dp"
+    android:height="70dp"
+    android:viewportWidth="70"
+    android:viewportHeight="70">
+    <path
+        android:fillAlpha="0.7"
+        android:fillColor="#FFFFFF"
+        android:pathData="M21 56C17.15 56 14.035 59.15 14.035 63C14.035 66.85 17.15 70 21 70C24.85 70 28 66.85 28 63C28 59.15 24.85 56 21 56ZM0 0V7H7L19.6 33.565L14.875 42.14C14.315 43.12 14 44.275 14 45.5C14 49.35 17.15 52.5 21 52.5H63V45.5H22.47C21.98 45.5 21.595 45.115 21.595 44.625L21.7 44.205L24.85 38.5H50.925C53.55 38.5 55.86 37.065 57.05 34.895L69.58 12.18C69.86 11.69 70 11.095 70 10.5C70 8.575 68.425 7 66.5 7H14.735L11.445 0H0ZM56 56C52.15 56 49.035 59.15 49.035 63C49.035 66.85 52.15 70 56 70C59.85 70 63 66.85 63 63C63 59.15 59.85 56 56 56Z" />
+</vector>

@@ -75,4 +75,21 @@
         android:name="com.ebookfrenzy.duvproject.ui.user.notifications.NotificationsFragment"
         android:label="@string/notifications_title"
         tools:layout="@layout/fragment_notifications" />
+    <!-- The same Settings tab as the user side (help, terms, delete account). -->
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.ebookfrenzy.duvproject.ui.user.settings.SettingsFragment"
+        android:label="@string/settings_title"
+        tools:layout="@layout/fragment_settings" />
+    <!-- The set-up checklist again, from an approved entertainer's home ("Your set-up details"); has a back arrow. -->
+    <fragment
+        android:id="@+id/setupChecklistFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.DashboardFragment"
+        android:label="@string/home_setup_details"
+        tools:layout="@layout/fragment_dashboard">
+        <argument
+            android:name="checklist"
+            android:defaultValue="true"
+            app:argType="boolean" />
+    </fragment>
 </navigation>
