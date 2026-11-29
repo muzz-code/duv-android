@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Menu" (active entertainer) "Gallery" icon, exported as SVG: an 18dp glyph centred in 24dp like the other drawer icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/drawer_item_icon_size"
+    android:height="@dimen/drawer_item_icon_size"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="3" android:translateY="3">
+        <path
+            android:fillColor="@color/drawer_icon"
+            android:pathData="M14.7273 4H8.18182V10H14.7273V4ZM13.0909 8H9.81818V6H13.0909V8ZM16.3636 0H1.63636C1.20237 0 0.786158 0.210714 0.47928 0.585786C0.172402 0.960859 0 1.46957 0 2V16C0 17.11 0.736364 18 1.63636 18H16.3636C16.7976 18 17.2138 17.7893 17.5207 17.4142C17.8276 17.0391 18 16.5304 18 16V2C18 0.91 17.2636 0 16.3636 0ZM16.3636 16H1.63636V2H16.3636V16Z" />
+    </group>
+</vector>

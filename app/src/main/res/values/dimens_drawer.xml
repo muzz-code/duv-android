@@ -16,6 +16,9 @@
     <dimen name="drawer_avatar_gap">12dp</dimen>
     <dimen name="drawer_name_gap">8dp</dimen>
     <dimen name="drawer_role_gap">2dp</dimen>
+    <!-- Approved header "Ada Obi | DJ": the bar between name and entertainer type. -->
+    <dimen name="drawer_type_divider_height">16dp</dimen>
+    <dimen name="drawer_type_gap">10dp</dimen>
 
     <!-- Dividers and section labels -->
     <dimen name="drawer_divider_height">1dp</dimen>

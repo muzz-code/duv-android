@@ -5,13 +5,15 @@ import com.ebookfrenzy.duvproject.ui.common.LogoutViewModel
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.openLogin
 import com.ebookfrenzy.duvproject.ui.common.setStatusBar
-import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDialogFragment
-import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDialogFragment.Step
+import com.ebookfrenzy.duvproject.data.remote.dto.EntertainerSetupDto
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDashboardViewModel
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupOptions
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupProgress
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.labelFor
 
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -45,6 +47,8 @@ class EntertainerActivity : AppCompatActivity() {
     private val logoutViewModel: LogoutViewModel by viewModels()
     private val switchViewModel: SwitchAccountViewModel by viewModels()
     private val unreadCount: UnreadCountViewModel by viewModels()
+    /** The entertainer profile, only to choose the drawer version (set-up or approved) and the type in its header. */
+    private val drawerSetup: SetupDashboardViewModel by viewModels()
     private val loader by lazy { LoadingOverlay(this) }
     @Inject lateinit var tokenStore: TokenStore
 
@@ -119,23 +123,46 @@ class EntertainerActivity : AppCompatActivity() {
         collectWhenStarted(logoutViewModel.isLoading) { loader.setLoading(it) }
         collectWhenStarted(logoutViewModel.loggedOut) { openLogin() }
         collectWhenStarted(switchViewModel.switched) { entertainer -> openHome(entertainer) }
+        collectWhenStarted(drawerSetup.setup) { showDrawerVersion(it) }
+        drawerSetup.load()
     }
 
-    /** Drawer built from the Figma "Entertainer's Account Setup > Menu" frame (layout/drawer_entertainer.xml). */
     private fun showGreeting() {
         binding.appBarUser.entertainerProfileAppBarTextView.text = tokenStore.firstName?.takeIf { it.isNotBlank() }
             ?.let { getString(R.string.home_hello, it) } ?: getString(R.string.home_hello_plain)
     }
 
-    /** The drawer header shows the signed-in name; refreshed as the drawer opens, so Edit Profile changes show. */
+    /**
+     * The drawer header shows the signed-in name; refreshed as the drawer opens, so Edit Profile changes show.
+     * The profile is reloaded then too, so the drawer switches to the approved version once DUV approves the account.
+     */
     private fun showDrawerName(drawerLayout: DrawerLayout) {
         fun show() { binding.drawer.drawerName.text = tokenStore.fullName.orEmpty() }
         show()
         drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
             override fun onDrawerStateChanged(newState: Int) {
-                if (newState != DrawerLayout.STATE_IDLE && !drawerLayout.isDrawerOpen(GravityCompat.START)) show()
+                if (newState != DrawerLayout.STATE_IDLE && !drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    show()
+                    drawerSetup.load(force = true)
+                }
             }
         })
+    }
+
+    /**
+     * Figma "Drawer – proposed": until DUV approves the account the drawer has only Dashboard (which lists the set-up
+     * steps); once approved it adds Requests, Bookings, Auctions, Earnings, Reviews and GEMS, and the header becomes
+     * "Ada Obi | DJ". Shows the set-up version until the profile has loaded.
+     */
+    private fun showDrawerVersion(setup: EntertainerSetupDto?) = with(binding.drawer) {
+        val approved = setup != null && SetupProgress.from(setup).stage == SetupProgress.Stage.APPROVED
+        val type = setup?.entertainerType?.let { SetupOptions.entertainmentTypes.labelFor(it) ?: it }
+        drawerActiveItems.isVisible = approved
+        drawerGemsSection.isVisible = approved
+        drawerRole.isVisible = !approved
+        drawerType.text = type
+        drawerType.isVisible = approved && type != null
+        drawerTypeDivider.isVisible = drawerType.isVisible
     }
 
     private fun setUpDrawer(drawerLayout: DrawerLayout) = with(binding.drawer) {
@@ -153,14 +180,16 @@ class EntertainerActivity : AppCompatActivity() {
             navController.navigate(R.id.paymentHistoryFragment, bundleOf(PaymentHistoryFragment.ARG_EARNINGS to true))
         })
         drawerReviews.setOnClickListener(closeAnd { navController.navigate(R.id.myReviewsFragment) })
-        drawerNotifications.setOnClickListener(closeAnd { navController.navigate(R.id.navigation_notifications) })
-        drawerEntertainerProfile.setOnClickListener(closeAnd { navController.navigate(R.id.entertainerProfileFragment) })
-        drawerBank.setOnClickListener(closeAnd { SetupDialogFragment.show(supportFragmentManager, Step.BANK) })
-        drawerEmergency.setOnClickListener(closeAnd { navController.navigate(R.id.emergencyContactFragment) })
-        drawerYoutube.setOnClickListener(closeAnd { SetupDialogFragment.show(supportFragmentManager, Step.YOUTUBE) })
-        drawerIdentification.setOnClickListener(closeAnd {
-            SetupDialogFragment.show(supportFragmentManager, Step.IDENTIFICATION)
-        })
+        // GEMS (Figma): no screens designed yet, so the items say so instead of doing nothing.
+        for ((item, label) in listOf(
+            drawerBadges to R.string.drawer_badges,
+            drawerGallery to R.string.drawer_gallery,
+            drawerVideos to R.string.drawer_videos,
+        )) {
+            item.setOnClickListener {
+                Toast.makeText(this@EntertainerActivity, getString(R.string.drawer_coming_soon, getString(label)), Toast.LENGTH_SHORT).show()
+            }
+        }
         // "Switch to User Account": every account can hire, so this needs no server call. The app remembers it.
         drawerSwitch.setOnClickListener(closeAnd { switchViewModel.switchToUser() })
         drawerLogout.setOnClickListener(closeAnd { logoutViewModel.onLogoutClicked() })
