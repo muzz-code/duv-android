@@ -72,7 +72,8 @@ while true; do
   tunnel_pid=$!
   url=""
   for _ in $(seq 1 60); do
-    url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$log" | head -1 || true)
+    # Not api.trycloudflare.com: that's Cloudflare's own service, named in cloudflared's error messages.
+    url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$log" | grep -v '^https://api\.' | head -1 || true)
     [[ -n "$url" ]] && break
     sleep 1
   done
