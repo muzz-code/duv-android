@@ -42,13 +42,20 @@ tunnel_pid=""
 cleanup() { [[ -n "$tunnel_pid" ]] && kill "$tunnel_pid" 2>/dev/null || true; }
 trap cleanup EXIT
 
+# Writes the tunnel's address to the gist. Returns non-zero (instead of stopping the script) when GitHub can't be
+# reached, e.g. while the Mac's network is down; the watch loop below tries again every minute.
+published=""
 publish() {
   local url="$1" tmp
   tmp=$(mktemp -d)
   printf '{\n  "apiBaseUrl": "%s/"\n}\n' "$url" >"$tmp/$gist_file"
-  gh gist edit "$gist_id" -f "$gist_file" "$tmp/$gist_file" >/dev/null
+  if gh gist edit "$gist_id" -f "$gist_file" "$tmp/$gist_file" >/dev/null 2>"$tmp/error"; then
+    published="$url"
+    echo "$(date '+%H:%M') Testers now reach the backend at $url (gist updated)."
+  else
+    echo "$(date '+%H:%M') Couldn't update the gist yet ($(head -c 200 "$tmp/error")); trying again in a minute." >&2
+  fi
   rm -rf "$tmp"
-  echo "$(date '+%H:%M') Testers now reach the backend at $url (gist updated)."
 }
 
 # A quick tunnel is healthy while its address answers. Checked through Cloudflare's DNS, since this Mac's own DNS
@@ -76,13 +83,14 @@ while true; do
     continue
   fi
   for _ in $(seq 1 30); do tunnel_up "$url" && break; sleep 2; done
-  publish "$url"
+  publish "$url" || true
 
   # Watch it; three failed checks in a row (about 3 minutes) means Cloudflare has dropped it.
   failures=0
   while kill -0 "$tunnel_pid" 2>/dev/null && (( failures < 3 )); do
     sleep 60
     if tunnel_up "$url"; then failures=0; else failures=$((failures + 1)); fi
+    [[ "$published" == "$url" ]] || publish "$url" || true
   done
   echo "$(date '+%H:%M') The tunnel stopped working; opening a new one…"
   kill "$tunnel_pid" 2>/dev/null || true
