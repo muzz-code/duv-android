@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entertainer side: auctions open to them and their bids. No Figma frame; follows the user side's styles. -->
+<resources>
+    <string name="bidding_title">Auctions</string>
+    <string name="bidding_tab_open">Open</string>
+    <string name="bidding_tab_mine">My Bids</string>
+    <string name="bidding_empty_open">No open auctions right now.\nYou\'ll get a notification when one matches you.</string>
+    <string name="bidding_empty_mine">You haven\'t bid on an auction yet.</string>
+    <string name="bidding_not_approved">Once DUV approves your profile, you can bid on auctions here.</string>
+    <string name="bidding_your_bid">Your bid: %1$s</string>
+    <string name="bidding_outcome_waiting">Waiting</string>
+    <string name="bidding_outcome_won">You won</string>
+    <string name="bidding_outcome_lost">Not chosen</string>
+    <string name="bidding_outcome_cancelled">Cancelled</string>
+
+    <string name="bid_title">Auction</string>
+    <string name="bid_heading">Your Bid</string>
+    <string name="bid_hint_amount">Your price (in Naira)</string>
+    <string name="bid_hint_message">Message to the organiser (optional)</string>
+    <string name="bid_place">Place Bid</string>
+    <string name="bid_update">Update Bid</string>
+    <string name="bid_current">You bid %1$s. You can change it until bidding closes.</string>
+    <string name="bid_none_yet">Bidding hasn\'t started yet. You can bid from %1$s.</string>
+    <string name="bid_closed_no_bid">Bidding has closed.</string>
+    <string name="bid_waiting">Bidding has closed. The organiser is choosing; you\'ll get a notification.</string>
+    <string name="bid_won">You won! The booking is in your Requests.</string>
+    <string name="bid_lost">The organiser chose another entertainer this time.</string>
+    <string name="bid_cancelled">The organiser cancelled this auction.</string>
+    <string name="bidding_error_amount">Enter your price.</string>
+    <string name="bidding_placed">Bid placed. The organiser will see it.</string>
+    <string name="bidding_updated">Bid updated.</string>
+    <string name="bid_view_requests">View in Requests</string>
+</resources>

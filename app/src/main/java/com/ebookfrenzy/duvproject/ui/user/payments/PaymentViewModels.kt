@@ -74,11 +74,12 @@ class PaymentHistoryViewModel @Inject constructor(private val repository: Paymen
     private val _messages = Channel<EventMessage>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
 
-    fun load() {
+    /** [side]: [PaymentRepository.CLIENT] for Payment History, [PaymentRepository.ENTERTAINER] for Earnings. */
+    fun load(side: String = PaymentRepository.CLIENT) {
         if (_state.value.loading) return
         _state.value = _state.value.copy(loading = true)
         viewModelScope.launch {
-            when (val result = repository.payments()) {
+            when (val result = repository.payments(side)) {
                 is ApiResult.Success -> _state.value = State(payments = result.data)
                 is ApiResult.Failure -> {
                     _state.value = _state.value.copy(loading = false, payments = _state.value.payments ?: emptyList())

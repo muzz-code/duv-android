@@ -22,7 +22,74 @@
         tools:layout="@layout/entertainer_profile_fragment" />
     <fragment
         android:id="@+id/editProfileFragment"
-        android:name="com.ebookfrenzy.duvproject.ui.entertainer.EditProfileFragment"
-        android:label="EditProfileFragment"
-        tools:layout="@layout/fragment_edit_profile"/>
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.EditProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_edit_profile" />
+    <fragment
+        android:id="@+id/inviteFriendsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.account.InviteFriendsFragment"
+        android:label="@string/invite_title"
+        tools:layout="@layout/fragment_invite_friends" />
+    <fragment
+        android:id="@+id/gigRequestsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigRequestsFragment"
+        android:label="@string/gigs_title"
+        tools:layout="@layout/fragment_gig_requests" />
+    <fragment
+        android:id="@+id/gigDetailFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment"
+        android:label="@string/gig_title"
+        tools:layout="@layout/fragment_gig_detail" />
+    <fragment
+        android:id="@+id/biddingFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.bidding.BiddingFragment"
+        android:label="@string/bidding_title"
+        tools:layout="@layout/fragment_bidding" />
+    <fragment
+        android:id="@+id/bidFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.bidding.BidFragment"
+        android:label="@string/bid_title"
+        tools:layout="@layout/fragment_bid" />
+    <fragment
+        android:id="@+id/bookingsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.work.BookingsFragment"
+        android:label="@string/bookings_title"
+        tools:layout="@layout/fragment_bookings" />
+    <fragment
+        android:id="@+id/paymentHistoryFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment"
+        android:label="@string/earnings_title"
+        tools:layout="@layout/fragment_payment_history" />
+    <fragment
+        android:id="@+id/paymentReceiptFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.user.payments.PaymentReceiptFragment"
+        android:label="@string/earnings_title"
+        tools:layout="@layout/fragment_payment_receipt" />
+    <fragment
+        android:id="@+id/myReviewsFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.work.MyReviewsFragment"
+        android:label="@string/my_reviews_title"
+        tools:layout="@layout/fragment_my_reviews" />
+    <fragment
+        android:id="@+id/navigation_notifications"
+        android:name="com.ebookfrenzy.duvproject.ui.user.notifications.NotificationsFragment"
+        android:label="@string/notifications_title"
+        tools:layout="@layout/fragment_notifications" />
+    <!-- The same Settings tab as the user side (help, terms, delete account). -->
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.ebookfrenzy.duvproject.ui.user.settings.SettingsFragment"
+        android:label="@string/settings_title"
+        tools:layout="@layout/fragment_settings" />
+    <!-- The set-up checklist again, from an approved entertainer's home ("Your set-up details"); has a back arrow. -->
+    <fragment
+        android:id="@+id/setupChecklistFragment"
+        android:name="com.ebookfrenzy.duvproject.ui.entertainer.DashboardFragment"
+        android:label="@string/home_setup_details"
+        tools:layout="@layout/fragment_dashboard">
+        <argument
+            android:name="checklist"
+            android:defaultValue="true"
+            app:argType="boolean" />
+    </fragment>
 </navigation>

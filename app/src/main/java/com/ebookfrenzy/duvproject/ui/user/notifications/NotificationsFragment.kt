@@ -22,6 +22,11 @@ import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventFormat
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import com.ebookfrenzy.duvproject.ui.user.requests.RequestDetailFragment
+import com.ebookfrenzy.duvproject.ui.entertainer.bidding.BidFragment
+import com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment
+import com.ebookfrenzy.duvproject.ui.user.auctions.AuctionDetailFragment
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment
+import com.ebookfrenzy.duvproject.ui.user.publicevents.PublicEventDetailFragment
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.Instant
 import java.time.format.DateTimeFormatter
@@ -77,13 +82,30 @@ class NotificationsFragment : Fragment() {
         viewModel.load()
     }
 
-    /** Where a notification leads in the user app, or null when there's nothing to open. */
+    /**
+     * Where a notification leads, or null when there's nothing to open. The same screen serves both sides of the
+     * app, so it checks which navigation graph it's in.
+     */
     private fun destinationOf(n: NotificationDto): Pair<Int, Bundle>? {
         val id = n.referenceId ?: return null
-        return when (n.referenceType) {
-            "HIRE_REQUEST" -> R.id.requestDetailFragment to bundleOf(RequestDetailFragment.ARG_REQUEST_ID to id)
-            "PAYMENT" -> R.id.paymentHistoryFragment to Bundle()
-            else -> null
+        val entertainerSide = findNavController().graph.findNode(R.id.gigDetailFragment) != null
+        return if (entertainerSide) {
+            when (n.referenceType) {
+                "HIRE_REQUEST" -> R.id.gigDetailFragment to bundleOf(GigDetailFragment.ARG_REQUEST_ID to id)
+                "PAYMENT" -> R.id.paymentHistoryFragment to bundleOf(PaymentHistoryFragment.ARG_EARNINGS to true)
+                "AUCTION" -> R.id.bidFragment to bundleOf(BidFragment.ARG_AUCTION_ID to id)
+                else -> null
+            }
+        } else {
+            when (n.referenceType) {
+                "HIRE_REQUEST" -> R.id.requestDetailFragment to bundleOf(RequestDetailFragment.ARG_REQUEST_ID to id)
+                "PAYMENT" -> R.id.paymentHistoryFragment to Bundle()
+                "AUCTION" -> R.id.auctionDetailFragment to bundleOf(AuctionDetailFragment.ARG_AUCTION_ID to id)
+                "EVENT" -> R.id.publicEventDetailFragment to bundleOf(
+                    PublicEventDetailFragment.ARG_EVENT_ID to id, PublicEventDetailFragment.ARG_MINE to true,
+                )
+                else -> null
+            }
         }
     }
 

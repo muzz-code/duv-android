@@ -15,6 +15,7 @@ import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
 import com.ebookfrenzy.duvproject.ui.common.loadingOverlay
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
+import com.ebookfrenzy.duvproject.data.repository.PaymentRepository
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Figma "User > Payment Receipt" for one paid booking. */
@@ -46,7 +47,10 @@ class PaymentReceiptFragment : Fragment() {
                 is EventMessage.Text -> requireActivity().showSnackbar(message.text)
             }
         }
-        viewModel.load()
+        viewModel.load(
+            if (arguments?.getBoolean(PaymentHistoryFragment.ARG_EARNINGS) == true) PaymentRepository.ENTERTAINER
+            else PaymentRepository.CLIENT,
+        )
     }
 
     private fun show(payment: PaymentDto) = with(binding) {

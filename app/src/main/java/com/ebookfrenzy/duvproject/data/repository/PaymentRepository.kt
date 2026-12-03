@@ -9,7 +9,13 @@ import com.google.gson.Gson
 import javax.inject.Inject
 
 interface PaymentRepository {
-    suspend fun payments(): ApiResult<List<PaymentDto>>
+    companion object {
+        const val CLIENT = "CLIENT"
+        const val ENTERTAINER = "ENTERTAINER"
+    }
+
+    /** [side] "CLIENT" (what the user paid) or "ENTERTAINER" (what the entertainer is owed and was paid). */
+    suspend fun payments(side: String = CLIENT): ApiResult<List<PaymentDto>>
     suspend fun checkout(hireRequestId: Long): ApiResult<CheckoutDto>
     suspend fun verify(paymentId: Long): ApiResult<PaymentDto>
 }
@@ -18,7 +24,7 @@ class NetworkPaymentRepository @Inject constructor(
     private val api: PaymentApi,
     private val gson: Gson,
 ) : PaymentRepository {
-    override suspend fun payments() = apiCall(gson) { api.mine().items }
+    override suspend fun payments(side: String) = apiCall(gson) { api.mine(side).items }
     override suspend fun checkout(hireRequestId: Long) = apiCall(gson) { api.checkout(hireRequestId) }
     override suspend fun verify(paymentId: Long) = apiCall(gson) { api.verify(paymentId) }
 }

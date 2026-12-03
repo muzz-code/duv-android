@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One request an entertainer received: event and status, organiser, offer, and when and where. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/events_card_row_gap"
+    android:background="@drawable/bg_event_card"
+    android:elevation="@dimen/events_card_elevation"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/public_detail_row_gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/gig_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_medium"
+            android:maxLines="1"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/auction_text_title"
+            tools:text="Wedding" />
+
+        <TextView
+            android:id="@+id/gig_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium"
+            android:textSize="@dimen/auction_text_small"
+            tools:text="Pending"
+            tools:textColor="@color/request_pending" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/gig_client"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins"
+            android:maxLines="1"
+            android:textColor="@color/auction_label"
+            android:textSize="@dimen/auction_text_body"
+            tools:text="From Kemi Ade" />
+
+        <TextView
+            android:id="@+id/gig_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/setup_title"
+            android:textSize="@dimen/auction_text_amount"
+            tools:text="₦150,000" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/auction_row_gap"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/gig_when"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins"
+            android:textColor="@color/events_card_text"
+            android:textSize="@dimen/auction_text_small"
+            tools:text="DEC. 15(TUE)\n6.00PM(Evening)" />
+
+        <TextView
+            android:id="@+id/gig_where"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins"
+            android:gravity="end"
+            android:textColor="@color/events_card_text"
+            android:textSize="@dimen/auction_text_small"
+            tools:text="Ikeja,\nLagos State" />
+    </LinearLayout>
+</LinearLayout>

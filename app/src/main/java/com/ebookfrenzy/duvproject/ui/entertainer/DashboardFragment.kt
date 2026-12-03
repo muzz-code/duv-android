@@ -1,6 +1,22 @@
 package com.ebookfrenzy.duvproject.ui.entertainer
 
 import android.content.res.ColorStateList
+import android.widget.ArrayAdapter
+import androidx.core.os.bundleOf
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.viewpager2.widget.ViewPager2
+import com.ebookfrenzy.duvproject.databinding.ItemHomePaymentBinding
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
+import com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigCardAdapter
+import com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment
+import com.ebookfrenzy.duvproject.ui.entertainer.home.EntertainerHome
+import com.ebookfrenzy.duvproject.ui.entertainer.home.EntertainerHomeViewModel
+import com.ebookfrenzy.duvproject.ui.entertainer.home.HomeCardAdapter
+import com.ebookfrenzy.duvproject.ui.entertainer.home.HomeCardAdapter.Card
+import com.ebookfrenzy.duvproject.ui.user.account.InviteViewModel
+import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment
+import com.ebookfrenzy.duvproject.ui.user.payments.PaymentText
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -33,8 +49,11 @@ import com.ebookfrenzy.duvproject.ui.entertainer.setup.handleSetupEvent
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
- * Entertainer set-up checklist (Figma "Entertainer's Account Setup > Dashboard"), with the progress card and step
- * status from Figma "Account set-up progress (proposal)".
+ * Entertainer Dashboard. Until DUV approves the account it is the set-up checklist (Figma "Entertainer's Account
+ * Setup > Dashboard", with the progress card and step status from Figma "Account set-up progress (proposal)").
+ * Once approved it is the home screen (Figma "Entertainer > Dashboard"): Events / Auction / Requests cards with
+ * counts, Upcoming Events and Pending Payments, and Recommend a Friend. "Your set-up details" opens the checklist
+ * again ([ARG_CHECKLIST]).
  */
 @AndroidEntryPoint
 class DashboardFragment : Fragment() {
@@ -42,6 +61,14 @@ class DashboardFragment : Fragment() {
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SetupDashboardViewModel by viewModels()
+    private val home: EntertainerHomeViewModel by viewModels()
+    private val invite: InviteViewModel by viewModels()
+    private val checklistOnly get() = arguments?.getBoolean(ARG_CHECKLIST) == true
+    private var homeReady = false
+    private val cards = HomeCardAdapter { open(it) }
+    private val upcoming = GigCardAdapter { request ->
+        findNavController().navigate(R.id.gigDetailFragment, bundleOf(GigDetailFragment.ARG_REQUEST_ID to request.id))
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentDashboardBinding.inflate(inflater, container, false)
@@ -69,11 +96,142 @@ class DashboardFragment : Fragment() {
         }
     }
 
-    /** Back from a step screen: fetch progress again. */
+    /** Back from a step screen: fetch progress again (and the home's counts, if it's showing). */
     override fun onResume() {
         super.onResume()
         viewModel.load(force = true)
+        if (homeReady) home.load()
     }
+
+    // ---- Approved: home screen ------------------------------------------------------------------
+
+    private fun showHome(approved: Boolean) = with(binding) {
+        val showHome = approved && !checklistOnly
+        entertainerHome.root.isVisible = showHome
+        setupChecklist.isVisible = !showHome
+        if (showHome && !homeReady) {
+            homeReady = true
+            setUpHome()
+            home.load()
+        }
+    }
+
+    private fun setUpHome() = with(binding.entertainerHome) {
+        // Cards: the one in the middle (Auction) first, with the neighbours peeking in at the sides, as in Figma.
+        homeCards.adapter = cards
+        homeCards.offscreenPageLimit = 1
+        val peek = resources.getDimensionPixelSize(R.dimen.home_card_peek)
+        (homeCards.getChildAt(0) as? ViewGroup)?.apply {
+            setPadding(peek, 0, peek, 0)
+            clipToPadding = false
+        }
+        // Side cards are a little shorter than the current one (Figma: 107dp against 127dp).
+        homeCards.setPageTransformer { page, position ->
+            page.scaleY = 1f - SIDE_CARD_SHRINK * minOf(1f, kotlin.math.abs(position))
+        }
+        setUpDots()
+        homeCards.setCurrentItem(Card.AUCTION.ordinal, false)
+
+        homeUpcomingList.layoutManager = LinearLayoutManager(requireContext())
+        homeUpcomingList.adapter = upcoming
+        homeUpcomingAll.setOnClickListener { open(Card.EVENTS) }
+        homePaymentsAll.setOnClickListener { openEarnings() }
+        homeSetupDetails.setOnClickListener {
+            findNavController().navigate(R.id.setupChecklistFragment)
+        }
+        homeRefresh.setColorSchemeResources(R.color.setup_button)
+        homeRefresh.setOnRefreshListener { home.load() }
+
+        ArrayAdapter.createFromResource(requireContext(), R.array.recommendation_array, android.R.layout.simple_spinner_item)
+            .also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            .let { homeInviteRelationship.adapter = it }
+        homeInviteSend.setOnClickListener {
+            // Spinner items: 0 is the "Select Relationship" prompt, then event organiser, then entertainer.
+            val choice = when (homeInviteRelationship.selectedItemPosition) {
+                1 -> "USER"
+                2 -> "ENTERTAINER"
+                else -> null
+            }
+            invite.invite(homeInviteEmail.text.toString(), choice)
+        }
+
+        collectWhenStarted(home.state) { state ->
+            homeRefresh.isRefreshing = state.loading && homeRefresh.isRefreshing
+            show(state.home)
+        }
+        collectWhenStarted(home.messages) { message -> showMessage(message) }
+        collectWhenStarted(invite.sending) { homeInviteSend.isEnabled = !it }
+        collectWhenStarted(invite.sent) { email ->
+            requireActivity().showSnackbar(getString(R.string.invite_sent, email))
+            homeInviteEmail.text = null
+            homeInviteRelationship.setSelection(0)
+        }
+        collectWhenStarted(invite.messages) { message -> showMessage(message) }
+    }
+
+    private fun showMessage(message: EventMessage) = when (message) {
+        is EventMessage.Res -> requireActivity().showSnackbar(message.text)
+        is EventMessage.Text -> requireActivity().showSnackbar(message.text)
+    }
+
+    /** Page dots under the cards; the current card's dot is filled. */
+    private fun setUpDots() = with(binding.entertainerHome) {
+        val size = resources.getDimensionPixelSize(R.dimen.home_dot_size)
+        val gap = resources.getDimensionPixelSize(R.dimen.home_dot_gap)
+        homeCardDots.removeAllViews()
+        repeat(cards.itemCount) { index ->
+            homeCardDots.addView(View(requireContext()).apply {
+                setBackgroundResource(R.drawable.home_dot)
+                layoutParams = ViewGroup.MarginLayoutParams(size, size).apply { if (index > 0) marginStart = gap }
+            })
+        }
+        homeCards.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                homeCardDots.children.forEachIndexed { index, dot -> dot.isSelected = index == position }
+                homeCards.stateDescription = getString(R.string.home_cards_page, position + 1, cards.itemCount)
+            }
+        })
+    }
+
+    private fun show(state: EntertainerHome) = with(binding.entertainerHome) {
+        cards.counts = mapOf(
+            Card.EVENTS to state.upcoming?.size,
+            Card.AUCTION to state.availableAuctions,
+            Card.REQUESTS to state.pendingRequests,
+        )
+
+        val next = state.upcoming.orEmpty().take(PANEL_ROWS)
+        upcoming.submitList(next)
+        homeUpcomingHeader.isVisible = next.isNotEmpty()
+        homeUpcomingList.isVisible = next.isNotEmpty()
+        homeUpcomingEmpty.isVisible = next.isEmpty()
+
+        val owed = state.pendingPayments.orEmpty().take(PANEL_ROWS)
+        homePaymentsList.removeAllViews()
+        owed.forEach { payment ->
+            ItemHomePaymentBinding.inflate(layoutInflater, homePaymentsList, true).apply {
+                homePaymentTitle.text = getString(R.string.home_payment_row, PaymentText.amount(payment),
+                    payment.eventTitle.orEmpty())
+                homePaymentDetail.text = getString(R.string.home_payment_waiting, payment.clientName.orEmpty())
+                root.setOnClickListener { openEarnings() }
+            }
+        }
+        homePaymentsHeader.isVisible = owed.isNotEmpty()
+        homePaymentsList.isVisible = owed.isNotEmpty()
+        homePaymentsEmpty.isVisible = owed.isEmpty()
+    }
+
+    private fun open(card: Card) = findNavController().navigate(
+        when (card) {
+            Card.EVENTS -> R.id.bookingsFragment
+            Card.AUCTION -> R.id.biddingFragment
+            Card.REQUESTS -> R.id.gigRequestsFragment
+        },
+    )
+
+    private fun openEarnings() = findNavController().navigate(
+        R.id.paymentHistoryFragment, bundleOf(PaymentHistoryFragment.ARG_EARNINGS to true),
+    )
 
     /** "Continue Setup" opens the first unfinished step; "Update My Details" (after a rejection) opens the profile. */
     private fun continueSetup() {
@@ -88,6 +246,7 @@ class DashboardFragment : Fragment() {
     }
 
     private fun show(progress: SetupProgress) = with(binding) {
+        showHome(progress.stage == Stage.APPROVED)
         val stage = STAGES.getValue(progress.stage)
         setupTitle.setText(stage.title)
         setupIntro.isVisible = progress.stage == Stage.IN_PROGRESS
@@ -179,14 +338,22 @@ class DashboardFragment : Fragment() {
         @StringRes val button: Int?,
     )
 
-    private companion object {
-        val STEP_NAMES = mapOf(
+    companion object {
+        /** Show the set-up checklist even once approved (the setupChecklistFragment destination sets it). */
+        const val ARG_CHECKLIST = "checklist"
+
+        /** How many upcoming bookings and unpaid ones the home panels list ("View all" opens the rest). */
+        private const val PANEL_ROWS = 3
+
+        private const val SIDE_CARD_SHRINK = 0.16f
+
+        private val STEP_NAMES = mapOf(
             PROFILE to R.string.entertainer_profile, BANK to R.string.bank_account_details,
             EMERGENCY to R.string.emergency_contact, YOUTUBE to R.string.youtube_channel,
             IDENTIFICATION to R.string.valid_identification,
         )
 
-        val STAGES = mapOf(
+        private val STAGES = mapOf(
             Stage.IN_PROGRESS to StageStyle(
                 R.string.setup_title, R.string.setup_stage_in_progress, R.color.setup_chip_progress_text,
                 R.color.setup_chip_progress_bg, R.color.setup_button, R.string.setup_continue,
@@ -208,6 +375,7 @@ class DashboardFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        homeReady = false
         _binding = null
     }
 }

@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.ebookfrenzy.duvproject.R
 import com.ebookfrenzy.duvproject.data.remote.dto.PaymentDto
+import com.ebookfrenzy.duvproject.data.repository.PaymentRepository
 import com.ebookfrenzy.duvproject.databinding.FragmentPaymentHistoryBinding
 import com.ebookfrenzy.duvproject.databinding.ItemPaymentCardBinding
 import com.ebookfrenzy.duvproject.ui.common.collectWhenStarted
@@ -36,15 +37,22 @@ class PaymentHistoryFragment : Fragment() {
         return binding.root
     }
 
+    /** The entertainer's "Earnings": the same screen, listing what they're owed and were paid. */
+    private val earnings get() = arguments?.getBoolean(ARG_EARNINGS) == true
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val adapter = Adapter { payment ->
+        val adapter = Adapter(earnings) { payment ->
             if (PaymentText.isPaid(payment)) {
-                findNavController().navigate(R.id.paymentReceiptFragment, bundleOf(PaymentReceiptFragment.ARG_PAYMENT_ID to payment.id))
+                findNavController().navigate(
+                    R.id.paymentReceiptFragment,
+                    bundleOf(PaymentReceiptFragment.ARG_PAYMENT_ID to payment.id, ARG_EARNINGS to earnings),
+                )
             }
         }
         with(binding) {
-            setupHeader.setupHeaderTitle.setText(R.string.payments_title)
+            setupHeader.setupHeaderTitle.setText(if (earnings) R.string.earnings_title else R.string.payments_title)
+            if (earnings) paymentsEmptyText.setText(R.string.earnings_empty)
             setupHeader.setupBack.setOnClickListener { findNavController().navigateUp() }
             paymentsList.layoutManager = GridLayoutManager(requireContext(), 2)
             val gap = resources.getDimensionPixelSize(R.dimen.events_card_gap)
@@ -74,7 +82,7 @@ class PaymentHistoryFragment : Fragment() {
                 is EventMessage.Text -> requireActivity().showSnackbar(message.text)
             }
         }
-        viewModel.load()
+        viewModel.load(if (earnings) PaymentRepository.ENTERTAINER else PaymentRepository.CLIENT)
     }
 
     override fun onDestroyView() {
@@ -82,7 +90,9 @@ class PaymentHistoryFragment : Fragment() {
         _binding = null
     }
 
-    private class Adapter(private val onOpen: (PaymentDto) -> Unit) : ListAdapter<PaymentDto, Adapter.Holder>(Diff) {
+    /** [earnings]: the entertainer's view, which names the event and organiser instead of the entertainer. */
+    private class Adapter(private val earnings: Boolean, private val onOpen: (PaymentDto) -> Unit) :
+        ListAdapter<PaymentDto, Adapter.Holder>(Diff) {
         class Holder(val binding: ItemPaymentCardBinding) : RecyclerView.ViewHolder(binding.root)
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
@@ -94,7 +104,8 @@ class PaymentHistoryFragment : Fragment() {
             paymentAmount.text = PaymentText.amount(payment)
             paymentWhen.text = PaymentText.paidOn(payment)?.let { context.getString(R.string.payments_paid_on, it) }
                 ?: context.getString(R.string.payments_pending)
-            paymentMethod.text = PaymentText.method(payment).ifEmpty { payment.entertainerStageName.orEmpty() }
+            paymentMethod.text = if (earnings) listOfNotNull(payment.eventTitle, payment.clientName).joinToString("\n")
+            else PaymentText.method(payment).ifEmpty { payment.entertainerStageName.orEmpty() }
             root.setOnClickListener { onOpen(payment) }
             root.contentDescription = context.getString(
                 R.string.payments_card_description, paymentAmount.text, paymentWhen.text, paymentMethod.text.toString().replace('\n', ' '),
@@ -105,5 +116,9 @@ class PaymentHistoryFragment : Fragment() {
     private object Diff : DiffUtil.ItemCallback<PaymentDto>() {
         override fun areItemsTheSame(a: PaymentDto, b: PaymentDto) = a.id == b.id
         override fun areContentsTheSame(a: PaymentDto, b: PaymentDto) = a == b
+    }
+
+    companion object {
+        const val ARG_EARNINGS = "earnings"
     }
 }
