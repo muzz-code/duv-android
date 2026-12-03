@@ -14,6 +14,9 @@ import com.ebookfrenzy.duvproject.data.remote.BiddingApi
 import com.ebookfrenzy.duvproject.data.remote.GigApi
 import com.ebookfrenzy.duvproject.data.remote.AuthInterceptor
 import com.ebookfrenzy.duvproject.data.remote.TokenAuthenticator
+import com.ebookfrenzy.duvproject.data.remote.ServerAddress
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import com.google.gson.Gson
 import dagger.Module
 import dagger.Provides
@@ -35,13 +38,37 @@ object NetworkModule {
     @Singleton
     fun provideGson(): Gson = Gson()
 
+    /**
+     * Debug builds made with `duvServerConfigUrl` follow the test server's current address from that gist (see
+     * [ServerAddress]); everything else uses [BuildConfig.API_BASE_URL].
+     */
+    @Provides
+    @Singleton
+    fun provideServerAddress(@ApplicationContext context: Context, gson: Gson): ServerAddress {
+        val prefs = context.getSharedPreferences("server_address", Context.MODE_PRIVATE)
+        return ServerAddress(
+            configUrl = if (BuildConfig.DEBUG) BuildConfig.SERVER_CONFIG_URL else "",
+            fallback = BuildConfig.API_BASE_URL,
+            store = object : ServerAddress.Store {
+                override fun get(): String? = prefs.getString("api_base_url", null)
+                override fun set(value: String) = prefs.edit().putString("api_base_url", value).apply()
+            },
+            lookupClient = OkHttpClient.Builder()
+                .connectTimeout(10, TimeUnit.SECONDS)
+                .readTimeout(10, TimeUnit.SECONDS)
+                .build(),
+            gson = gson,
+        )
+    }
+
     /** Plain client: no auth headers or refresh logic. Used for the token refresh call itself. */
     @Provides
     @Singleton
     @Named("baseClient")
-    fun provideBaseClient(): OkHttpClient = OkHttpClient.Builder()
+    fun provideBaseClient(serverAddress: ServerAddress): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor(ServerAddress.RewriteInterceptor(serverAddress))
         .apply {
             if (BuildConfig.DEBUG) {
                 // BASIC = method, URL and status only, so passwords and tokens never reach logcat.

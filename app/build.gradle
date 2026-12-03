@@ -24,6 +24,10 @@ android {
         // `adb reverse tcp:8080 tcp:8080` and build with -PduvApiBaseUrl=http://localhost:8080/
         def apiBaseUrl = project.findProperty("duvApiBaseUrl") ?: "http://10.0.2.2:8080/"
         buildConfigField "String", "API_BASE_URL", "\"${apiBaseUrl}\""
+        // Debug builds only: a JSON file ({"apiBaseUrl": "…"}) holding the test server's current address, so testers
+        // keep working when the Cloudflare tunnel restarts with a new address. See scripts/remote-backend.sh.
+        def serverConfigUrl = project.findProperty("duvServerConfigUrl") ?: ""
+        buildConfigField "String", "SERVER_CONFIG_URL", "\"${serverConfigUrl}\""
     }
 
     buildTypes {
