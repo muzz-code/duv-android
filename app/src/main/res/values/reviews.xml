@@ -2,7 +2,7 @@
 <!-- User reviews (Figma "User > Leave A Review" and "Review Entertainer"). -->
 <resources>
     <string name="reviews_title">Leave A Review</string>
-    <string name="reviews_empty">You have not reviewed any entertainer</string>
+    <string name="reviews_empty">No one to review right now</string>
     <string name="reviews_empty_hint">Entertainers you hire show here after their event, so you can rate them.</string>
     <string name="reviews_line">%1$s at %2$s on %3$s</string>
     <string name="reviews_rate_now">Rate Now</string>
@@ -18,6 +18,8 @@
     <string name="review_star_description">%1$s: %2$d of 5 stars</string>
     <string name="review_star_set">Rate %1$s %2$d of 5</string>
     <string name="request_leave_review">Leave a Review</string>
+    <!-- On a booking that has been reviewed (one review per booking). -->
+    <string name="request_reviewed">Reviewed</string>
 
     <color name="review_star">#000000</color>
     <color name="review_star_empty">#999999</color>

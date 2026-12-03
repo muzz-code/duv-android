@@ -9,6 +9,7 @@ import com.ebookfrenzy.duvproject.data.remote.dto.HireRequestDto
 import com.ebookfrenzy.duvproject.data.remote.dto.PaymentDto
 import com.ebookfrenzy.duvproject.data.repository.HireRepository
 import com.ebookfrenzy.duvproject.data.repository.PaymentRepository
+import com.ebookfrenzy.duvproject.data.repository.ReviewRepository
 import com.ebookfrenzy.duvproject.ui.user.hire.EntertainerPhotos
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,14 +53,20 @@ class RequestsViewModel @Inject constructor(val repository: HireRepository) : Vi
 class RequestDetailViewModel @Inject constructor(
     private val repository: HireRepository,
     private val payments: PaymentRepository,
+    private val reviews: ReviewRepository,
 ) : ViewModel() {
 
-    /** [payment] is this booking's payment record, once there is one (Pay Now creates it). */
+    /**
+     * [payment] is this booking's payment record, once there is one (Pay Now creates it). [reviewed] is true once a
+     * completed booking has been reviewed (it's no longer among the ones waiting for a review), so the screen stops
+     * offering "Leave a Review", which the backend would refuse (one review per booking).
+     */
     data class State(
         val loading: Boolean = false,
         val request: HireRequestDto? = null,
         val photo: Bitmap? = null,
         val payment: PaymentDto? = null,
+        val reviewed: Boolean = false,
     )
 
     private val _state = MutableStateFlow(State())
@@ -74,7 +81,11 @@ class RequestDetailViewModel @Inject constructor(
             when (val result = repository.hireRequest(id)) {
                 is ApiResult.Success -> {
                     val payment = (payments.payments() as? ApiResult.Success)?.data?.firstOrNull { it.hireRequestId == id }
-                    _state.value = _state.value.copy(loading = false, request = result.data, payment = payment)
+                    val reviewed = result.data.status == "COMPLETED" &&
+                        (reviews.pending() as? ApiResult.Success)?.data?.none { it.id == id } == true
+                    _state.value = _state.value.copy(
+                        loading = false, request = result.data, payment = payment, reviewed = reviewed,
+                    )
                     val path = result.data.entertainer.photoUrl
                     if (path != null && _state.value.photo == null) {
                         EntertainerPhotos.load(repository, path, photoSizePx)?.let { _state.value = _state.value.copy(photo = it) }

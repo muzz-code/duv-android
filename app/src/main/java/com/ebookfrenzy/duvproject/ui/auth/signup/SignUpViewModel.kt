@@ -126,7 +126,7 @@ class SignUpViewModel @Inject constructor(
     @StringRes
     private fun passwordError(password: String): Int? = when {
         password.isBlank() -> R.string.pasword_cannot_be_empty
-        !Validator.passwordValidate(password.trim()) -> R.string.minimum_of_5_xter
+        !Validator.passwordValidate(password.trim()) -> R.string.password_too_short
         else -> null
     }
 

@@ -104,8 +104,16 @@ class RequestDetailFragment : Fragment() {
         requestCancel.isVisible = RequestText.canCancel(request)
         // After the event: confirm it happened, then review the entertainer.
         val completed = request.status == "COMPLETED"
+        val reviewed = completed && viewModel.state.value.reviewed
         requestComplete.isVisible = RequestText.canComplete(request) || completed
-        requestComplete.setText(if (completed) R.string.request_leave_review else R.string.request_complete)
+        requestComplete.isEnabled = !reviewed
+        requestComplete.setText(
+            when {
+                reviewed -> R.string.request_reviewed
+                completed -> R.string.request_leave_review
+                else -> R.string.request_complete
+            },
+        )
         requestComplete.setOnClickListener {
             if (completed) {
                 findNavController().navigate(

@@ -24,7 +24,7 @@
     <string name="phone_number_cannot_be_empty">Phone number cannot be empty</string>
     <string name="invalid_email">Invalid email</string>
     <string name="invalid_phone_number">Invalid phone number</string>
-    <string name="minimum_of_5_xter">Minimum of 5 characters</string>
+    <string name="password_too_short">Minimum of 6 characters</string>
     <string name="dashboard">Dashboard</string>
     <string name="entertainer_profile">Entertainer Profile</string>
     <string name="youtube_channel">Youtube Channel</string>
