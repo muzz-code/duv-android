@@ -4,7 +4,11 @@
     <color name="home_card_events">#054AB4</color>
     <color name="home_card_auction">#291414</color>
     <color name="home_card_requests">#122E31</color>
-    <color name="home_panel_border">#914F4E</color>
+    <!-- A light tint of the oxblood, so the panels frame the content without shouting. -->
+    <color name="home_panel_border">#EBDFDE</color>
+    <color name="home_panel_divider">#F2EBEA</color>
+    <color name="home_upcoming_badge">#FBF1F0</color>
+    <color name="home_upcoming_accent">#4A1515</color>
     <color name="home_panel_text">#CC30394C</color>
     <color name="home_dot">#570808</color>
 
@@ -36,6 +40,11 @@
     <string name="home_payments_title">Pending Payments</string>
     <string name="home_payments_empty">You have no Pending Payments</string>
     <string name="home_view_all">View all</string>
+    <string name="home_upcoming_row_description">%1$s, %2$s %3$s, %4$s, %5$s</string>
+    <plurals name="home_upcoming_more">
+        <item quantity="one">+ %d more upcoming</item>
+        <item quantity="other">+ %d more upcoming</item>
+    </plurals>
     <string name="home_payment_row">%1$s for \"%2$s\"</string>
     <string name="home_payment_waiting">Waiting for %1$s to pay</string>
     <string name="home_recommend_email">Email</string>
@@ -46,7 +55,7 @@
     <string name="entertainer_nav_events">Events</string>
     <string name="entertainer_nav_settings">Settings</string>
 
-    <!-- A panel: white card with Figma's oxblood outline; a title row once there is something to list. -->
+    <!-- A panel: white card with a light oxblood outline; a title row once there is something to list. -->
     <style name="HomePanel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
