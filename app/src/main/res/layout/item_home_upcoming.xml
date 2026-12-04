@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One booking in the home's Upcoming Events summary (Figma "Home – Upcoming Events panel (proposed)"). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margin_8dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="@dimen/margin_8dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="44dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_home_date_badge"
+        android:gravity="center"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/home_upcoming_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold"
+            android:includeFontPadding="false"
+            android:textColor="@color/home_upcoming_accent"
+            android:textSize="16sp"
+            tools:text="19" />
+
+        <TextView
+            android:id="@+id/home_upcoming_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium"
+            android:includeFontPadding="false"
+            android:textColor="@color/home_upcoming_accent"
+            android:textSize="9sp"
+            tools:text="DEC" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="@dimen/margin_8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/home_upcoming_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_medium"
+            android:maxLines="1"
+            android:textColor="@color/light_oxblood"
+            android:textSize="13sp"
+            tools:text="Birthday" />
+
+        <TextView
+            android:id="@+id/home_upcoming_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="@color/home_panel_text"
+            android:textSize="11sp"
+            tools:text="Sat · 6:00 PM · Ikeja" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/home_upcoming_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_semibold"
+        android:textColor="@color/home_upcoming_accent"
+        android:textSize="12sp"
+        tools:text="₦450,000" />
+</LinearLayout>

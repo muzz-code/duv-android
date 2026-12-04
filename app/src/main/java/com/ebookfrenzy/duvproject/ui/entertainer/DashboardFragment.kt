@@ -3,16 +3,17 @@ package com.ebookfrenzy.duvproject.ui.entertainer
 import android.content.res.ColorStateList
 import android.widget.ArrayAdapter
 import androidx.core.os.bundleOf
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.ViewPager2
 import com.ebookfrenzy.duvproject.databinding.ItemHomePaymentBinding
+import com.ebookfrenzy.duvproject.databinding.ItemHomeUpcomingBinding
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
-import com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigCardAdapter
 import com.ebookfrenzy.duvproject.ui.entertainer.gigs.GigDetailFragment
 import com.ebookfrenzy.duvproject.ui.entertainer.home.EntertainerHome
 import com.ebookfrenzy.duvproject.ui.entertainer.home.EntertainerHomeViewModel
 import com.ebookfrenzy.duvproject.ui.entertainer.home.HomeCardAdapter
 import com.ebookfrenzy.duvproject.ui.entertainer.home.HomeCardAdapter.Card
+import com.ebookfrenzy.duvproject.ui.entertainer.home.UpcomingRow
+import com.ebookfrenzy.duvproject.ui.user.requests.RequestText
 import com.ebookfrenzy.duvproject.ui.user.account.InviteViewModel
 import com.ebookfrenzy.duvproject.ui.user.myevents.EventMessage
 import com.ebookfrenzy.duvproject.ui.user.payments.PaymentHistoryFragment
@@ -66,9 +67,6 @@ class DashboardFragment : Fragment() {
     private val checklistOnly get() = arguments?.getBoolean(ARG_CHECKLIST) == true
     private var homeReady = false
     private val cards = HomeCardAdapter { open(it) }
-    private val upcoming = GigCardAdapter { request ->
-        findNavController().navigate(R.id.gigDetailFragment, bundleOf(GigDetailFragment.ARG_REQUEST_ID to request.id))
-    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentDashboardBinding.inflate(inflater, container, false)
@@ -132,9 +130,8 @@ class DashboardFragment : Fragment() {
         setUpDots()
         homeCards.setCurrentItem(Card.AUCTION.ordinal, false)
 
-        homeUpcomingList.layoutManager = LinearLayoutManager(requireContext())
-        homeUpcomingList.adapter = upcoming
         homeUpcomingAll.setOnClickListener { open(Card.EVENTS) }
+        homeUpcomingMore.setOnClickListener { open(Card.EVENTS) }
         homePaymentsAll.setOnClickListener { openEarnings() }
         homeSetupDetails.setOnClickListener {
             findNavController().navigate(R.id.setupChecklistFragment)
@@ -200,8 +197,28 @@ class DashboardFragment : Fragment() {
             Card.REQUESTS to state.pendingRequests,
         )
 
-        val next = state.upcoming.orEmpty().take(PANEL_ROWS)
-        upcoming.submitList(next)
+        val all = state.upcoming.orEmpty()
+        val next = all.take(UpcomingRow.ROWS)
+        homeUpcomingList.removeAllViews()
+        next.forEach { request ->
+            ItemHomeUpcomingBinding.inflate(layoutInflater, homeUpcomingList, true).apply {
+                homeUpcomingDay.text = UpcomingRow.day(request)
+                homeUpcomingMonth.text = UpcomingRow.month(request)
+                homeUpcomingTitle.text = request.event.title.orEmpty()
+                homeUpcomingMeta.text = UpcomingRow.meta(request)
+                homeUpcomingPrice.text = RequestText.price(request)
+                root.contentDescription = getString(R.string.home_upcoming_row_description, homeUpcomingTitle.text,
+                    homeUpcomingDay.text, homeUpcomingMonth.text, homeUpcomingMeta.text, homeUpcomingPrice.text)
+                root.setOnClickListener {
+                    findNavController().navigate(
+                        R.id.gigDetailFragment, bundleOf(GigDetailFragment.ARG_REQUEST_ID to request.id),
+                    )
+                }
+            }
+        }
+        val more = UpcomingRow.more(all.size)
+        homeUpcomingMore.text = resources.getQuantityString(R.plurals.home_upcoming_more, more, more)
+        homeUpcomingMore.isVisible = more > 0
         homeUpcomingHeader.isVisible = next.isNotEmpty()
         homeUpcomingList.isVisible = next.isNotEmpty()
         homeUpcomingEmpty.isVisible = next.isEmpty()
@@ -342,7 +359,7 @@ class DashboardFragment : Fragment() {
         /** Show the set-up checklist even once approved (the setupChecklistFragment destination sets it). */
         const val ARG_CHECKLIST = "checklist"
 
-        /** How many upcoming bookings and unpaid ones the home panels list ("View all" opens the rest). */
+        /** How many unpaid bookings the Pending Payments panel lists ("View all" opens the rest). */
         private const val PANEL_ROWS = 3
 
         private const val SIDE_CARD_SHRINK = 0.16f
