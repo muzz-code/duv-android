@@ -10,11 +10,11 @@ import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupDashboardViewModel
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupOptions
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.SetupProgress
 import com.ebookfrenzy.duvproject.ui.entertainer.setup.labelFor
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
@@ -197,9 +197,8 @@ class EntertainerActivity : AppCompatActivity() {
             drawerGallery to R.string.drawer_gallery,
             drawerVideos to R.string.drawer_videos,
         )) {
-            item.setOnClickListener {
-                Toast.makeText(this@EntertainerActivity, getString(R.string.drawer_coming_soon, getString(label)), Toast.LENGTH_SHORT).show()
-            }
+            // Closes the drawer first: a snackbar on the screen behind it would be hidden.
+            item.setOnClickListener(closeAnd { showSnackbar(getString(R.string.drawer_coming_soon, getString(label))) })
         }
         // "Switch to User Account": every account can hire, so this needs no server call. The app remembers it.
         drawerSwitch.setOnClickListener(closeAnd { switchViewModel.switchToUser() })

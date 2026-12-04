@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -58,11 +58,11 @@ class ForgotPasswordFragment : Fragment() {
     private fun handleEvent(event: ForgotPasswordEvent) {
         when (event) {
             is ForgotPasswordEvent.LinkSent -> {
-                Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
+                // On the activity, so it stays up on the login screen this goes back to.
+                requireActivity().showSnackbar(event.message)
                 findNavController().popBackStack()
             }
-            is ForgotPasswordEvent.ShowMessage ->
-                Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
+            is ForgotPasswordEvent.ShowMessage -> requireActivity().showSnackbar(event.message)
             ForgotPasswordEvent.NavigateBack -> findNavController().popBackStack()
         }
     }

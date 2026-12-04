@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
@@ -78,7 +77,7 @@ class SetupDialogFragment : DialogFragment() {
                 bank.pickSearchable(onPicked = { lookUp() }) {
                     val banks = viewModel.banks.value?.map { it.name }
                     if (banks == null) {
-                        Toast.makeText(requireContext(), R.string.setup_bank_loading, Toast.LENGTH_SHORT).show()
+                        showSnackbar(R.string.setup_bank_loading)
                         viewModel.loadBanks()
                     }
                     banks

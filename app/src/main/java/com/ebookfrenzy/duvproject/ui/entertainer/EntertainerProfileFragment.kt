@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.fragment.app.Fragment
@@ -82,7 +81,7 @@ class EntertainerProfileFragment : Fragment() {
                 val state = profileLocation.text.toString()
                 if (state.isBlank()) {
                     profileLocation.error = getString(R.string.setup_pick_state_first)
-                    Toast.makeText(context, R.string.setup_pick_state_first, Toast.LENGTH_SHORT).show()
+                    requireActivity().showSnackbar(R.string.setup_pick_state_first)
                     null
                 } else {
                     NigeriaLocations.lgas(context, state)
