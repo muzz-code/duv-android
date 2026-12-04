@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import com.ebookfrenzy.duvproject.ui.entertainer.setup.showSnackbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -70,8 +70,7 @@ class LoginFragment : Fragment() {
             LoginEvent.NavigateToForgotPassword ->
                 findNavController().navigate(R.id.action_loginFragment_to_forgotPasswordFragment)
             LoginEvent.NavigateToSignUp -> findNavController().navigate(R.id.signUpFragment)
-            is LoginEvent.ShowMessage ->
-                Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
+            is LoginEvent.ShowMessage -> requireActivity().showSnackbar(event.message)
         }
     }
 
