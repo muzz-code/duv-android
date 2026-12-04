@@ -1,5 +1,6 @@
 package com.ebookfrenzy.duvproject.ui.entertainer.gigs
 
+import com.ebookfrenzy.duvproject.ui.common.CardMeta
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -18,7 +19,7 @@ class GigCardAdapter(private val onOpen: (HireRequestDto) -> Unit) :
     class Holder(val binding: ItemGigCardBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Holder(ItemGigCardBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        Holder(ItemGigCardBinding.inflate(LayoutInflater.from(parent.context), parent, false).also { CardMeta.fit(it.gigWhere) })
 
     override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.binding) {
         val request = getItem(position)

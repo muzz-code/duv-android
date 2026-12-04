@@ -17,10 +17,15 @@ object PaymentText {
         minimumFractionDigits = 2
         maximumFractionDigits = 2
     }
+    private val wholeMoney = NumberFormat.getIntegerInstance(Locale.US)
     private val date = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
 
     /** "₦900,000.00". */
     fun amount(payment: PaymentDto): String = "₦" + money.format(payment.amount)
+
+    /** "₦250,000" (kobo only when there are some): for short lines like the entertainer home's Pending Payments. */
+    fun shortAmount(payment: PaymentDto): String =
+        if (payment.amount % 1.0 == 0.0) "₦" + wholeMoney.format(payment.amount) else amount(payment)
 
     fun isPaid(payment: PaymentDto) = payment.status == "PAID"
 

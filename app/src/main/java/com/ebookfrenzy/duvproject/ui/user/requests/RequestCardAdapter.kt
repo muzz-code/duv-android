@@ -1,5 +1,6 @@
 package com.ebookfrenzy.duvproject.ui.user.requests
 
+import com.ebookfrenzy.duvproject.ui.common.CardMeta
 import android.graphics.Bitmap
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -31,6 +32,7 @@ class RequestCardAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val binding = ItemRequestCardBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        CardMeta.fit(binding.requestWhere)
         fixedWidthPx?.let { binding.root.layoutParams.width = it }
         return Holder(binding)
     }

@@ -210,7 +210,7 @@ class DashboardFragment : Fragment() {
         homePaymentsList.removeAllViews()
         owed.forEach { payment ->
             ItemHomePaymentBinding.inflate(layoutInflater, homePaymentsList, true).apply {
-                homePaymentTitle.text = getString(R.string.home_payment_row, PaymentText.amount(payment),
+                homePaymentTitle.text = getString(R.string.home_payment_row, PaymentText.shortAmount(payment),
                     payment.eventTitle.orEmpty())
                 homePaymentDetail.text = getString(R.string.home_payment_waiting, payment.clientName.orEmpty())
                 root.setOnClickListener { openEarnings() }

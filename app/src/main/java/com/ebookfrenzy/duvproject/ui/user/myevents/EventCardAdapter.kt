@@ -1,5 +1,6 @@
 package com.ebookfrenzy.duvproject.ui.user.myevents
 
+import com.ebookfrenzy.duvproject.ui.common.CardMeta
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
@@ -23,6 +24,7 @@ class EventCardAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val binding = ItemEventCardBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        CardMeta.fit(binding.eventWhere)
         fixedWidthPx?.let { binding.root.layoutParams.width = it }
         return Holder(binding)
     }
